@@ -581,7 +581,7 @@ const
  * \sa SDL_GetVideoDriver
   }
 function SDL_GetNumVideoDrivers: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumVideoDrivers' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetNumVideoDrivers' {$ENDIF};
 
 {*
  * Get the name of a built in video driver.
@@ -604,7 +604,7 @@ function SDL_GetNumVideoDrivers: cint; cdecl;
  * \sa SDL_GetNumVideoDrivers
   }
 function SDL_GetVideoDriver(index: cint): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetVideoDriver' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetVideoDriver' {$ENDIF};
 
 {*
  * Get the name of the currently initialized video driver.
@@ -624,7 +624,7 @@ function SDL_GetVideoDriver(index: cint): PAnsiChar; cdecl;
  * \sa SDL_GetVideoDriver
   }
 function SDL_GetCurrentVideoDriver: PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCurrentVideoDriver' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCurrentVideoDriver' {$ENDIF};
 
 {*
  * Get the current system theme.
@@ -636,7 +636,7 @@ function SDL_GetCurrentVideoDriver: PAnsiChar; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetSystemTheme: TSDL_SystemTheme; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetSystemTheme' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetSystemTheme' {$ENDIF};
 
 {*
  * Get a list of currently connected displays.
@@ -652,7 +652,7 @@ function SDL_GetSystemTheme: TSDL_SystemTheme; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetDisplays(count: pcint): PSDL_DisplayID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDisplays' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetDisplays' {$ENDIF};
 
 {*
  * Return the primary display.
@@ -667,7 +667,7 @@ function SDL_GetDisplays(count: pcint): PSDL_DisplayID; cdecl;
  * \sa SDL_GetDisplays
   }
 function SDL_GetPrimaryDisplay: TSDL_DisplayID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPrimaryDisplay' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetPrimaryDisplay' {$ENDIF};
 
 {*
  * Get the properties associated with a display.
@@ -706,7 +706,7 @@ function SDL_GetPrimaryDisplay: TSDL_DisplayID; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetDisplayProperties(displayID: TSDL_DisplayID): TSDL_PropertiesID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDisplayProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetDisplayProperties' {$ENDIF};
 
 const
   SDL_PROP_DISPLAY_HDR_ENABLED_BOOLEAN = 'SDL.display.HDR_enabled';
@@ -728,7 +728,7 @@ const
  * \sa SDL_GetDisplays
   }
 function SDL_GetDisplayName(displayID: TSDL_DisplayID): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDisplayName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetDisplayName' {$ENDIF};
 
 {*
  * Get the desktop area represented by a display.
@@ -749,7 +749,7 @@ function SDL_GetDisplayName(displayID: TSDL_DisplayID): PAnsiChar; cdecl;
  * \sa SDL_GetDisplays
   }
 function SDL_GetDisplayBounds(displayID: TSDL_DisplayID; rect: PSDL_Rect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDisplayBounds' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetDisplayBounds' {$ENDIF};
 
 {*
  * Get the usable desktop area represented by a display, in screen
@@ -776,7 +776,7 @@ function SDL_GetDisplayBounds(displayID: TSDL_DisplayID; rect: PSDL_Rect): Boole
  * \sa SDL_GetDisplays
   }
 function SDL_GetDisplayUsableBounds(displayID: TSDL_DisplayID; rect: PSDL_Rect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDisplayUsableBounds' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetDisplayUsableBounds' {$ENDIF};
 
 {*
  * Get the orientation of a display when it is unrotated.
@@ -792,7 +792,7 @@ function SDL_GetDisplayUsableBounds(displayID: TSDL_DisplayID; rect: PSDL_Rect):
  * \sa SDL_GetDisplays
   }
 function SDL_GetNaturalDisplayOrientation(displayID: TSDL_DisplayID): TSDL_DisplayOrientation; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNaturalDisplayOrientation' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetNaturalDisplayOrientation' {$ENDIF};
 
 {*
  * Get the orientation of a display.
@@ -808,7 +808,7 @@ function SDL_GetNaturalDisplayOrientation(displayID: TSDL_DisplayID): TSDL_Displ
  * \sa SDL_GetDisplays
   }
 function SDL_GetCurrentDisplayOrientation(displayID: TSDL_DisplayID): TSDL_DisplayOrientation; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCurrentDisplayOrientation' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCurrentDisplayOrientation' {$ENDIF};
 
 {*
  * Get the content scale of a display.
@@ -836,7 +836,7 @@ function SDL_GetCurrentDisplayOrientation(displayID: TSDL_DisplayID): TSDL_Displ
  * \sa SDL_GetDisplays
   }
 function SDL_GetDisplayContentScale(displayID: TSDL_DisplayID): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDisplayContentScale' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetDisplayContentScale' {$ENDIF};
 
 {*
  * Get a list of fullscreen display modes available on a display.
@@ -865,7 +865,7 @@ function SDL_GetDisplayContentScale(displayID: TSDL_DisplayID): cfloat; cdecl;
  * \sa SDL_GetDisplays
   }
 function SDL_GetFullscreenDisplayModes(displayID: TSDL_DisplayID; count: pcint): PPSDL_DisplayMode; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetFullscreenDisplayModes' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetFullscreenDisplayModes' {$ENDIF};
 
 {*
  * Get the closest match to the requested display mode.
@@ -897,7 +897,7 @@ function SDL_GetFullscreenDisplayModes(displayID: TSDL_DisplayID; count: pcint):
  * \sa SDL_GetFullscreenDisplayModes
   }
 function SDL_GetClosestFullscreenDisplayMode(displayID: TSDL_DisplayID; w: cint; h: cint; refresh_rate: cfloat; include_high_density_modes: Boolean; closest: PSDL_DisplayMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetClosestFullscreenDisplayMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetClosestFullscreenDisplayMode' {$ENDIF};
 
 {*
  * Get information about the desktop's display mode.
@@ -919,7 +919,7 @@ function SDL_GetClosestFullscreenDisplayMode(displayID: TSDL_DisplayID; w: cint;
  * \sa SDL_GetDisplays
   }
 function SDL_GetDesktopDisplayMode(displayID: TSDL_DisplayID): PSDL_DisplayMode; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDesktopDisplayMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetDesktopDisplayMode' {$ENDIF};
 
 {*
  * Get information about the current display mode.
@@ -941,7 +941,7 @@ function SDL_GetDesktopDisplayMode(displayID: TSDL_DisplayID): PSDL_DisplayMode;
  * \sa SDL_GetDisplays
   }
 function SDL_GetCurrentDisplayMode(displayID: TSDL_DisplayID): PSDL_DisplayMode; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCurrentDisplayMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCurrentDisplayMode' {$ENDIF};
 
 {*
  * Get the display containing a point.
@@ -958,7 +958,7 @@ function SDL_GetCurrentDisplayMode(displayID: TSDL_DisplayID): PSDL_DisplayMode;
  * \sa SDL_GetDisplays
   }
 function SDL_GetDisplayForPoint(point: PSDL_Point): TSDL_DisplayID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDisplayForPoint' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetDisplayForPoint' {$ENDIF};
 
 {*
  * Get the display primarily containing a rect.
@@ -976,7 +976,7 @@ function SDL_GetDisplayForPoint(point: PSDL_Point): TSDL_DisplayID; cdecl;
  * \sa SDL_GetDisplays
   }
 function SDL_GetDisplayForRect(rect: PSDL_Rect): TSDL_DisplayID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDisplayForRect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetDisplayForRect' {$ENDIF};
 
 {*
  * Get the display associated with a window.
@@ -994,7 +994,7 @@ function SDL_GetDisplayForRect(rect: PSDL_Rect): TSDL_DisplayID; cdecl;
  * \sa SDL_GetDisplays
   }
 function SDL_GetDisplayForWindow(window: PSDL_Window): TSDL_DisplayID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDisplayForWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetDisplayForWindow' {$ENDIF};
 
 {*
  * Get the pixel density of a window.
@@ -1014,7 +1014,7 @@ function SDL_GetDisplayForWindow(window: PSDL_Window): TSDL_DisplayID; cdecl;
  * \sa SDL_GetWindowDisplayScale
   }
 function SDL_GetWindowPixelDensity(window: PSDL_Window): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowPixelDensity' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowPixelDensity' {$ENDIF};
 
 {*
  * Get the content display scale relative to a window's pixel size.
@@ -1039,7 +1039,7 @@ function SDL_GetWindowPixelDensity(window: PSDL_Window): cfloat; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetWindowDisplayScale(window: PSDL_Window): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowDisplayScale' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowDisplayScale' {$ENDIF};
 
 {*
  * Set the display mode to use when a window is visible and fullscreen.
@@ -1075,7 +1075,7 @@ function SDL_GetWindowDisplayScale(window: PSDL_Window): cfloat; cdecl;
  * \sa SDL_SyncWindow
   }
 function SDL_SetWindowFullscreenMode(window: PSDL_Window; mode: PSDL_DisplayMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowFullscreenMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowFullscreenMode' {$ENDIF};
 
 {*
  * Query the display mode to use when a window is visible at fullscreen.
@@ -1092,7 +1092,7 @@ function SDL_SetWindowFullscreenMode(window: PSDL_Window; mode: PSDL_DisplayMode
  * \sa SDL_SetWindowFullscreen
   }
 function SDL_GetWindowFullscreenMode(window: PSDL_Window): PSDL_DisplayMode; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowFullscreenMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowFullscreenMode' {$ENDIF};
 
 {*
  * Get the raw ICC profile data for the screen the window is currently on.
@@ -1108,7 +1108,7 @@ function SDL_GetWindowFullscreenMode(window: PSDL_Window): PSDL_DisplayMode; cde
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetWindowICCProfile(window: PSDL_Window; size: pcsize_t): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowICCProfile' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowICCProfile' {$ENDIF};
 
 {*
  * Get the pixel format associated with the window.
@@ -1123,7 +1123,7 @@ function SDL_GetWindowICCProfile(window: PSDL_Window; size: pcsize_t): Pointer; 
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetWindowPixelFormat(window: PSDL_Window): TSDL_PixelFormat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowPixelFormat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowPixelFormat' {$ENDIF};
 
 {*
  * Get a list of valid windows.
@@ -1140,7 +1140,7 @@ function SDL_GetWindowPixelFormat(window: PSDL_Window): TSDL_PixelFormat; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetWindows(count: pcint): PPSDL_Window; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindows' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindows' {$ENDIF};
 
 {*
  * Create a window with the specified dimensions and flags.
@@ -1230,7 +1230,7 @@ function SDL_GetWindows(count: pcint): PPSDL_Window; cdecl;
  * \sa SDL_DestroyWindow
   }
 function SDL_CreateWindow(title: PAnsiChar; w: cint; h: cint; flags: TSDL_WindowFlags): PSDL_Window; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateWindow' {$ENDIF};
 
 {*
  * Create a child popup window of the specified parent window.
@@ -1307,7 +1307,7 @@ function SDL_CreateWindow(title: PAnsiChar; w: cint; h: cint; flags: TSDL_Window
  * \sa SDL_GetWindowParent
   }
 function SDL_CreatePopupWindow(parent: PSDL_Window; offset_x: cint; offset_y: cint; w: cint; h: cint; flags: TSDL_WindowFlags): PSDL_Window; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreatePopupWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreatePopupWindow' {$ENDIF};
 
 {*
  * Create a window with the specified properties.
@@ -1458,7 +1458,7 @@ function SDL_CreatePopupWindow(parent: PSDL_Window; offset_x: cint; offset_y: ci
  * \sa SDL_DestroyWindow
   }
 function SDL_CreateWindowWithProperties(props: TSDL_PropertiesID): PSDL_Window; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateWindowWithProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateWindowWithProperties' {$ENDIF};
 
 const
   SDL_PROP_WINDOW_CREATE_ALWAYS_ON_TOP_BOOLEAN = 'SDL.window.create.always_on_top';
@@ -1518,7 +1518,7 @@ const
  * \sa SDL_GetWindowFromID
   }
 function SDL_GetWindowID(window: PSDL_Window): TSDL_WindowID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowID' {$ENDIF};
 
 {*
  * Get a window from a stored ID.
@@ -1537,7 +1537,7 @@ function SDL_GetWindowID(window: PSDL_Window): TSDL_WindowID; cdecl;
  * \sa SDL_GetWindowID
   }
 function SDL_GetWindowFromID(id: TSDL_WindowID): PSDL_Window; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowFromID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowFromID' {$ENDIF};
 
 {*
  * Get parent of a window.
@@ -1553,7 +1553,7 @@ function SDL_GetWindowFromID(id: TSDL_WindowID): PSDL_Window; cdecl;
  * \sa SDL_CreatePopupWindow
   }
 function SDL_GetWindowParent(window: PSDL_Window): PSDL_Window; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowParent' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowParent' {$ENDIF};
 
 {*
  * Get the properties associated with a window.
@@ -1683,7 +1683,7 @@ function SDL_GetWindowParent(window: PSDL_Window): PSDL_Window; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetWindowProperties(window: PSDL_Window): TSDL_PropertiesID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowProperties' {$ENDIF};
 
 const
   SDL_PROP_WINDOW_SHAPE_POINTER = 'SDL.window.shape';
@@ -1745,7 +1745,7 @@ const
  * \sa SDL_ShowWindow
   }
 function SDL_GetWindowFlags(window: PSDL_Window): TSDL_WindowFlags; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowFlags' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowFlags' {$ENDIF};
 
 {*
  * Set the title of a window.
@@ -1764,7 +1764,7 @@ function SDL_GetWindowFlags(window: PSDL_Window): TSDL_WindowFlags; cdecl;
  * \sa SDL_GetWindowTitle
   }
 function SDL_SetWindowTitle(window: PSDL_Window; title: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowTitle' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowTitle' {$ENDIF};
 
 {*
  * Get the title of a window.
@@ -1780,7 +1780,7 @@ function SDL_SetWindowTitle(window: PSDL_Window; title: PAnsiChar): Boolean; cde
  * \sa SDL_SetWindowTitle
   }
 function SDL_GetWindowTitle(window: PSDL_Window): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowTitle' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowTitle' {$ENDIF};
 
 {*
  * Set the icon for a window.
@@ -1808,7 +1808,7 @@ function SDL_GetWindowTitle(window: PSDL_Window): PAnsiChar; cdecl;
  * \sa SDL_AddSurfaceAlternateImage
   }
 function SDL_SetWindowIcon(window: PSDL_Window; icon: PSDL_Surface): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowIcon' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowIcon' {$ENDIF};
 
 {*
  * Request that the window's position be set.
@@ -1850,7 +1850,7 @@ function SDL_SetWindowIcon(window: PSDL_Window; icon: PSDL_Surface): Boolean; cd
  * \sa SDL_SyncWindow
   }
 function SDL_SetWindowPosition(window: PSDL_Window; x: cint; y: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowPosition' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowPosition' {$ENDIF};
 
 {*
  * Get the position of a window.
@@ -1876,7 +1876,7 @@ function SDL_SetWindowPosition(window: PSDL_Window; x: cint; y: cint): Boolean; 
  * \sa SDL_SetWindowPosition
   }
 function SDL_GetWindowPosition(window: PSDL_Window; x: pcint; y: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowPosition' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowPosition' {$ENDIF};
 
 {*
  * Request that the size of a window's client area be set.
@@ -1914,7 +1914,7 @@ function SDL_GetWindowPosition(window: PSDL_Window; x: pcint; y: pcint): Boolean
  * \sa SDL_SyncWindow
   }
 function SDL_SetWindowSize(window: PSDL_Window; w: cint; h: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowSize' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowSize' {$ENDIF};
 
 {*
  * Get the size of a window's client area.
@@ -1939,7 +1939,7 @@ function SDL_SetWindowSize(window: PSDL_Window; w: cint; h: cint): Boolean; cdec
  * \sa SDL_EVENT_WINDOW_RESIZED
   }
 function SDL_GetWindowSize(window: PSDL_Window; w: pcint; h: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowSize' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowSize' {$ENDIF};
 
 {*
  * Get the safe area for this window.
@@ -1962,7 +1962,7 @@ function SDL_GetWindowSize(window: PSDL_Window; w: pcint; h: pcint): Boolean; cd
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetWindowSafeArea(window: PSDL_Window; rect: PSDL_Rect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowSafeArea' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowSafeArea' {$ENDIF};
 
 {*
  * Request that the aspect ratio of a window's client area be set.
@@ -2004,7 +2004,7 @@ function SDL_GetWindowSafeArea(window: PSDL_Window; rect: PSDL_Rect): Boolean; c
  * \sa SDL_SyncWindow
   }
 function SDL_SetWindowAspectRatio(window: PSDL_Window; min_aspect: cfloat; max_aspect: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowAspectRatio' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowAspectRatio' {$ENDIF};
 
 {*
  * Get the aspect ratio of a window's client area.
@@ -2024,7 +2024,7 @@ function SDL_SetWindowAspectRatio(window: PSDL_Window; min_aspect: cfloat; max_a
  * \sa SDL_SetWindowAspectRatio
   }
 function SDL_GetWindowAspectRatio(window: PSDL_Window; min_aspect: pcfloat; max_aspect: pcfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowAspectRatio' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowAspectRatio' {$ENDIF};
 
 {*
  * Get the size of a window's borders (decorations) around the client area.
@@ -2062,7 +2062,7 @@ function SDL_GetWindowAspectRatio(window: PSDL_Window; min_aspect: pcfloat; max_
  * \sa SDL_GetWindowSize
   }
 function SDL_GetWindowBordersSize(window: PSDL_Window; top: pcint; left: pcint; bottom: pcint; right: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowBordersSize' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowBordersSize' {$ENDIF};
 
 {*
  * Get the size of a window's client area, in pixels.
@@ -2083,7 +2083,7 @@ function SDL_GetWindowBordersSize(window: PSDL_Window; top: pcint; left: pcint; 
  * \sa SDL_GetWindowSize
   }
 function SDL_GetWindowSizeInPixels(window: PSDL_Window; w: pcint; h: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowSizeInPixels' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowSizeInPixels' {$ENDIF};
 
 {*
  * Set the minimum size of a window's client area.
@@ -2102,7 +2102,7 @@ function SDL_GetWindowSizeInPixels(window: PSDL_Window; w: pcint; h: pcint): Boo
  * \sa SDL_SetWindowMaximumSize
   }
 function SDL_SetWindowMinimumSize(window: PSDL_Window; min_w: cint; min_h: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowMinimumSize' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowMinimumSize' {$ENDIF};
 
 {*
  * Get the minimum size of a window's client area.
@@ -2123,7 +2123,7 @@ function SDL_SetWindowMinimumSize(window: PSDL_Window; min_w: cint; min_h: cint)
  * \sa SDL_SetWindowMinimumSize
   }
 function SDL_GetWindowMinimumSize(window: PSDL_Window; w: pcint; h: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowMinimumSize' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowMinimumSize' {$ENDIF};
 
 {*
  * Set the maximum size of a window's client area.
@@ -2142,7 +2142,7 @@ function SDL_GetWindowMinimumSize(window: PSDL_Window; w: pcint; h: pcint): Bool
  * \sa SDL_SetWindowMinimumSize
   }
 function SDL_SetWindowMaximumSize(window: PSDL_Window; max_w: cint; max_h: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowMaximumSize' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowMaximumSize' {$ENDIF};
 
 {*
  * Get the maximum size of a window's client area.
@@ -2163,7 +2163,7 @@ function SDL_SetWindowMaximumSize(window: PSDL_Window; max_w: cint; max_h: cint)
  * \sa SDL_SetWindowMaximumSize
   }
 function SDL_GetWindowMaximumSize(window: PSDL_Window; w: pcint; h: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowMaximumSize' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowMaximumSize' {$ENDIF};
 
 {*
  * Set the border state of a window.
@@ -2186,7 +2186,7 @@ function SDL_GetWindowMaximumSize(window: PSDL_Window; w: pcint; h: pcint): Bool
  * \sa SDL_GetWindowFlags
   }
 function SDL_SetWindowBordered(window: PSDL_Window; bordered: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowBordered' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowBordered' {$ENDIF};
 
 {*
  * Set the user-resizable state of a window.
@@ -2209,7 +2209,7 @@ function SDL_SetWindowBordered(window: PSDL_Window; bordered: Boolean): Boolean;
  * \sa SDL_GetWindowFlags
   }
 function SDL_SetWindowResizable(window: PSDL_Window; resizable: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowResizable' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowResizable' {$ENDIF};
 
 {*
  * Set the window to always be above the others.
@@ -2229,7 +2229,7 @@ function SDL_SetWindowResizable(window: PSDL_Window; resizable: Boolean): Boolea
  * \sa SDL_GetWindowFlags
   }
 function SDL_SetWindowAlwaysOnTop(window: PSDL_Window; on_top: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowAlwaysOnTop' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowAlwaysOnTop' {$ENDIF};
 
 {**
  * Set the window to fill the current document space (Emscripten only).
@@ -2261,7 +2261,7 @@ function SDL_SetWindowAlwaysOnTop(window: PSDL_Window; on_top: Boolean): Boolean
  * \sa SDL_GetWindowFlags
  *}
 function SDL_SetWindowFillDocument(window: PSDL_Window; fill: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowFillDocument' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowFillDocument' {$ENDIF};
 
 {*
  * Show a window.
@@ -2278,7 +2278,7 @@ function SDL_SetWindowFillDocument(window: PSDL_Window; fill: Boolean): Boolean;
  * \sa SDL_RaiseWindow
   }
 function SDL_ShowWindow(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ShowWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ShowWindow' {$ENDIF};
 
 {*
  * Hide a window.
@@ -2295,7 +2295,7 @@ function SDL_ShowWindow(window: PSDL_Window): Boolean; cdecl;
  * \sa SDL_WINDOW_HIDDEN
   }
 function SDL_HideWindow(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HideWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HideWindow' {$ENDIF};
 
 {*
  * Request that a window be raised above other windows and gain the input
@@ -2316,7 +2316,7 @@ function SDL_HideWindow(window: PSDL_Window): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_RaiseWindow(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RaiseWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RaiseWindow' {$ENDIF};
 
 {*
  * Request that the window be made as large as possible.
@@ -2351,7 +2351,7 @@ function SDL_RaiseWindow(window: PSDL_Window): Boolean; cdecl;
  * \sa SDL_SyncWindow
   }
 function SDL_MaximizeWindow(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_MaximizeWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_MaximizeWindow' {$ENDIF};
 
 {*
  * Request that the window be minimized to an iconic representation.
@@ -2381,7 +2381,7 @@ function SDL_MaximizeWindow(window: PSDL_Window): Boolean; cdecl;
  * \sa SDL_SyncWindow
   }
 function SDL_MinimizeWindow(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_MinimizeWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_MinimizeWindow' {$ENDIF};
 
 {*
  * Request that the size and position of a minimized or maximized window be
@@ -2412,7 +2412,7 @@ function SDL_MinimizeWindow(window: PSDL_Window): Boolean; cdecl;
  * \sa SDL_SyncWindow
   }
 function SDL_RestoreWindow(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RestoreWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RestoreWindow' {$ENDIF};
 
 {*
  * Request that the window's fullscreen state be changed.
@@ -2445,7 +2445,7 @@ function SDL_RestoreWindow(window: PSDL_Window): Boolean; cdecl;
  * \sa SDL_WINDOW_FULLSCREEN
   }
 function SDL_SetWindowFullscreen(window: PSDL_Window; fullscreen: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowFullscreen' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowFullscreen' {$ENDIF};
 
 {*
  * Block until any pending window state is finalized.
@@ -2477,7 +2477,7 @@ function SDL_SetWindowFullscreen(window: PSDL_Window; fullscreen: Boolean): Bool
  * \sa SDL_HINT_VIDEO_SYNC_WINDOW_OPERATIONS
   }
 function SDL_SyncWindow(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SyncWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SyncWindow' {$ENDIF};
 
 {*
  * Return whether the window has a surface associated with it.
@@ -2493,7 +2493,7 @@ function SDL_SyncWindow(window: PSDL_Window): Boolean; cdecl;
  * \sa SDL_GetWindowSurface
   }
 function SDL_WindowHasSurface(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WindowHasSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WindowHasSurface' {$ENDIF};
 
 {*
  * Get the SDL surface associated with the window.
@@ -2523,7 +2523,7 @@ function SDL_WindowHasSurface(window: PSDL_Window): Boolean; cdecl;
  * \sa SDL_UpdateWindowSurfaceRects
   }
 function SDL_GetWindowSurface(window: PSDL_Window): PSDL_Surface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowSurface' {$ENDIF};
 
 {*
  * Toggle VSync for the window surface.
@@ -2550,7 +2550,7 @@ function SDL_GetWindowSurface(window: PSDL_Window): PSDL_Surface; cdecl;
  * \sa SDL_GetWindowSurfaceVSync
   }
 function SDL_SetWindowSurfaceVSync(window: PSDL_Window; vsync: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowSurfaceVSync' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowSurfaceVSync' {$ENDIF};
 
   const
   SDL_WINDOW_SURFACE_VSYNC_DISABLED = 0;
@@ -2572,7 +2572,7 @@ function SDL_SetWindowSurfaceVSync(window: PSDL_Window; vsync: cint): Boolean; c
  * \sa SDL_SetWindowSurfaceVSync
   }
 function SDL_GetWindowSurfaceVSync(window: PSDL_Window; vsync: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowSurfaceVSync' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowSurfaceVSync' {$ENDIF};
 
 {*
  * Copy the window surface to the screen.
@@ -2594,7 +2594,7 @@ function SDL_GetWindowSurfaceVSync(window: PSDL_Window; vsync: pcint): Boolean; 
  * \sa SDL_UpdateWindowSurfaceRects
   }
 function SDL_UpdateWindowSurface(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UpdateWindowSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UpdateWindowSurface' {$ENDIF};
 
 {*
  * Copy areas of the window surface to the screen.
@@ -2624,7 +2624,7 @@ function SDL_UpdateWindowSurface(window: PSDL_Window): Boolean; cdecl;
  * \sa SDL_UpdateWindowSurface
   }
 function SDL_UpdateWindowSurfaceRects(window: PSDL_Window; rects: PSDL_Rect; numrects: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UpdateWindowSurfaceRects' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UpdateWindowSurfaceRects' {$ENDIF};
 
 {*
  * Destroy the surface associated with the window.
@@ -2641,7 +2641,7 @@ function SDL_UpdateWindowSurfaceRects(window: PSDL_Window; rects: PSDL_Rect; num
  * \sa SDL_WindowHasSurface
   }
 function SDL_DestroyWindowSurface(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyWindowSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyWindowSurface' {$ENDIF};
 
 {*
  * Set a window's keyboard grab mode.
@@ -2675,7 +2675,7 @@ function SDL_DestroyWindowSurface(window: PSDL_Window): Boolean; cdecl;
  * \sa SDL_SetWindowMouseGrab
   }
 function SDL_SetWindowKeyboardGrab(window: PSDL_Window; grabbed: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowKeyboardGrab' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowKeyboardGrab' {$ENDIF};
 
 {*
  * Set a window's mouse grab mode.
@@ -2697,7 +2697,7 @@ function SDL_SetWindowKeyboardGrab(window: PSDL_Window; grabbed: Boolean): Boole
  * \sa SDL_SetWindowKeyboardGrab
   }
 function SDL_SetWindowMouseGrab(window: PSDL_Window; grabbed: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowMouseGrab' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowMouseGrab' {$ENDIF};
 
 {*
  * Get a window's keyboard grab mode.
@@ -2712,7 +2712,7 @@ function SDL_SetWindowMouseGrab(window: PSDL_Window; grabbed: Boolean): Boolean;
  * \sa SDL_SetWindowKeyboardGrab
   }
 function SDL_GetWindowKeyboardGrab(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowKeyboardGrab' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowKeyboardGrab' {$ENDIF};
 
 {*
  * Get a window's mouse grab mode.
@@ -2730,7 +2730,7 @@ function SDL_GetWindowKeyboardGrab(window: PSDL_Window): Boolean; cdecl;
  * \sa SDL_SetWindowKeyboardGrab
   }
 function SDL_GetWindowMouseGrab(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowMouseGrab' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowMouseGrab' {$ENDIF};
 
 {*
  * Get the window that currently has an input grab enabled.
@@ -2745,7 +2745,7 @@ function SDL_GetWindowMouseGrab(window: PSDL_Window): Boolean; cdecl;
  * \sa SDL_SetWindowKeyboardGrab
   }
 function SDL_GetGrabbedWindow: PSDL_Window; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGrabbedWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGrabbedWindow' {$ENDIF};
 
 {*
  * Confines the cursor to the specified area of a window.
@@ -2768,7 +2768,7 @@ function SDL_GetGrabbedWindow: PSDL_Window; cdecl;
  * \sa SDL_SetWindowMouseGrab
   }
 function SDL_SetWindowMouseRect(window: PSDL_Window; rect: PSDL_Rect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowMouseRect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowMouseRect' {$ENDIF};
 
 {*
  * Get the mouse confinement rectangle of a window.
@@ -2786,7 +2786,7 @@ function SDL_SetWindowMouseRect(window: PSDL_Window; rect: PSDL_Rect): Boolean; 
  * \sa SDL_SetWindowMouseGrab
   }
 function SDL_GetWindowMouseRect(window: PSDL_Window): PSDL_Rect; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowMouseRect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowMouseRect' {$ENDIF};
 
 {*
  * Set the opacity for a window.
@@ -2808,7 +2808,7 @@ function SDL_GetWindowMouseRect(window: PSDL_Window): PSDL_Rect; cdecl;
  * \sa SDL_GetWindowOpacity
   }
 function SDL_SetWindowOpacity(window: PSDL_Window; opacity: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowOpacity' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowOpacity' {$ENDIF};
 
 {*
  * Get the opacity of a window.
@@ -2827,7 +2827,7 @@ function SDL_SetWindowOpacity(window: PSDL_Window; opacity: cfloat): Boolean; cd
  * \sa SDL_SetWindowOpacity
   }
 function SDL_GetWindowOpacity(window: PSDL_Window): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowOpacity' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowOpacity' {$ENDIF};
 
 {*
  * Set the window as a child of a parent window.
@@ -2862,7 +2862,7 @@ function SDL_GetWindowOpacity(window: PSDL_Window): cfloat; cdecl;
  * \sa SDL_SetWindowModal
   }
 function SDL_SetWindowParent(window: PSDL_Window; parent: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowParent' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowParent' {$ENDIF};
 
 {*
  * Toggle the state of the window as modal.
@@ -2883,7 +2883,7 @@ function SDL_SetWindowParent(window: PSDL_Window; parent: PSDL_Window): Boolean;
  * \sa SDL_WINDOW_MODAL
   }
 function SDL_SetWindowModal(window: PSDL_Window; modal: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowModal' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowModal' {$ENDIF};
 
 {*
  * Set whether the window may have input focus.
@@ -2898,7 +2898,7 @@ function SDL_SetWindowModal(window: PSDL_Window; modal: Boolean): Boolean; cdecl
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_SetWindowFocusable(window: PSDL_Window; focusable: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowFocusable' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowFocusable' {$ENDIF};
 
 {*
  * Display the system-level window menu.
@@ -2924,7 +2924,7 @@ function SDL_SetWindowFocusable(window: PSDL_Window; focusable: Boolean): Boolea
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ShowWindowSystemMenu(window: PSDL_Window; x: cint; y: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ShowWindowSystemMenu' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ShowWindowSystemMenu' {$ENDIF};
 
 {*
  * Possible return values from the SDL_HitTest callback.
@@ -3005,7 +3005,7 @@ type
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_SetWindowHitTest(window: PSDL_Window; callback: TSDL_HitTest; callback_data: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowHitTest' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowHitTest' {$ENDIF};
 
 {*
  * Set the shape of a transparent window.
@@ -3034,7 +3034,7 @@ function SDL_SetWindowHitTest(window: PSDL_Window; callback: TSDL_HitTest; callb
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_SetWindowShape(window: PSDL_Window; shape: PSDL_Surface): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowShape' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowShape' {$ENDIF};
 
 {*
  * Request a window to demand attention from the user.
@@ -3049,7 +3049,7 @@ function SDL_SetWindowShape(window: PSDL_Window; shape: PSDL_Surface): Boolean; 
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_FlashWindow(window: PSDL_Window; operation: TSDL_FlashOperation): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_FlashWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_FlashWindow' {$ENDIF};
 
 {*
  * Sets the state of the progress bar for the given window’s taskbar icon.
@@ -3066,7 +3066,7 @@ function SDL_FlashWindow(window: PSDL_Window; operation: TSDL_FlashOperation): B
   }
 
 function SDL_SetWindowProgressState(window: PSDL_Window; state: TSDL_ProgressState): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowProgressState' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowProgressState' {$ENDIF};
 
 {*
  * Get the state of the progress bar for the given window’s taskbar icon.
@@ -3080,7 +3080,7 @@ function SDL_SetWindowProgressState(window: PSDL_Window; state: TSDL_ProgressSta
  * \since This function is available since SDL 3.4.0.
   }
 function SDL_GetWindowProgressState(window: PSDL_Window): TSDL_ProgressState; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowProgressState' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowProgressState' {$ENDIF};
 
 {*
  * Sets the value of the progress bar for the given window’s taskbar icon.
@@ -3096,7 +3096,7 @@ function SDL_GetWindowProgressState(window: PSDL_Window): TSDL_ProgressState; cd
  * \since This function is available since SDL 3.4.0.
   }
 function SDL_SetWindowProgressValue(window: PSDL_Window; value: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowProgressValue' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowProgressValue' {$ENDIF};
 
 {*
  * Get the value of the progress bar for the given window’s taskbar icon.
@@ -3110,7 +3110,7 @@ function SDL_SetWindowProgressValue(window: PSDL_Window; value: cfloat): Boolean
  * \since This function is available since SDL 3.4.0.
   }
 function SDL_GetWindowProgressValue(window: PSDL_Window): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowProgressValue' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowProgressValue' {$ENDIF};
 
 {*
  * Destroy a window.
@@ -3133,7 +3133,7 @@ function SDL_GetWindowProgressValue(window: PSDL_Window): cfloat; cdecl;
  * \sa SDL_CreateWindowWithProperties
   }
 procedure SDL_DestroyWindow(window: PSDL_Window); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyWindow' {$ENDIF};
 
 {*
  * Check whether the screensaver is currently enabled.
@@ -3152,7 +3152,7 @@ procedure SDL_DestroyWindow(window: PSDL_Window); cdecl;
  * \sa SDL_EnableScreenSaver
   }
 function SDL_ScreenSaverEnabled: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ScreenSaverEnabled' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ScreenSaverEnabled' {$ENDIF};
 
 {*
  * Allow the screen to be blanked by a screen saver.
@@ -3168,7 +3168,7 @@ function SDL_ScreenSaverEnabled: Boolean; cdecl;
  * \sa SDL_ScreenSaverEnabled
   }
 function SDL_EnableScreenSaver: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_EnableScreenSaver' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_EnableScreenSaver' {$ENDIF};
 
 {*
  * Prevent the screen from being blanked by a screen saver.
@@ -3190,7 +3190,7 @@ function SDL_EnableScreenSaver: Boolean; cdecl;
  * \sa SDL_ScreenSaverEnabled
   }
 function SDL_DisableScreenSaver: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DisableScreenSaver' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DisableScreenSaver' {$ENDIF};
 
 {*
  *  \name OpenGL support functions
@@ -3219,7 +3219,7 @@ function SDL_DisableScreenSaver: Boolean; cdecl;
  * \sa SDL_GL_UnloadLibrary
   }
 function SDL_GL_LoadLibrary(path: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_LoadLibrary' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GL_LoadLibrary' {$ENDIF};
 
 {*
  * Get an OpenGL function by name.
@@ -3275,7 +3275,7 @@ function SDL_GL_LoadLibrary(path: PAnsiChar): Boolean; cdecl;
  * \sa SDL_GL_UnloadLibrary
   }
 function SDL_GL_GetProcAddress(proc: PAnsiChar): TSDL_FunctionPointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_GetProcAddress' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GL_GetProcAddress' {$ENDIF};
 
 {*
  * Get an EGL library function by name.
@@ -3295,7 +3295,7 @@ function SDL_GL_GetProcAddress(proc: PAnsiChar): TSDL_FunctionPointer; cdecl;
  * \sa SDL_EGL_GetCurrentDisplay
   }
 function SDL_EGL_GetProcAddress(proc: PAnsiChar): TSDL_FunctionPointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_EGL_GetProcAddress' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_EGL_GetProcAddress' {$ENDIF};
 
 {*
  * Unload the OpenGL library previously loaded by SDL_GL_LoadLibrary().
@@ -3307,7 +3307,7 @@ function SDL_EGL_GetProcAddress(proc: PAnsiChar): TSDL_FunctionPointer; cdecl;
  * \sa SDL_GL_LoadLibrary
   }
 procedure SDL_GL_UnloadLibrary; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_UnloadLibrary' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GL_UnloadLibrary' {$ENDIF};
 
 {*
  * Check if an OpenGL extension is supported for the current context.
@@ -3331,7 +3331,7 @@ procedure SDL_GL_UnloadLibrary; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GL_ExtensionSupported(extension: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_ExtensionSupported' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GL_ExtensionSupported' {$ENDIF};
 
 {*
  * Reset all previously set OpenGL context attributes to their default values.
@@ -3344,7 +3344,7 @@ function SDL_GL_ExtensionSupported(extension: PAnsiChar): Boolean; cdecl;
  * \sa SDL_GL_SetAttribute
   }
 procedure SDL_GL_ResetAttributes; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_ResetAttributes' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GL_ResetAttributes' {$ENDIF};
 
 {*
  * Set an OpenGL window attribute before window creation.
@@ -3368,7 +3368,7 @@ procedure SDL_GL_ResetAttributes; cdecl;
  * \sa SDL_GL_ResetAttributes
   }
 function SDL_GL_SetAttribute(attr: TSDL_GLAttr; value: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_SetAttribute' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GL_SetAttribute' {$ENDIF};
 
 {*
  * Get the actual value for an attribute from the current context.
@@ -3387,7 +3387,7 @@ function SDL_GL_SetAttribute(attr: TSDL_GLAttr; value: cint): Boolean; cdecl;
  * \sa SDL_GL_SetAttribute
   }
 function SDL_GL_GetAttribute(attr: TSDL_GLAttr; value: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_GetAttribute' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GL_GetAttribute' {$ENDIF};
 
 {*
  * Create an OpenGL context for an OpenGL window, and make it current.
@@ -3418,7 +3418,7 @@ function SDL_GL_GetAttribute(attr: TSDL_GLAttr; value: pcint): Boolean; cdecl;
  * \sa SDL_GL_MakeCurrent
   }
 function SDL_GL_CreateContext(window: PSDL_Window): TSDL_GLContext; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_CreateContext' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GL_CreateContext' {$ENDIF};
 
 {*
  * Set up an OpenGL context for rendering into an OpenGL window.
@@ -3437,7 +3437,7 @@ function SDL_GL_CreateContext(window: PSDL_Window): TSDL_GLContext; cdecl;
  * \sa SDL_GL_CreateContext
   }
 function SDL_GL_MakeCurrent(window: PSDL_Window; context: TSDL_GLContext): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_MakeCurrent' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GL_MakeCurrent' {$ENDIF};
 
 {*
  * Get the currently active OpenGL window.
@@ -3450,7 +3450,7 @@ function SDL_GL_MakeCurrent(window: PSDL_Window; context: TSDL_GLContext): Boole
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GL_GetCurrentWindow: PSDL_Window; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_GetCurrentWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GL_GetCurrentWindow' {$ENDIF};
 
 {*
  * Get the currently active OpenGL context.
@@ -3465,7 +3465,7 @@ function SDL_GL_GetCurrentWindow: PSDL_Window; cdecl;
  * \sa SDL_GL_MakeCurrent
   }
 function SDL_GL_GetCurrentContext: TSDL_GLContext; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_GetCurrentContext' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GL_GetCurrentContext' {$ENDIF};
 
 {*
  * Get the currently active EGL display.
@@ -3478,7 +3478,7 @@ function SDL_GL_GetCurrentContext: TSDL_GLContext; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_EGL_GetCurrentDisplay: TSDL_EGLDisplay; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_EGL_GetCurrentDisplay' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_EGL_GetCurrentDisplay' {$ENDIF};
 
 {*
  * Get the currently active EGL config.
@@ -3491,7 +3491,7 @@ function SDL_EGL_GetCurrentDisplay: TSDL_EGLDisplay; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_EGL_GetCurrentConfig: TSDL_EGLConfig; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_EGL_GetCurrentConfig' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_EGL_GetCurrentConfig' {$ENDIF};
 
 {*
  * Get the EGL surface associated with the window.
@@ -3505,7 +3505,7 @@ function SDL_EGL_GetCurrentConfig: TSDL_EGLConfig; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_EGL_GetWindowSurface(window: PSDL_Window): TSDL_EGLSurface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_EGL_GetWindowSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_EGL_GetWindowSurface' {$ENDIF};
 
 {*
  * Sets the callbacks for defining custom EGLAttrib arrays for EGL
@@ -3528,7 +3528,7 @@ function SDL_EGL_GetWindowSurface(window: PSDL_Window): TSDL_EGLSurface; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_EGL_SetAttributeCallbacks(platformAttribCallback: TSDL_EGLAttribArrayCallback; surfaceAttribCallback: TSDL_EGLIntArrayCallback; contextAttribCallback: TSDL_EGLIntArrayCallback; userdata: Pointer); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_EGL_SetAttributeCallbacks' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_EGL_SetAttributeCallbacks' {$ENDIF};
 
 {*
  * Set the swap interval for the current OpenGL context.
@@ -3560,7 +3560,7 @@ procedure SDL_EGL_SetAttributeCallbacks(platformAttribCallback: TSDL_EGLAttribAr
  * \sa SDL_GL_GetSwapInterval
   }
 function SDL_GL_SetSwapInterval(interval: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_SetSwapInterval' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GL_SetSwapInterval' {$ENDIF};
 
 {*
  * Get the swap interval for the current OpenGL context.
@@ -3582,7 +3582,7 @@ function SDL_GL_SetSwapInterval(interval: cint): Boolean; cdecl;
  * \sa SDL_GL_SetSwapInterval
   }
 function SDL_GL_GetSwapInterval(interval: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_GetSwapInterval' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GL_GetSwapInterval' {$ENDIF};
 
 {*
  * Update a window with OpenGL rendering.
@@ -3603,7 +3603,7 @@ function SDL_GL_GetSwapInterval(interval: pcint): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GL_SwapWindow(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_SwapWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GL_SwapWindow' {$ENDIF};
 
 {*
  * Delete an OpenGL context.
@@ -3619,4 +3619,4 @@ function SDL_GL_SwapWindow(window: PSDL_Window): Boolean; cdecl;
  * \sa SDL_GL_CreateContext
   }
 function SDL_GL_DestroyContext(context: TSDL_GLContext): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_DestroyContext' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GL_DestroyContext' {$ENDIF};

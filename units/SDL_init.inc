@@ -217,7 +217,7 @@ type
   }
 
 function SDL_Init(flags: TSDL_InitFlags): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_Init' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_Init' {$ENDIF};
 
 {*
  * Compatibility function to initialize the SDL library.
@@ -237,7 +237,7 @@ function SDL_Init(flags: TSDL_InitFlags): Boolean; cdecl;
  * \sa SDL_QuitSubSystem
   }
 function SDL_InitSubSystem(flags: TSDL_InitFlags): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_InitSubSystem' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_InitSubSystem' {$ENDIF};
 
 {*
  * Shut down specific SDL subsystems.
@@ -255,7 +255,7 @@ function SDL_InitSubSystem(flags: TSDL_InitFlags): Boolean; cdecl;
  * \sa SDL_Quit
   }
 procedure SDL_QuitSubSystem(flags: TSDL_InitFlags); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_QuitSubSystem' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_QuitSubSystem' {$ENDIF};
 
 {*
  * Get a mask of the specified subsystems which are currently initialized.
@@ -272,7 +272,7 @@ procedure SDL_QuitSubSystem(flags: TSDL_InitFlags); cdecl;
  * \sa SDL_InitSubSystem
   }
 function SDL_WasInit(flags: TSDL_InitFlags): TSDL_InitFlags; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WasInit' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WasInit' {$ENDIF};
 
 {*
  * Clean up all initialized subsystems.
@@ -293,7 +293,7 @@ function SDL_WasInit(flags: TSDL_InitFlags): TSDL_InitFlags; cdecl;
  * \sa SDL_QuitSubSystem
   }
 procedure SDL_Quit; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_Quit' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_Quit' {$ENDIF};
 
 {**
  * Return whether this is the main thread.
@@ -314,7 +314,7 @@ procedure SDL_Quit; cdecl;
  * \sa SDL_RunOnMainThread
  *}
 function SDL_IsMainThread(): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_IsMainThread' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_IsMainThread' {$ENDIF};
 
 type
   PPSDL_MainThreadCallback = ^PSDL_MainThreadCallback;
@@ -360,7 +360,7 @@ function SDL_RunOnMainThread(
     userdata: Pointer;
     wait_complete: Boolean
 ): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RunOnMainThread' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RunOnMainThread' {$ENDIF};
 
 {*
  * Specify basic metadata about your app.
@@ -399,7 +399,7 @@ function SDL_RunOnMainThread(
  * \sa SDL_SetAppMetadataProperty
   }
 function SDL_SetAppMetadata(appname: PAnsiChar; appversion: PAnsiChar; appidentifier: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetAppMetadata' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetAppMetadata' {$ENDIF};
 
 {*
  * Specify metadata about your app through a set of properties.
@@ -463,7 +463,7 @@ function SDL_SetAppMetadata(appname: PAnsiChar; appversion: PAnsiChar; appidenti
  * \sa SDL_SetAppMetadata
   }
 function SDL_SetAppMetadataProperty(name: PAnsiChar; value: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetAppMetadataProperty' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetAppMetadataProperty' {$ENDIF};
 
 const
   SDL_PROP_APP_METADATA_NAME_STRING = 'SDL.app.metadata.name';
@@ -496,4 +496,4 @@ const
  * \sa SDL_SetAppMetadataProperty
   }
 function SDL_GetAppMetadataProperty(name: PAnsiChar): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAppMetadataProperty' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAppMetadataProperty' {$ENDIF};

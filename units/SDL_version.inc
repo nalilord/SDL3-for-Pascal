@@ -132,7 +132,7 @@ function SDL_VERSION_ATLEAST(X, Y, Z: Integer): Boolean;
  * \sa SDL_GetRevision
   }
 function SDL_GetVersion: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetVersion' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetVersion' {$ENDIF};
 
 {*
  * Get the code revision of the SDL library that is linked against your
@@ -162,5 +162,5 @@ function SDL_GetVersion: cint; cdecl;
  * \sa SDL_GetVersion
   }
 function SDL_GetRevision: PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRevision' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRevision' {$ENDIF};
 

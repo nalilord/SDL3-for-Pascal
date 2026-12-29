@@ -308,7 +308,7 @@ type
  * \sa SDL_ReadStorageFile
   }
 function SDL_OpenTitleStorage(override: PAnsiChar; props: TSDL_PropertiesID): PSDL_Storage; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_OpenTitleStorage' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_OpenTitleStorage' {$ENDIF};
 
 {*
  * Opens up a container for a user's unique read/write filesystem.
@@ -335,7 +335,7 @@ function SDL_OpenTitleStorage(override: PAnsiChar; props: TSDL_PropertiesID): PS
  * \sa SDL_WriteStorageFile
   }
 function SDL_OpenUserStorage(org: PAnsiChar; app: PAnsiChar; props: TSDL_PropertiesID): PSDL_Storage; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_OpenUserStorage' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_OpenUserStorage' {$ENDIF};
 
 {*
  * Opens up a container for local filesystem storage.
@@ -360,7 +360,7 @@ function SDL_OpenUserStorage(org: PAnsiChar; app: PAnsiChar; props: TSDL_Propert
  * \sa SDL_WriteStorageFile
   }
 function SDL_OpenFileStorage(path: PAnsiChar): PSDL_Storage; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_OpenFileStorage' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_OpenFileStorage' {$ENDIF};
 
 {*
  * Opens up a container using a client-provided storage interface.
@@ -390,7 +390,7 @@ function SDL_OpenFileStorage(path: PAnsiChar): PSDL_Storage; cdecl;
  * \sa SDL_WriteStorageFile
   }
 function SDL_OpenStorage(iface: PSDL_StorageInterface; userdata: Pointer): PSDL_Storage; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_OpenStorage' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_OpenStorage' {$ENDIF};
 
 {*
  * Closes and frees a storage container.
@@ -409,7 +409,7 @@ function SDL_OpenStorage(iface: PSDL_StorageInterface; userdata: Pointer): PSDL_
  * \sa SDL_OpenUserStorage
   }
 function SDL_CloseStorage(storage: PSDL_Storage): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CloseStorage' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CloseStorage' {$ENDIF};
 
 {*
  * Checks if the storage container is ready to use.
@@ -425,7 +425,7 @@ function SDL_CloseStorage(storage: PSDL_Storage): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_StorageReady(storage: PSDL_Storage): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_StorageReady' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_StorageReady' {$ENDIF};
 
 {*
  * Query the size of a file within a storage container.
@@ -442,7 +442,7 @@ function SDL_StorageReady(storage: PSDL_Storage): Boolean; cdecl;
  * \sa SDL_StorageReady
   }
 function SDL_GetStorageFileSize(storage: PSDL_Storage; path: PAnsiChar; length: pcuint64): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetStorageFileSize' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetStorageFileSize' {$ENDIF};
 
 {*
  * Synchronously read a file from a storage container into a client-provided
@@ -466,7 +466,7 @@ function SDL_GetStorageFileSize(storage: PSDL_Storage; path: PAnsiChar; length: 
  * \sa SDL_WriteStorageFile
   }
 function SDL_ReadStorageFile(storage: PSDL_Storage; path: PAnsiChar; destination: Pointer; length: cuint64): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadStorageFile' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadStorageFile' {$ENDIF};
 
 {*
  * Synchronously write a file from client memory into a storage container.
@@ -485,7 +485,7 @@ function SDL_ReadStorageFile(storage: PSDL_Storage; path: PAnsiChar; destination
  * \sa SDL_StorageReady
   }
 function SDL_WriteStorageFile(storage: PSDL_Storage; path: PAnsiChar; source: Pointer; length: cuint64): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteStorageFile' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteStorageFile' {$ENDIF};
 
 {*
  * Create a directory in a writable storage container.
@@ -500,7 +500,7 @@ function SDL_WriteStorageFile(storage: PSDL_Storage; path: PAnsiChar; source: Po
  * \sa SDL_StorageReady
   }
 function SDL_CreateStorageDirectory(storage: PSDL_Storage; path: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateStorageDirectory' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateStorageDirectory' {$ENDIF};
 
 {*
  * Enumerate a directory in a storage container through a callback function.
@@ -530,7 +530,7 @@ function SDL_CreateStorageDirectory(storage: PSDL_Storage; path: PAnsiChar): Boo
  * \sa SDL_StorageReady
   }
 function SDL_EnumerateStorageDirectory(storage: PSDL_Storage; path: PAnsiChar; callback: TSDL_EnumerateDirectoryCallback; userdata: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_EnumerateStorageDirectory' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_EnumerateStorageDirectory' {$ENDIF};
 
 {*
  * Remove a file or an empty directory in a writable storage container.
@@ -545,7 +545,7 @@ function SDL_EnumerateStorageDirectory(storage: PSDL_Storage; path: PAnsiChar; c
  * \sa SDL_StorageReady
   }
 function SDL_RemoveStoragePath(storage: PSDL_Storage; path: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RemoveStoragePath' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RemoveStoragePath' {$ENDIF};
 
 {*
  * Rename a file or directory in a writable storage container.
@@ -561,7 +561,7 @@ function SDL_RemoveStoragePath(storage: PSDL_Storage; path: PAnsiChar): Boolean;
  * \sa SDL_StorageReady
   }
 function SDL_RenameStoragePath(storage: PSDL_Storage; oldpath: PAnsiChar; newpath: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenameStoragePath' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenameStoragePath' {$ENDIF};
 
 {*
  * Copy a file in a writable storage container.
@@ -577,7 +577,7 @@ function SDL_RenameStoragePath(storage: PSDL_Storage; oldpath: PAnsiChar; newpat
  * \sa SDL_StorageReady
   }
 function SDL_CopyStorageFile(storage: PSDL_Storage; oldpath: PAnsiChar; newpath: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CopyStorageFile' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CopyStorageFile' {$ENDIF};
 
 {*
  * Get information about a filesystem path in a storage container.
@@ -594,7 +594,7 @@ function SDL_CopyStorageFile(storage: PSDL_Storage; oldpath: PAnsiChar; newpath:
  * \sa SDL_StorageReady
   }
 function SDL_GetStoragePathInfo(storage: PSDL_Storage; path: PAnsiChar; info: PSDL_PathInfo): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetStoragePathInfo' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetStoragePathInfo' {$ENDIF};
 
 {*
  * Queries the remaining space in a storage container.
@@ -608,7 +608,7 @@ function SDL_GetStoragePathInfo(storage: PSDL_Storage; path: PAnsiChar; info: PS
  * \sa SDL_WriteStorageFile
   }
 function SDL_GetStorageSpaceRemaining(storage: PSDL_Storage): cuint64; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetStorageSpaceRemaining' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetStorageSpaceRemaining' {$ENDIF};
 
 {*
  * Enumerate a directory tree, filtered by pattern, and return a list.
@@ -649,5 +649,5 @@ function SDL_GetStorageSpaceRemaining(storage: PSDL_Storage): cuint64; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GlobStorageDirectory(storage: PSDL_Storage; path: PAnsiChar; pattern: PAnsiChar; flags: TSDL_GlobFlags; count: pcint):PPAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GlobStorageDirectory' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GlobStorageDirectory' {$ENDIF};
 

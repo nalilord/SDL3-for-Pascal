@@ -90,7 +90,7 @@ type
  * \sa SDL_DestroyTray
  *}
 function SDL_CreateTray(icon: PSDL_Surface; const tooltip: PAnsiChar): PSDL_Tray; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateTray' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateTray' {$ENDIF};
 
 {**
  * Updates the system tray icon's icon.
@@ -106,7 +106,7 @@ function SDL_CreateTray(icon: PSDL_Surface; const tooltip: PAnsiChar): PSDL_Tray
  * \sa SDL_CreateTray
  *}
 procedure SDL_SetTrayIcon(tray: PSDL_Tray; icon: PSDL_Surface); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTrayIcon' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetTrayIcon' {$ENDIF};
 
 {**
  * Updates the system tray icon's tooltip.
@@ -122,7 +122,7 @@ procedure SDL_SetTrayIcon(tray: PSDL_Tray; icon: PSDL_Surface); cdecl;
  * \sa SDL_CreateTray
  *}
 procedure SDL_SetTrayTooltip(tray: PSDL_Tray; const tooltip: PAnsiChar); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTrayTooltip' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetTrayTooltip' {$ENDIF};
 
 {**
  * Create a menu for a system tray.
@@ -147,7 +147,7 @@ procedure SDL_SetTrayTooltip(tray: PSDL_Tray; const tooltip: PAnsiChar); cdecl;
  * \sa SDL_GetTrayMenuParentTray
  *}
 function SDL_CreateTrayMenu(tray: PSDL_Tray): PSDL_TrayMenu; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateTrayMenu' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateTrayMenu' {$ENDIF};
 
 {**
  * Create a submenu for a system tray entry.
@@ -172,7 +172,7 @@ function SDL_CreateTrayMenu(tray: PSDL_Tray): PSDL_TrayMenu; cdecl;
  * \sa SDL_GetTrayMenuParentEntry
  *}
 function SDL_CreateTraySubmenu(entry: PSDL_TrayEntry): PSDL_TrayMenu; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateTraySubmenu' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateTraySubmenu' {$ENDIF};
 
 {**
  * Gets a previously created tray menu.
@@ -197,7 +197,7 @@ function SDL_CreateTraySubmenu(entry: PSDL_TrayEntry): PSDL_TrayMenu; cdecl;
  * \sa SDL_CreateTrayMenu
  *}
 function SDL_GetTrayMenu(tray: PSDL_Tray): PSDL_TrayMenu; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTrayMenu' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTrayMenu' {$ENDIF};
 
 {**
  * Gets a previously created tray entry submenu.
@@ -222,7 +222,7 @@ function SDL_GetTrayMenu(tray: PSDL_Tray): PSDL_TrayMenu; cdecl;
  * \sa SDL_CreateTraySubmenu
  *}
 function SDL_GetTraySubmenu(entry: PSDL_TrayEntry): PSDL_TrayMenu; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTraySubmenu' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTraySubmenu' {$ENDIF};
 
 {**
  * Returns a list of entries in the menu, in order.
@@ -243,7 +243,7 @@ function SDL_GetTraySubmenu(entry: PSDL_TrayEntry): PSDL_TrayMenu; cdecl;
  * \sa SDL_InsertTrayEntryAt
  *}
 function SDL_GetTrayEntries(menu: PSDL_TrayMenu; count: pcint): PPSDL_TrayEntry; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTrayEntries' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTrayEntries' {$ENDIF};
 
 {**
  * Removes a tray entry.
@@ -259,7 +259,7 @@ function SDL_GetTrayEntries(menu: PSDL_TrayMenu; count: pcint): PPSDL_TrayEntry;
  * \sa SDL_InsertTrayEntryAt
  *}
 procedure SDL_RemoveTrayEntry(entry: PSDL_TrayEntry); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RemoveTrayEntry' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RemoveTrayEntry' {$ENDIF};
 
 {**
  * Insert a tray entry at a given position.
@@ -293,7 +293,7 @@ function SDL_InsertTrayEntryAt(
   const label_: PAnsiChar;
   flags: TSDL_TrayEntryFlags
 ): PSDL_TrayEntry; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_InsertTrayEntryAt' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_InsertTrayEntryAt' {$ENDIF};
 
 {**
  * Sets the label of an entry.
@@ -316,7 +316,7 @@ function SDL_InsertTrayEntryAt(
  * \sa SDL_GetTrayEntryLabel
  *}
 procedure SDL_SetTrayEntryLabel(entry: PSDL_TrayEntry; const label_: PAnsiChar); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTrayEntryLabel' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetTrayEntryLabel' {$ENDIF};
 
 {**
  * Gets the label of an entry.
@@ -336,7 +336,7 @@ procedure SDL_SetTrayEntryLabel(entry: PSDL_TrayEntry; const label_: PAnsiChar);
  * \sa SDL_SetTrayEntryLabel
  *}
 function SDL_GetTrayEntryLabel(entry: PSDL_TrayEntry): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTrayEntryLabel' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTrayEntryLabel' {$ENDIF};
 
 {**
  * Sets whether or not an entry is checked.
@@ -356,7 +356,7 @@ function SDL_GetTrayEntryLabel(entry: PSDL_TrayEntry): PAnsiChar; cdecl;
  * \sa SDL_GetTrayEntryChecked
  *}
 procedure SDL_SetTrayEntryChecked(entry: PSDL_TrayEntry; checked: Boolean); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTrayEntryChecked' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetTrayEntryChecked' {$ENDIF};
 
 {**
  * Gets whether or not an entry is checked.
@@ -376,7 +376,7 @@ procedure SDL_SetTrayEntryChecked(entry: PSDL_TrayEntry; checked: Boolean); cdec
  * \sa SDL_SetTrayEntryChecked
  *}
 function SDL_GetTrayEntryChecked(entry: PSDL_TrayEntry): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTrayEntryChecked' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTrayEntryChecked' {$ENDIF};
 
 {**
  * Sets whether or not an entry is enabled.
@@ -394,7 +394,7 @@ function SDL_GetTrayEntryChecked(entry: PSDL_TrayEntry): Boolean; cdecl;
  * \sa SDL_GetTrayEntryEnabled
  *}
 procedure SDL_SetTrayEntryEnabled(entry: PSDL_TrayEntry; enabled: Boolean); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTrayEntryEnabled' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetTrayEntryEnabled' {$ENDIF};
 
 {**
  * Gets whether or not an entry is enabled.
@@ -412,7 +412,7 @@ procedure SDL_SetTrayEntryEnabled(entry: PSDL_TrayEntry; enabled: Boolean); cdec
  * \sa SDL_SetTrayEntryEnabled
  *}
 function SDL_GetTrayEntryEnabled(entry: PSDL_TrayEntry): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTrayEntryEnabled' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTrayEntryEnabled' {$ENDIF};
 
 {**
  * Sets a callback to be invoked when the entry is selected.
@@ -431,7 +431,7 @@ function SDL_GetTrayEntryEnabled(entry: PSDL_TrayEntry): Boolean; cdecl;
  * \sa SDL_InsertTrayEntryAt
  *}
 procedure SDL_SetTrayEntryCallback(entry: PSDL_TrayEntry; callback: PSDL_TrayCallback; userdata: Pointer); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTrayEntryCallback' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetTrayEntryCallback' {$ENDIF};
 
 {**
  * Simulate a click on a tray entry.
@@ -444,7 +444,7 @@ procedure SDL_SetTrayEntryCallback(entry: PSDL_TrayEntry; callback: PSDL_TrayCal
  * \since This function is available since SDL 3.2.0.
  *}
 procedure SDL_ClickTrayEntry(entry: PSDL_TrayEntry); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ClickTrayEntry' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ClickTrayEntry' {$ENDIF};
 
 {**
  * Destroys a tray object.
@@ -461,7 +461,7 @@ procedure SDL_ClickTrayEntry(entry: PSDL_TrayEntry); cdecl;
  * \sa SDL_CreateTray
  *}
 procedure SDL_DestroyTray(tray: PSDL_Tray); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyTray' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyTray' {$ENDIF};
 
 {**
  * Gets the menu containing a certain tray entry.
@@ -477,7 +477,7 @@ procedure SDL_DestroyTray(tray: PSDL_Tray); cdecl;
  * \sa SDL_InsertTrayEntryAt
  *}
 function SDL_GetTrayEntryParent(entry: PSDL_TrayEntry): PSDL_TrayMenu; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTrayEntryParent' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTrayEntryParent' {$ENDIF};
 
 {**
  * Gets the entry for which the menu is a submenu, if the current menu is a
@@ -498,7 +498,7 @@ function SDL_GetTrayEntryParent(entry: PSDL_TrayEntry): PSDL_TrayMenu; cdecl;
  * \sa SDL_GetTrayMenuParentTray
  *}
 function SDL_GetTrayMenuParentEntry(menu: PSDL_TrayMenu): PSDL_TrayEntry; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTrayMenuParentEntry' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTrayMenuParentEntry' {$ENDIF};
 
 {**
  * Gets the tray for which this menu is the first-level menu, if the current
@@ -519,7 +519,7 @@ function SDL_GetTrayMenuParentEntry(menu: PSDL_TrayMenu): PSDL_TrayEntry; cdecl;
  * \sa SDL_GetTrayMenuParentEntry
  *}
 function SDL_GetTrayMenuParentTray(menu: PSDL_TrayMenu): PSDL_Tray; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTrayMenuParentTray' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTrayMenuParentTray' {$ENDIF};
 
 {**
  * Update the trays.
@@ -532,4 +532,4 @@ function SDL_GetTrayMenuParentTray(menu: PSDL_TrayMenu): PSDL_Tray; cdecl;
  * \since This function is available since SDL 3.2.0.
  *}
 procedure SDL_UpdateTrays(); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UpdateTrays' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UpdateTrays' {$ENDIF};

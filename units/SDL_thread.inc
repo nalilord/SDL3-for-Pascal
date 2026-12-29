@@ -197,7 +197,7 @@ type
           macros directly and take care of different "runtimes" manually.
           Is this correct?  }
 //function SDL_CreateThread(fn: TSDL_ThreadFunction; name: PAnsiChar; data: Pointer): PSDL_Thread; cdecl;
-//  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateThread' {$ENDIF} {$ENDIF};
+//  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateThread' {$ENDIF};
 
 {*
  * Create a new thread with with the specified properties.
@@ -269,7 +269,7 @@ type
           macros directly and take care of different "runtimes" manually.
           Is this correct?  }
 //function SDL_CreateThreadWithProperties(props: TSDL_PropertiesID): PSDL_Thread; cdecl;
-//  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateThreadWithProperties' {$ENDIF} {$ENDIF};
+//  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateThreadWithProperties' {$ENDIF};
 
 { #note : SDL3-for-Pascal: These constants are defined again at the macro
           definitions. }
@@ -354,7 +354,7 @@ type
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_CreateThreadRuntime(fn: TSDL_ThreadFunction; name: PAnsiChar; data: Pointer; pfnBeginThread: TSDL_FunctionPointer; pfnEndThread: TSDL_FunctionPointer): PSDL_Thread; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateThreadRuntime' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateThreadRuntime' {$ENDIF};
 
 {*
  * The actual entry point for SDL_CreateThreadWithProperties.
@@ -371,7 +371,7 @@ function SDL_CreateThreadRuntime(fn: TSDL_ThreadFunction; name: PAnsiChar; data:
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_CreateThreadWithPropertiesRuntime(props: TSDL_PropertiesID; pfnBeginThread: TSDL_FunctionPointer; pfnEndThread: TSDL_FunctionPointer): PSDL_Thread; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateThreadWithPropertiesRuntime' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateThreadWithPropertiesRuntime' {$ENDIF};
 
 
 function SDL_CreateThread(fn: TSDL_ThreadFunction; name: PAnsiChar; data: Pointer): PSDL_Thread;
@@ -394,7 +394,7 @@ const
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetThreadName(thread: PSDL_Thread): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetThreadName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetThreadName' {$ENDIF};
 
 {*
  * Get the thread identifier for the current thread.
@@ -415,7 +415,7 @@ function SDL_GetThreadName(thread: PSDL_Thread): PAnsiChar; cdecl;
  * \sa SDL_GetThreadID
   }
 function SDL_GetCurrentThreadID: TSDL_ThreadID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCurrentThreadID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCurrentThreadID' {$ENDIF};
 
 {*
  * Get the thread identifier for the specified thread.
@@ -435,7 +435,7 @@ function SDL_GetCurrentThreadID: TSDL_ThreadID; cdecl;
  * \sa SDL_GetCurrentThreadID
   }
 function SDL_GetThreadID(thread: PSDL_Thread): TSDL_ThreadID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetThreadID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetThreadID' {$ENDIF};
 
 {*
  * Set the priority for the current thread.
@@ -453,7 +453,7 @@ function SDL_GetThreadID(thread: PSDL_Thread): TSDL_ThreadID; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_SetCurrentThreadPriority(priority: TSDL_ThreadPriority): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetCurrentThreadPriority' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetCurrentThreadPriority' {$ENDIF};
 
 {*
  * Wait for a thread to finish.
@@ -492,7 +492,7 @@ function SDL_SetCurrentThreadPriority(priority: TSDL_ThreadPriority): Boolean; c
  * \sa SDL_DetachThread
   }
 procedure SDL_WaitThread(thread: PSDL_Thread; status: pcint); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WaitThread' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WaitThread' {$ENDIF};
 
 {*
  * Get the current state of a thread.
@@ -508,7 +508,7 @@ procedure SDL_WaitThread(thread: PSDL_Thread; status: pcint); cdecl;
  * \sa SDL_ThreadState
   }
 function SDL_GetThreadState(thread: PSDL_Thread): TSDL_ThreadState; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetThreadState' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetThreadState' {$ENDIF};
 
 {*
  * Let a thread clean up on exit without intervention.
@@ -547,7 +547,7 @@ function SDL_GetThreadState(thread: PSDL_Thread): TSDL_ThreadState; cdecl;
  * \sa SDL_WaitThread
   }
 procedure SDL_DetachThread(thread: PSDL_Thread); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DetachThread' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DetachThread' {$ENDIF};
 
 {*
  * Get the current thread's value associated with a thread local storage ID.
@@ -563,7 +563,7 @@ procedure SDL_DetachThread(thread: PSDL_Thread); cdecl;
  * \sa SDL_SetTLS
   }
 function SDL_GetTLS(id: PSDL_TLSID): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTLS' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTLS' {$ENDIF};
 
 {*
  * The callback used to cleanup data passed to SDL_SetTLS.
@@ -606,7 +606,7 @@ type
  * \sa SDL_GetTLS
   }
 function SDL_SetTLS(id: PSDL_TLSID; value: Pointer; destructor_: TSDL_TLSDestructorCallback): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTLS' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetTLS' {$ENDIF};
 
 {*
  * Cleanup all TLS data for this thread.
@@ -620,5 +620,5 @@ function SDL_SetTLS(id: PSDL_TLSID; value: Pointer; destructor_: TSDL_TLSDestruc
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_CleanupTLS; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CleanupTLS' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CleanupTLS' {$ENDIF};
 

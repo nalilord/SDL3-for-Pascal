@@ -161,4 +161,4 @@ const
 
 { Returns the device type if known. Available since SDL 3.4.0. }
 function SDL_GetPenDeviceType(instance_id: TSDL_PenID): TSDL_PenDeviceType; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPenDeviceType' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetPenDeviceType' {$ENDIF};

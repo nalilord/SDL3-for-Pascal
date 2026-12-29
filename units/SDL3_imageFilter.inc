@@ -14,109 +14,109 @@
 
 // SDL_imageFilterAdd: D = saturation255(S1 + S2)
 function SDL_imageFilterAdd(Src1, Src2, Dest: pcuint8; length: cuint): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterAdd' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterAdd' {$ENDIF};
 
 //  SDL_imageFilterMean: D = S1/2 + S2/2
 function SDL_imageFilterMean(Src1, Src2, Dest: pcuint8; length: cuint): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterMean' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterMean' {$ENDIF};
 
 //  SDL_imageFilterSub: D = saturation0(S1 - S2)
 function SDL_imageFilterSub(Src1, Src2, Dest: pcuint8; length: cuint): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterSub' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterSub' {$ENDIF};
 
 //  SDL_imageFilterAbsDiff: D = | S1 - S2 |
 function SDL_imageFilterAbsDiff(Src1, Src2, Dest: pcuint8; length: cuint): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterAbsDiff' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterAbsDiff' {$ENDIF};
 
 //  SDL_imageFilterMult: D = saturation(S1 * S2)
 function SDL_imageFilterMult(Src1, Src2, Dest: pcuint8; length: cuint): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterMult' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterMult' {$ENDIF};
 
 //  SDL_imageFilterMultNor: D = S1 * S2
 function SDL_imageFilterMultNor(Src1, Src2, Dest: pcuint8; length: cuint): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterMultNor' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterMultNor' {$ENDIF};
 
 //  SDL_imageFilterMultDivby2: D = saturation255(S1/2 * S2)
 function SDL_imageFilterMultDivby2(Src1, Src2, Dest: pcuint8; length: cuint): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterMultDivby2' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterMultDivby2' {$ENDIF};
 
 //  SDL_imageFilterMultDivby4: D = saturation255(S1/2 * S2/2)
 function SDL_imageFilterMultDivby4(Src1, Src2, Dest: pcuint8; length: cuint): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterMultDivby4' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterMultDivby4' {$ENDIF};
 
 //  SDL_imageFilterBitAnd: D = S1 & S2
 function SDL_imageFilterBitAnd(Src1, Src2, Dest: pcuint8; length: cuint): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterBitAnd' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterBitAnd' {$ENDIF};
 
 //  SDL_imageFilterBitOr: D = S1 | S2
 function SDL_imageFilterBitOr(Src1, Src2, Dest: pcuint8; length: cuint): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterBitOr' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterBitOr' {$ENDIF};
 
 //  SDL_imageFilterDiv: D = S1 / S2
 function SDL_imageFilterDiv(Src1, Src2, Dest: pcuint8; length: cuint): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterDiv' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterDiv' {$ENDIF};
 
 //  SDL_imageFilterBitNegation: D = !S
 function SDL_imageFilterBitNegation(Src1, Dest: pcuint8; length: cuint): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterBitNegation' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterBitNegation' {$ENDIF};
 
 //  SDL_imageFilterAddByte: D = saturation255(S + C)
 function SDL_imageFilterAddByte(Src1, Dest: pcuint8; length: cuint; C: cuint8): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterAddByte' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterAddByte' {$ENDIF};
 
 //  SDL_imageFilterAddUint: D = saturation255(S + (uint)C)
 function SDL_imageFilterAddUint(Src1, Dest: pcuint8; length, bpp, C: cuint): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterAddUint' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterAddUint' {$ENDIF};
 
 //  SDL_imageFilterAddByteToHalf: D = saturation255(S/2 + C)
 function SDL_imageFilterAddByteToHalf(Src1, Dest: pcuint8; length: cuint; C: cuint8): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterAddByteToHalf' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterAddByteToHalf' {$ENDIF};
 
 //  SDL_imageFilterSubByte: D = saturation0(S - C)
 function SDL_imageFilterSubByte(Src1, Dest: pcuint8; length: cuint; C: cuint8): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterSubByte' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterSubByte' {$ENDIF};
 
 //  SDL_imageFilterSubUint: D = saturation0(S - (uint)C)
 function SDL_imageFilterSubUint(Src1, Dest: pcuint8; length, bpp, C: cuint): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterSubUint' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterSubUint' {$ENDIF};
 
 //  SDL_imageFilterShiftRight: D = saturation0(S >> N)
 function SDL_imageFilterShiftRight(Src1, Dest: pcuint8; length: cuint; N: cuint8): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterShiftRight' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterShiftRight' {$ENDIF};
 
 //  SDL_imageFilterShiftRightUint: D = saturation0((uint)S >> N)
 function SDL_imageFilterShiftRightUint(Src1, Dest: pcuint8; length: cuint; N: cuint8): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterShiftRightUint' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterShiftRightUint' {$ENDIF};
 
 //  SDL_imageFilterMultByByte: D = saturation255(S * C)
 function SDL_imageFilterMultByByte(Src1, Dest: pcuint8; length: cuint; C: cuint8): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterMultByByte' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterMultByByte' {$ENDIF};
 
 //  SDL_imageFilterShiftRightAndMultByByte: D = saturation255((S >> N) * C)
 function SDL_imageFilterShiftRightAndMultByByte(Src1, Dest: pcuint8; length: cuint; N, C: cuint8): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterShiftRightAndMultByByte' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterShiftRightAndMultByByte' {$ENDIF};
 
 //  SDL_imageFilterShiftLeftByte: D = (S << N)
 function SDL_imageFilterShiftLeftByte(Src1, Dest: pcuint8; length: cuint; N: cuint8): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterShiftLeftByte' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterShiftLeftByte' {$ENDIF};
 
 //  SDL_imageFilterShiftLeftUint: D = ((uint)S << N)
 function SDL_imageFilterShiftLeftUint(Src1, Dest: pcuint8; length: cuint; N: cuint8): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterShiftLeftUint' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterShiftLeftUint' {$ENDIF};
 
 //  SDL_imageFilterShiftLeft: D = saturation255(S << N)
 function SDL_imageFilterShiftLeft(Src1, Dest: pcuint8; length: cuint; N: cuint8): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterShiftLeft' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterShiftLeft' {$ENDIF};
 
 //  SDL_imageFilterBinarizeUsingThreshold: D = S >= T ? 255:0
 function SDL_imageFilterBinarizeUsingThreshold(Src1, Dest: pcuint8; length: cuint; T: cuint8): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterBinarizeUsingThreshold' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterBinarizeUsingThreshold' {$ENDIF};
 
 //  SDL_imageFilterClipToRange: D = (S >= Tmin) & (S <= Tmax) 255:0
 function SDL_imageFilterClipToRange(Src1, Dest: pcuint8; length: cuint; Tmin, Tmax: cuint8): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterClipToRange' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterClipToRange' {$ENDIF};
 
 //  SDL_imageFilterNormalizeLinear: D = saturation255((Nmax - Nmin)/(Cmax - Cmin)*(S - Cmin) + Nmin)
 function SDL_imageFilterNormalizeLinear(Src, Dest: pcuint8; length: cuint; Cmin, Cmax, Nmin, Nmax: cint): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_imageFilterNormalizeLinear' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_imageFilterNormalizeLinear' {$ENDIF};
 

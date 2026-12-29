@@ -315,7 +315,7 @@ type
  * \sa SDL_EVENT_GAMEPAD_ADDED
   }
 function SDL_AddGamepadMapping(mapping: PAnsiChar): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AddGamepadMapping' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AddGamepadMapping' {$ENDIF};
 
 {*
  * Load a set of gamepad mappings from an SDL_IOStream.
@@ -356,7 +356,7 @@ function SDL_AddGamepadMapping(mapping: PAnsiChar): cint; cdecl;
  * \sa SDL_EVENT_GAMEPAD_ADDED
   }
 function SDL_AddGamepadMappingsFromIO(src: PSDL_IOStream; closeio: Boolean): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AddGamepadMappingsFromIO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AddGamepadMappingsFromIO' {$ENDIF};
 
 {*
  * Load a set of gamepad mappings from a file.
@@ -391,7 +391,7 @@ function SDL_AddGamepadMappingsFromIO(src: PSDL_IOStream; closeio: Boolean): cin
  * \sa SDL_EVENT_GAMEPAD_ADDED
   }
 function SDL_AddGamepadMappingsFromFile(file_: PAnsiChar): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AddGamepadMappingsFromFile' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AddGamepadMappingsFromFile' {$ENDIF};
 
 {*
  * Reinitialize the SDL mapping database to its initial state.
@@ -406,7 +406,7 @@ function SDL_AddGamepadMappingsFromFile(file_: PAnsiChar): cint; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ReloadGamepadMappings: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReloadGamepadMappings' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReloadGamepadMappings' {$ENDIF};
 
 {*
  * Get the current gamepad mappings.
@@ -423,7 +423,7 @@ function SDL_ReloadGamepadMappings: Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetGamepadMappings(count: pcint):PPAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadMappings' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadMappings' {$ENDIF};
 
 {*
  * Get the gamepad mapping string for a given GUID.
@@ -441,7 +441,7 @@ function SDL_GetGamepadMappings(count: pcint):PPAnsiChar; cdecl;
  * \sa SDL_GetJoystickGUID
   }
 function SDL_GetGamepadMappingForGUID(guid: TSDL_GUID): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadMappingForGUID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadMappingForGUID' {$ENDIF};
 
 {*
  * Get the current mapping of a gamepad.
@@ -463,7 +463,7 @@ function SDL_GetGamepadMappingForGUID(guid: TSDL_GUID): PAnsiChar; cdecl;
  * \sa SDL_SetGamepadMapping
   }
 function SDL_GetGamepadMapping(gamepad: PSDL_Gamepad): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadMapping' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadMapping' {$ENDIF};
 
 {*
  * Set the current mapping of a joystick or gamepad.
@@ -484,7 +484,7 @@ function SDL_GetGamepadMapping(gamepad: PSDL_Gamepad): PAnsiChar; cdecl;
  * \sa SDL_GetGamepadMapping
   }
 function SDL_SetGamepadMapping(instance_id: TSDL_JoystickID; mapping: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetGamepadMapping' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetGamepadMapping' {$ENDIF};
 
 {*
  * Return whether a gamepad is currently connected.
@@ -498,7 +498,7 @@ function SDL_SetGamepadMapping(instance_id: TSDL_JoystickID; mapping: PAnsiChar)
  * \sa SDL_GetGamepads
   }
 function SDL_HasGamepad: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasGamepad' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasGamepad' {$ENDIF};
 
 {*
  * Get a list of currently connected gamepads.
@@ -517,7 +517,7 @@ function SDL_HasGamepad: Boolean; cdecl;
  * \sa SDL_OpenGamepad
   }
 function SDL_GetGamepads(count: pcint): PSDL_JoystickID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepads' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepads' {$ENDIF};
 
 {*
  * Check if the given joystick is supported by the gamepad interface.
@@ -534,7 +534,7 @@ function SDL_GetGamepads(count: pcint): PSDL_JoystickID; cdecl;
  * \sa SDL_OpenGamepad
   }
 function SDL_IsGamepad(instance_id: TSDL_JoystickID): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_IsGamepad' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_IsGamepad' {$ENDIF};
 
 {*
  * Get the implementation dependent name of a gamepad.
@@ -553,7 +553,7 @@ function SDL_IsGamepad(instance_id: TSDL_JoystickID): Boolean; cdecl;
  * \sa SDL_GetGamepads
   }
 function SDL_GetGamepadNameForID(instance_id: TSDL_JoystickID): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadNameForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadNameForID' {$ENDIF};
 
 {*
  * Get the implementation dependent path of a gamepad.
@@ -572,7 +572,7 @@ function SDL_GetGamepadNameForID(instance_id: TSDL_JoystickID): PAnsiChar; cdecl
  * \sa SDL_GetGamepads
   }
 function SDL_GetGamepadPathForID(instance_id: TSDL_JoystickID): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadPathForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadPathForID' {$ENDIF};
 
 {*
  * Get the player index of a gamepad.
@@ -590,7 +590,7 @@ function SDL_GetGamepadPathForID(instance_id: TSDL_JoystickID): PAnsiChar; cdecl
  * \sa SDL_GetGamepads
   }
 function SDL_GetGamepadPlayerIndexForID(instance_id: TSDL_JoystickID): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadPlayerIndexForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadPlayerIndexForID' {$ENDIF};
 
 {*
  * Get the implementation-dependent GUID of a gamepad.
@@ -609,7 +609,7 @@ function SDL_GetGamepadPlayerIndexForID(instance_id: TSDL_JoystickID): cint; cde
  * \sa SDL_GetGamepads
   }
 function SDL_GetGamepadGUIDForID(instance_id: TSDL_JoystickID): TSDL_GUID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadGUIDForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadGUIDForID' {$ENDIF};
 
 {*
  * Get the USB vendor ID of a gamepad, if available.
@@ -629,7 +629,7 @@ function SDL_GetGamepadGUIDForID(instance_id: TSDL_JoystickID): TSDL_GUID; cdecl
  * \sa SDL_GetGamepads
   }
 function SDL_GetGamepadVendorForID(instance_id: TSDL_JoystickID): cuint16; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadVendorForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadVendorForID' {$ENDIF};
 
 {*
  * Get the USB product ID of a gamepad, if available.
@@ -649,7 +649,7 @@ function SDL_GetGamepadVendorForID(instance_id: TSDL_JoystickID): cuint16; cdecl
  * \sa SDL_GetGamepads
   }
 function SDL_GetGamepadProductForID(instance_id: TSDL_JoystickID): cuint16; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadProductForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadProductForID' {$ENDIF};
 
 {*
  * Get the product version of a gamepad, if available.
@@ -669,7 +669,7 @@ function SDL_GetGamepadProductForID(instance_id: TSDL_JoystickID): cuint16; cdec
  * \sa SDL_GetGamepads
   }
 function SDL_GetGamepadProductVersionForID(instance_id: TSDL_JoystickID): cuint16; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadProductVersionForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadProductVersionForID' {$ENDIF};
 
 {*
  * Get the type of a gamepad.
@@ -688,7 +688,7 @@ function SDL_GetGamepadProductVersionForID(instance_id: TSDL_JoystickID): cuint1
  * \sa SDL_GetRealGamepadTypeForID
   }
 function SDL_GetGamepadTypeForID(instance_id: TSDL_JoystickID): TSDL_GamepadType; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadTypeForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadTypeForID' {$ENDIF};
 
 {*
  * Get the type of a gamepad, ignoring any mapping override.
@@ -707,7 +707,7 @@ function SDL_GetGamepadTypeForID(instance_id: TSDL_JoystickID): TSDL_GamepadType
  * \sa SDL_GetRealGamepadType
   }
 function SDL_GetRealGamepadTypeForID(instance_id: TSDL_JoystickID): TSDL_GamepadType; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRealGamepadTypeForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRealGamepadTypeForID' {$ENDIF};
 
 {*
  * Get the mapping of a gamepad.
@@ -726,7 +726,7 @@ function SDL_GetRealGamepadTypeForID(instance_id: TSDL_JoystickID): TSDL_Gamepad
  * \sa SDL_GetGamepadMapping
   }
 function SDL_GetGamepadMappingForID(instance_id: TSDL_JoystickID): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadMappingForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadMappingForID' {$ENDIF};
 
 {*
  * Open a gamepad for use.
@@ -743,7 +743,7 @@ function SDL_GetGamepadMappingForID(instance_id: TSDL_JoystickID): PAnsiChar; cd
  * \sa SDL_IsGamepad
   }
 function SDL_OpenGamepad(instance_id: TSDL_JoystickID): PSDL_Gamepad; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_OpenGamepad' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_OpenGamepad' {$ENDIF};
 
 {*
  * Get the SDL_Gamepad associated with a joystick instance ID, if it has been
@@ -758,7 +758,7 @@ function SDL_OpenGamepad(instance_id: TSDL_JoystickID): PSDL_Gamepad; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetGamepadFromID(instance_id: TSDL_JoystickID): PSDL_Gamepad; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadFromID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadFromID' {$ENDIF};
 
 {*
  * Get the SDL_Gamepad associated with a player index.
@@ -774,7 +774,7 @@ function SDL_GetGamepadFromID(instance_id: TSDL_JoystickID): PSDL_Gamepad; cdecl
  * \sa SDL_SetGamepadPlayerIndex
   }
 function SDL_GetGamepadFromPlayerIndex(player_index: cint): PSDL_Gamepad; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadFromPlayerIndex' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadFromPlayerIndex' {$ENDIF};
 
 {*
  * Get the properties associated with an opened gamepad.
@@ -804,7 +804,7 @@ function SDL_GetGamepadFromPlayerIndex(player_index: cint): PSDL_Gamepad; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetGamepadProperties(gamepad: PSDL_Gamepad): TSDL_PropertiesID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadProperties' {$ENDIF};
 
 const
   SDL_PROP_GAMEPAD_CAP_MONO_LED_BOOLEAN = SDL_PROP_JOYSTICK_CAP_MONO_LED_BOOLEAN;
@@ -826,7 +826,7 @@ const
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetGamepadID(gamepad: PSDL_Gamepad): TSDL_JoystickID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadID' {$ENDIF};
 
 {*
  * Get the implementation-dependent name for an opened gamepad.
@@ -844,7 +844,7 @@ function SDL_GetGamepadID(gamepad: PSDL_Gamepad): TSDL_JoystickID; cdecl;
   }
 
 function SDL_GetGamepadName(gamepad: PSDL_Gamepad): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadName' {$ENDIF};
 
 {*
  * Get the implementation-dependent path for an opened gamepad.
@@ -862,7 +862,7 @@ function SDL_GetGamepadName(gamepad: PSDL_Gamepad): PAnsiChar; cdecl;
   }
 
 function SDL_GetGamepadPath(gamepad: PSDL_Gamepad): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadPath' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadPath' {$ENDIF};
 
 {*
  * Get the type of an opened gamepad.
@@ -878,7 +878,7 @@ function SDL_GetGamepadPath(gamepad: PSDL_Gamepad): PAnsiChar; cdecl;
  * \sa SDL_GetGamepadTypeForID
   }
 function SDL_GetGamepadType(gamepad: PSDL_Gamepad): TSDL_GamepadType; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadType' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadType' {$ENDIF};
 
 {*
  * Get the type of an opened gamepad, ignoring any mapping override.
@@ -894,7 +894,7 @@ function SDL_GetGamepadType(gamepad: PSDL_Gamepad): TSDL_GamepadType; cdecl;
  * \sa SDL_GetRealGamepadTypeForID
   }
 function SDL_GetRealGamepadType(gamepad: PSDL_Gamepad): TSDL_GamepadType; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRealGamepadType' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRealGamepadType' {$ENDIF};
 
 {*
  * Get the player index of an opened gamepad.
@@ -911,7 +911,7 @@ function SDL_GetRealGamepadType(gamepad: PSDL_Gamepad): TSDL_GamepadType; cdecl;
  * \sa SDL_SetGamepadPlayerIndex
   }
 function SDL_GetGamepadPlayerIndex(gamepad: PSDL_Gamepad): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadPlayerIndex' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadPlayerIndex' {$ENDIF};
 
 {*
  * Set the player index of an opened gamepad.
@@ -929,7 +929,7 @@ function SDL_GetGamepadPlayerIndex(gamepad: PSDL_Gamepad): cint; cdecl;
  * \sa SDL_GetGamepadPlayerIndex
   }
 function SDL_SetGamepadPlayerIndex(gamepad: PSDL_Gamepad; player_index: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetGamepadPlayerIndex' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetGamepadPlayerIndex' {$ENDIF};
 
 {*
  * Get the USB vendor ID of an opened gamepad, if available.
@@ -946,7 +946,7 @@ function SDL_SetGamepadPlayerIndex(gamepad: PSDL_Gamepad; player_index: cint): B
  * \sa SDL_GetGamepadVendorForID
   }
 function SDL_GetGamepadVendor(gamepad: PSDL_Gamepad): cuint16; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadVendor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadVendor' {$ENDIF};
 
 {*
  * Get the USB product ID of an opened gamepad, if available.
@@ -963,7 +963,7 @@ function SDL_GetGamepadVendor(gamepad: PSDL_Gamepad): cuint16; cdecl;
  * \sa SDL_GetGamepadProductForID
   }
 function SDL_GetGamepadProduct(gamepad: PSDL_Gamepad): cuint16; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadProduct' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadProduct' {$ENDIF};
 
 {*
  * Get the product version of an opened gamepad, if available.
@@ -980,7 +980,7 @@ function SDL_GetGamepadProduct(gamepad: PSDL_Gamepad): cuint16; cdecl;
  * \sa SDL_GetGamepadProductVersionForID
   }
 function SDL_GetGamepadProductVersion(gamepad: PSDL_Gamepad): cuint16; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadProductVersion' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadProductVersion' {$ENDIF};
 
 {*
  * Get the firmware version of an opened gamepad, if available.
@@ -995,7 +995,7 @@ function SDL_GetGamepadProductVersion(gamepad: PSDL_Gamepad): cuint16; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetGamepadFirmwareVersion(gamepad: PSDL_Gamepad): cuint16; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadFirmwareVersion' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadFirmwareVersion' {$ENDIF};
 
 {*
  * Get the serial number of an opened gamepad, if available.
@@ -1010,7 +1010,7 @@ function SDL_GetGamepadFirmwareVersion(gamepad: PSDL_Gamepad): cuint16; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetGamepadSerial(gamepad: PSDL_Gamepad): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadSerial' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadSerial' {$ENDIF};
 
 {*
  * Get the Steam Input handle of an opened gamepad, if available.
@@ -1026,7 +1026,7 @@ function SDL_GetGamepadSerial(gamepad: PSDL_Gamepad): PAnsiChar; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetGamepadSteamHandle(gamepad: PSDL_Gamepad): cuint64; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadSteamHandle' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadSteamHandle' {$ENDIF};
 
 {*
  * Get the connection state of a gamepad.
@@ -1041,7 +1041,7 @@ function SDL_GetGamepadSteamHandle(gamepad: PSDL_Gamepad): cuint64; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetGamepadConnectionState(gamepad: PSDL_Gamepad): TSDL_JoystickConnectionState; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadConnectionState' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadConnectionState' {$ENDIF};
 
 {*
  * Get the battery state of a gamepad.
@@ -1064,7 +1064,7 @@ function SDL_GetGamepadConnectionState(gamepad: PSDL_Gamepad): TSDL_JoystickConn
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetGamepadPowerInfo(gamepad: PSDL_Gamepad; percent: pcint): TSDL_PowerState; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadPowerInfo' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadPowerInfo' {$ENDIF};
 
 {*
  * Check if a gamepad has been opened and is currently connected.
@@ -1079,7 +1079,7 @@ function SDL_GetGamepadPowerInfo(gamepad: PSDL_Gamepad; percent: pcint): TSDL_Po
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GamepadConnected(gamepad: PSDL_Gamepad): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GamepadConnected' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GamepadConnected' {$ENDIF};
 
 {*
  * Get the underlying joystick from a gamepad.
@@ -1102,7 +1102,7 @@ function SDL_GamepadConnected(gamepad: PSDL_Gamepad): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetGamepadJoystick(gamepad: PSDL_Gamepad): PSDL_Joystick; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadJoystick' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadJoystick' {$ENDIF};
 
 {*
  * Set the state of gamepad event processing.
@@ -1120,7 +1120,7 @@ function SDL_GetGamepadJoystick(gamepad: PSDL_Gamepad): PSDL_Joystick; cdecl;
  * \sa SDL_UpdateGamepads
   }
 procedure SDL_SetGamepadEventsEnabled(enabled: Boolean); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetGamepadEventsEnabled' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetGamepadEventsEnabled' {$ENDIF};
 
 {*
  * Query the state of gamepad event processing.
@@ -1137,7 +1137,7 @@ procedure SDL_SetGamepadEventsEnabled(enabled: Boolean); cdecl;
  * \sa SDL_SetGamepadEventsEnabled
   }
 function SDL_GamepadEventsEnabled: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GamepadEventsEnabled' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GamepadEventsEnabled' {$ENDIF};
 
 {*
  * Get the SDL joystick layer bindings for a gamepad.
@@ -1154,7 +1154,7 @@ function SDL_GamepadEventsEnabled: Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetGamepadBindings(gamepad: PSDL_Gamepad; count: pcint):PPSDL_GamepadBinding; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadBindings' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadBindings' {$ENDIF};
 
 {*
  * Manually pump gamepad updates if not using the loop.
@@ -1168,7 +1168,7 @@ function SDL_GetGamepadBindings(gamepad: PSDL_Gamepad; count: pcint):PPSDL_Gamep
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_UpdateGamepads; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UpdateGamepads' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UpdateGamepads' {$ENDIF};
 
 {*
  * Convert a string into SDL_GamepadType enum.
@@ -1189,7 +1189,7 @@ procedure SDL_UpdateGamepads; cdecl;
  * \sa SDL_GetGamepadStringForType
   }
 function SDL_GetGamepadTypeFromString(str: PAnsiChar): TSDL_GamepadType; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadTypeFromString' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadTypeFromString' {$ENDIF};
 
 {*
  * Convert from an SDL_GamepadType enum to a string.
@@ -1206,7 +1206,7 @@ function SDL_GetGamepadTypeFromString(str: PAnsiChar): TSDL_GamepadType; cdecl;
  * \sa SDL_GetGamepadTypeFromString
   }
 function SDL_GetGamepadStringForType(type_: TSDL_GamepadType): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadStringForType' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadStringForType' {$ENDIF};
 
 {*
  * Convert a string into SDL_GamepadAxis enum.
@@ -1231,7 +1231,7 @@ function SDL_GetGamepadStringForType(type_: TSDL_GamepadType): PAnsiChar; cdecl;
  * \sa SDL_GetGamepadStringForAxis
   }
 function SDL_GetGamepadAxisFromString(str: PAnsiChar): TSDL_GamepadAxis; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadAxisFromString' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadAxisFromString' {$ENDIF};
 
 {*
  * Convert from an SDL_GamepadAxis enum to a string.
@@ -1248,7 +1248,7 @@ function SDL_GetGamepadAxisFromString(str: PAnsiChar): TSDL_GamepadAxis; cdecl;
  * \sa SDL_GetGamepadAxisFromString
   }
 function SDL_GetGamepadStringForAxis(axis: TSDL_GamepadAxis): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadStringForAxis' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadStringForAxis' {$ENDIF};
 
 {*
  * Query whether a gamepad has a given axis.
@@ -1268,7 +1268,7 @@ function SDL_GetGamepadStringForAxis(axis: TSDL_GamepadAxis): PAnsiChar; cdecl;
  * \sa SDL_GetGamepadAxis
   }
 function SDL_GamepadHasAxis(gamepad: PSDL_Gamepad; axis: TSDL_GamepadAxis): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GamepadHasAxis' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GamepadHasAxis' {$ENDIF};
 
 {*
  * Get the current state of an axis control on a gamepad.
@@ -1297,7 +1297,7 @@ function SDL_GamepadHasAxis(gamepad: PSDL_Gamepad; axis: TSDL_GamepadAxis): Bool
  * \sa SDL_GetGamepadButton
   }
 function SDL_GetGamepadAxis(gamepad: PSDL_Gamepad; axis: TSDL_GamepadAxis): cint16; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadAxis' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadAxis' {$ENDIF};
 
 {*
  * Convert a string into an SDL_GamepadButton enum.
@@ -1318,7 +1318,7 @@ function SDL_GetGamepadAxis(gamepad: PSDL_Gamepad; axis: TSDL_GamepadAxis): cint
  * \sa SDL_GetGamepadStringForButton
   }
 function SDL_GetGamepadButtonFromString(str: PAnsiChar): TSDL_GamepadButton; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadButtonFromString' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadButtonFromString' {$ENDIF};
 
 {*
  * Convert from an SDL_GamepadButton enum to a string.
@@ -1335,7 +1335,7 @@ function SDL_GetGamepadButtonFromString(str: PAnsiChar): TSDL_GamepadButton; cde
  * \sa SDL_GetGamepadButtonFromString
   }
 function SDL_GetGamepadStringForButton(button: TSDL_GamepadButton): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadStringForButton' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadStringForButton' {$ENDIF};
 
 {*
  * Query whether a gamepad has a given button.
@@ -1354,7 +1354,7 @@ function SDL_GetGamepadStringForButton(button: TSDL_GamepadButton): PAnsiChar; c
  * \sa SDL_GamepadHasAxis
   }
 function SDL_GamepadHasButton(gamepad: PSDL_Gamepad; button: TSDL_GamepadButton): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GamepadHasButton' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GamepadHasButton' {$ENDIF};
 
 {*
  * Get the current state of a button on a gamepad.
@@ -1371,7 +1371,7 @@ function SDL_GamepadHasButton(gamepad: PSDL_Gamepad; button: TSDL_GamepadButton)
  * \sa SDL_GetGamepadAxis
   }
 function SDL_GetGamepadButton(gamepad: PSDL_Gamepad; button: TSDL_GamepadButton): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadButton' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadButton' {$ENDIF};
 
 {*
  * Get the label of a button on a gamepad.
@@ -1387,7 +1387,7 @@ function SDL_GetGamepadButton(gamepad: PSDL_Gamepad; button: TSDL_GamepadButton)
  * \sa SDL_GetGamepadButtonLabel
   }
 function SDL_GetGamepadButtonLabelForType(type_: TSDL_GamepadType; button: TSDL_GamepadButton): TSDL_GamepadButtonLabel; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadButtonLabelForType' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadButtonLabelForType' {$ENDIF};
 
 {*
  * Get the label of a button on a gamepad.
@@ -1403,7 +1403,7 @@ function SDL_GetGamepadButtonLabelForType(type_: TSDL_GamepadType; button: TSDL_
  * \sa SDL_GetGamepadButtonLabelForType
   }
 function SDL_GetGamepadButtonLabel(gamepad: PSDL_Gamepad; button: TSDL_GamepadButton): TSDL_GamepadButtonLabel; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadButtonLabel' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadButtonLabel' {$ENDIF};
 
 {*
  * Get the number of touchpads on a gamepad.
@@ -1418,7 +1418,7 @@ function SDL_GetGamepadButtonLabel(gamepad: PSDL_Gamepad; button: TSDL_GamepadBu
  * \sa SDL_GetNumGamepadTouchpadFingers
   }
 function SDL_GetNumGamepadTouchpads(gamepad: PSDL_Gamepad): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumGamepadTouchpads' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetNumGamepadTouchpads' {$ENDIF};
 
 {*
  * Get the number of supported simultaneous fingers on a touchpad on a game
@@ -1436,7 +1436,7 @@ function SDL_GetNumGamepadTouchpads(gamepad: PSDL_Gamepad): cint; cdecl;
  * \sa SDL_GetNumGamepadTouchpads
   }
 function SDL_GetNumGamepadTouchpadFingers(gamepad: PSDL_Gamepad; touchpad: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumGamepadTouchpadFingers' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetNumGamepadTouchpadFingers' {$ENDIF};
 
 {*
  * Get the current state of a finger on a touchpad on a gamepad.
@@ -1461,7 +1461,7 @@ function SDL_GetNumGamepadTouchpadFingers(gamepad: PSDL_Gamepad; touchpad: cint)
  * \sa SDL_GetNumGamepadTouchpadFingers
   }
 function SDL_GetGamepadTouchpadFinger(gamepad: PSDL_Gamepad; touchpad: cint; finger: cint; down: pBoolean; x: pcfloat; y: pcfloat; pressure: pcfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadTouchpadFinger' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadTouchpadFinger' {$ENDIF};
 
 {*
  * Return whether a gamepad has a particular sensor.
@@ -1479,7 +1479,7 @@ function SDL_GetGamepadTouchpadFinger(gamepad: PSDL_Gamepad; touchpad: cint; fin
  * \sa SDL_SetGamepadSensorEnabled
   }
 function SDL_GamepadHasSensor(gamepad: PSDL_Gamepad; type_: TSDL_SensorType): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GamepadHasSensor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GamepadHasSensor' {$ENDIF};
 
 {*
  * Set whether data reporting for a gamepad sensor is enabled.
@@ -1498,7 +1498,7 @@ function SDL_GamepadHasSensor(gamepad: PSDL_Gamepad; type_: TSDL_SensorType): Bo
  * \sa SDL_GamepadSensorEnabled
   }
 function SDL_SetGamepadSensorEnabled(gamepad: PSDL_Gamepad; type_: TSDL_SensorType; enabled: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetGamepadSensorEnabled' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetGamepadSensorEnabled' {$ENDIF};
 
 {*
  * Query whether sensor data reporting is enabled for a gamepad.
@@ -1514,7 +1514,7 @@ function SDL_SetGamepadSensorEnabled(gamepad: PSDL_Gamepad; type_: TSDL_SensorTy
  * \sa SDL_SetGamepadSensorEnabled
   }
 function SDL_GamepadSensorEnabled(gamepad: PSDL_Gamepad; type_: TSDL_SensorType): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GamepadSensorEnabled' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GamepadSensorEnabled' {$ENDIF};
 
 {*
  * Get the data rate (number of events per second) of a gamepad sensor.
@@ -1528,7 +1528,7 @@ function SDL_GamepadSensorEnabled(gamepad: PSDL_Gamepad; type_: TSDL_SensorType)
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetGamepadSensorDataRate(gamepad: PSDL_Gamepad; type_: TSDL_SensorType): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadSensorDataRate' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadSensorDataRate' {$ENDIF};
 
 {*
  * Get the current state of a gamepad sensor.
@@ -1548,7 +1548,7 @@ function SDL_GetGamepadSensorDataRate(gamepad: PSDL_Gamepad; type_: TSDL_SensorT
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetGamepadSensorData(gamepad: PSDL_Gamepad; type_: TSDL_SensorType; data: pcfloat; num_values: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadSensorData' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadSensorData' {$ENDIF};
 
 {*
  * Start a rumble effect on a gamepad.
@@ -1573,7 +1573,7 @@ function SDL_GetGamepadSensorData(gamepad: PSDL_Gamepad; type_: TSDL_SensorType;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_RumbleGamepad(gamepad: PSDL_Gamepad; low_frequency_rumble: cuint16; high_frequency_rumble: cuint16; duration_ms: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RumbleGamepad' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RumbleGamepad' {$ENDIF};
 
 {*
  * Start a rumble effect in the gamepad's triggers.
@@ -1604,7 +1604,7 @@ function SDL_RumbleGamepad(gamepad: PSDL_Gamepad; low_frequency_rumble: cuint16;
  * \sa SDL_RumbleGamepad
   }
 function SDL_RumbleGamepadTriggers(gamepad: PSDL_Gamepad; left_rumble: cuint16; right_rumble: cuint16; duration_ms: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RumbleGamepadTriggers' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RumbleGamepadTriggers' {$ENDIF};
 
 {*
  * Update a gamepad's LED color.
@@ -1627,7 +1627,7 @@ function SDL_RumbleGamepadTriggers(gamepad: PSDL_Gamepad; left_rumble: cuint16; 
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_SetGamepadLED(gamepad: PSDL_Gamepad; red: cuint8; green: cuint8; blue: cuint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetGamepadLED' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetGamepadLED' {$ENDIF};
 
 {*
  * Send a gamepad specific effect packet.
@@ -1643,7 +1643,7 @@ function SDL_SetGamepadLED(gamepad: PSDL_Gamepad; red: cuint8; green: cuint8; bl
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_SendGamepadEffect(gamepad: PSDL_Gamepad; data: Pointer; size: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SendGamepadEffect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SendGamepadEffect' {$ENDIF};
 
 {*
  * Close a gamepad previously opened with SDL_OpenGamepad().
@@ -1658,7 +1658,7 @@ function SDL_SendGamepadEffect(gamepad: PSDL_Gamepad; data: Pointer; size: cint)
  * \sa SDL_OpenGamepad
   }
 procedure SDL_CloseGamepad(gamepad: PSDL_Gamepad); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CloseGamepad' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CloseGamepad' {$ENDIF};
 
 {*
  * Return the sfSymbolsName for a given button on a gamepad on Apple
@@ -1675,7 +1675,7 @@ procedure SDL_CloseGamepad(gamepad: PSDL_Gamepad); cdecl;
  * \sa SDL_GetGamepadAppleSFSymbolsNameForAxis
   }
 function SDL_GetGamepadAppleSFSymbolsNameForButton(gamepad: PSDL_Gamepad; button: TSDL_GamepadButton): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadAppleSFSymbolsNameForButton' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadAppleSFSymbolsNameForButton' {$ENDIF};
 
 {*
  * Return the sfSymbolsName for a given axis on a gamepad on Apple platforms.
@@ -1692,4 +1692,4 @@ function SDL_GetGamepadAppleSFSymbolsNameForButton(gamepad: PSDL_Gamepad; button
   }
 
 function SDL_GetGamepadAppleSFSymbolsNameForAxis(gamepad: PSDL_Gamepad; axis: TSDL_GamepadAxis): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGamepadAppleSFSymbolsNameForAxis' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGamepadAppleSFSymbolsNameForAxis' {$ENDIF};

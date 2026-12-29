@@ -1140,7 +1140,7 @@ end;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetPixelFormatName(format: TSDL_PixelFormat): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPixelFormatName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetPixelFormatName' {$ENDIF};
 
 {*
  * Convert one of the enumerated pixel formats to a bpp value and RGBA masks.
@@ -1161,7 +1161,7 @@ function SDL_GetPixelFormatName(format: TSDL_PixelFormat): PAnsiChar; cdecl;
  * \sa SDL_GetPixelFormatForMasks
   }
 function SDL_GetMasksForPixelFormat(format: TSDL_PixelFormat; bpp: pcint; Rmask: pcuint32; Gmask: pcuint32; Bmask: pcuint32; Amask: pcuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetMasksForPixelFormat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetMasksForPixelFormat' {$ENDIF};
 
 {*
  * Convert a bpp value and RGBA masks to an enumerated pixel format.
@@ -1184,7 +1184,7 @@ function SDL_GetMasksForPixelFormat(format: TSDL_PixelFormat; bpp: pcint; Rmask:
  * \sa SDL_GetMasksForPixelFormat
   }
 function SDL_GetPixelFormatForMasks(bpp: cint; Rmask: cuint32; Gmask: cuint32; Bmask: cuint32; Amask: cuint32): TSDL_PixelFormat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPixelFormatForMasks' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetPixelFormatForMasks' {$ENDIF};
 {*
  * Create an SDL_PixelFormatDetails structure corresponding to a pixel format.
  *
@@ -1201,7 +1201,7 @@ function SDL_GetPixelFormatForMasks(bpp: cint; Rmask: cuint32; Gmask: cuint32; B
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetPixelFormatDetails(format: TSDL_PixelFormat): PSDL_PixelFormatDetails; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPixelFormatDetails' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetPixelFormatDetails' {$ENDIF};
 
 {*
  * Create a palette structure with the specified number of color entries.
@@ -1222,7 +1222,7 @@ function SDL_GetPixelFormatDetails(format: TSDL_PixelFormat): PSDL_PixelFormatDe
  * \sa SDL_SetSurfacePalette
   }
 function SDL_CreatePalette(ncolors: cint): PSDL_Palette; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreatePalette' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreatePalette' {$ENDIF};
 
 {*
  * Set a range of colors in a palette.
@@ -1240,7 +1240,7 @@ function SDL_CreatePalette(ncolors: cint): PSDL_Palette; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_SetPaletteColors(palette: PSDL_Palette; colors: PSDL_Color; firstcolor: cint; ncolors: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetPaletteColors' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetPaletteColors' {$ENDIF};
 
 {*
  * Free a palette created with SDL_CreatePalette().
@@ -1255,7 +1255,7 @@ function SDL_SetPaletteColors(palette: PSDL_Palette; colors: PSDL_Color; firstco
  * \sa SDL_CreatePalette
   }
 procedure SDL_DestroyPalette(palette: PSDL_Palette); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyPalette' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyPalette' {$ENDIF};
 
 {*
  * Map an RGB triple to an opaque pixel value for a given pixel format.
@@ -1294,7 +1294,7 @@ procedure SDL_DestroyPalette(palette: PSDL_Palette); cdecl;
  * \sa SDL_MapSurfaceRGB
   }
 function SDL_MapRGB(format: PSDL_PixelFormatDetails; palette: PSDL_Palette; r: cuint8; g: cuint8; b: cuint8): cuint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_MapRGB' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_MapRGB' {$ENDIF};
 
 {*
  * Map an RGBA quadruple to a pixel value for a given pixel format.
@@ -1334,7 +1334,7 @@ function SDL_MapRGB(format: PSDL_PixelFormatDetails; palette: PSDL_Palette; r: c
  * \sa SDL_MapSurfaceRGBA
   }
 function SDL_MapRGBA(format: PSDL_PixelFormatDetails; palette: PSDL_Palette; r: cuint8; g: cuint8; b: cuint8; a: cuint8): cuint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_MapRGBA' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_MapRGBA' {$ENDIF};
 
 {*
  * Get RGB values from a pixel in the specified format.
@@ -1363,7 +1363,7 @@ function SDL_MapRGBA(format: PSDL_PixelFormatDetails; palette: PSDL_Palette; r: 
  * \sa SDL_MapRGBA
   }
 procedure SDL_GetRGB(pixelvalue: cuint32; format: PSDL_PixelFormatDetails; palette: PSDL_Palette; r: pcuint8; g: pcuint8; b: pcuint8); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRGB' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRGB' {$ENDIF};
 
 {*
  * Get RGBA values from a pixel in the specified format.
@@ -1396,5 +1396,5 @@ procedure SDL_GetRGB(pixelvalue: cuint32; format: PSDL_PixelFormatDetails; palet
  * \sa SDL_MapRGBA
   }
 procedure SDL_GetRGBA(pixelvalue: cuint32; format: PSDL_PixelFormatDetails; palette: PSDL_Palette; r: pcuint8; g: pcuint8; b: pcuint8; a: pcuint8); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRGBA' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRGBA' {$ENDIF};
 

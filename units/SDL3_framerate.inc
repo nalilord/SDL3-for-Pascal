@@ -39,16 +39,16 @@ type
 {* Functions return 0 or value for sucess and -1 for error *}
 
 procedure SDL_initFramerate(manager: PFPSmanager); cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_initFramerate' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_initFramerate' {$ENDIF};
 
 function SDL_setFramerate(manager: PFPSmanager; rate: cuint32): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_setFramerate' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_setFramerate' {$ENDIF};
 
 function SDL_getFramerate(manager: PFPSmanager): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_getFramerate' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_getFramerate' {$ENDIF};
 
 function SDL_getFramecount(manager: PFPSmanager): cint; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_getFramecount' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_getFramecount' {$ENDIF};
 
 function SDL_framerateDelay(manager: PFPSmanager): cuint64; cdecl;
-  external GFX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_framerateDelay' {$ENDIF} {$ENDIF};
+  external GFX_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_framerateDelay' {$ENDIF};

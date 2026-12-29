@@ -46,7 +46,7 @@ type
  * \sa SDL_GetKeyboards
   }
 function SDL_HasKeyboard: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasKeyboard' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasKeyboard' {$ENDIF};
 
 {*
  * Get a list of currently connected keyboards.
@@ -70,7 +70,7 @@ function SDL_HasKeyboard: Boolean; cdecl;
  * \sa SDL_HasKeyboard
   }
 function SDL_GetKeyboards(count: pcint): PSDL_KeyboardID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetKeyboards' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetKeyboards' {$ENDIF};
 
 {*
  * Get the name of a keyboard.
@@ -88,7 +88,7 @@ function SDL_GetKeyboards(count: pcint): PSDL_KeyboardID; cdecl;
  * \sa SDL_GetKeyboards
   }
 function SDL_GetKeyboardNameForID(instance_id: TSDL_KeyboardID): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetKeyboardNameForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetKeyboardNameForID' {$ENDIF};
 
 {*
  * Query the window which currently has keyboard focus.
@@ -100,7 +100,7 @@ function SDL_GetKeyboardNameForID(instance_id: TSDL_KeyboardID): PAnsiChar; cdec
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetKeyboardFocus: PSDL_Window; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetKeyboardFocus' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetKeyboardFocus' {$ENDIF};
 
 {*
  * Get a snapshot of the current state of the keyboard.
@@ -134,7 +134,7 @@ function SDL_GetKeyboardFocus: PSDL_Window; cdecl;
  * \sa SDL_ResetKeyboard
   }
 function SDL_GetKeyboardState(numkeys: pcint): pBoolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetKeyboardState' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetKeyboardState' {$ENDIF};
 
 {*
  * Clear the state of the keyboard.
@@ -148,7 +148,7 @@ function SDL_GetKeyboardState(numkeys: pcint): pBoolean; cdecl;
  * \sa SDL_GetKeyboardState
   }
 procedure SDL_ResetKeyboard; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ResetKeyboard' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ResetKeyboard' {$ENDIF};
 
 {*
  * Get the current key modifier state for the keyboard.
@@ -163,7 +163,7 @@ procedure SDL_ResetKeyboard; cdecl;
  * \sa SDL_SetModState
   }
 function SDL_GetModState: TSDL_Keymod; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetModState' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetModState' {$ENDIF};
 
 {*
  * Set the current key modifier state for the keyboard.
@@ -185,7 +185,7 @@ function SDL_GetModState: TSDL_Keymod; cdecl;
  * \sa SDL_GetModState
   }
 procedure SDL_SetModState(modstate: TSDL_Keymod); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetModState' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetModState' {$ENDIF};
 
 {*
  * Get the key code corresponding to the given scancode according to the
@@ -210,7 +210,7 @@ procedure SDL_SetModState(modstate: TSDL_Keymod); cdecl;
  * \sa SDL_GetScancodeFromKey
   }
 function SDL_GetKeyFromScancode(scancode: TSDL_Scancode; modstate: TSDL_Keymod; key_event: Boolean): TSDL_Keycode; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetKeyFromScancode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetKeyFromScancode' {$ENDIF};
 
 {*
  * Get the scancode corresponding to the given key code according to the
@@ -232,7 +232,7 @@ function SDL_GetKeyFromScancode(scancode: TSDL_Scancode; modstate: TSDL_Keymod; 
  * \sa SDL_GetScancodeName
   }
 function SDL_GetScancodeFromKey(key: TSDL_Keycode; modstate: PSDL_Keymod): TSDL_Scancode; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetScancodeFromKey' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetScancodeFromKey' {$ENDIF};
 
 {*
  * Set a human-readable name for a scancode.
@@ -251,7 +251,7 @@ function SDL_GetScancodeFromKey(key: TSDL_Keycode; modstate: PSDL_Keymod): TSDL_
  * \sa SDL_GetScancodeName
   }
 function SDL_SetScancodeName(scancode: TSDL_Scancode; name: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetScancodeName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetScancodeName' {$ENDIF};
 
 {*
  * Get a human-readable name for a scancode.
@@ -278,7 +278,7 @@ function SDL_SetScancodeName(scancode: TSDL_Scancode; name: PAnsiChar): Boolean;
  * \sa SDL_SetScancodeName
   }
 function SDL_GetScancodeName(scancode: TSDL_Scancode): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetScancodeName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetScancodeName' {$ENDIF};
 
 {*
  * Get a scancode from a human-readable name.
@@ -296,7 +296,7 @@ function SDL_GetScancodeName(scancode: TSDL_Scancode): PAnsiChar; cdecl;
  * \sa SDL_GetScancodeName
   }
 function SDL_GetScancodeFromName(name: PAnsiChar): TSDL_Scancode; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetScancodeFromName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetScancodeFromName' {$ENDIF};
 
 {*
  * Get a human-readable name for a key.
@@ -317,7 +317,7 @@ function SDL_GetScancodeFromName(name: PAnsiChar): TSDL_Scancode; cdecl;
  * \sa SDL_GetScancodeFromKey
   }
 function SDL_GetKeyName(key: TSDL_Keycode): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetKeyName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetKeyName' {$ENDIF};
 
 {*
  * Get a key code from a human-readable name.
@@ -335,7 +335,7 @@ function SDL_GetKeyName(key: TSDL_Keycode): PAnsiChar; cdecl;
  * \sa SDL_GetScancodeFromName
   }
 function SDL_GetKeyFromName(name: PAnsiChar): TSDL_Keycode; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetKeyFromName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetKeyFromName' {$ENDIF};
 
 {*
  * Start accepting Unicode text input events in a window.
@@ -364,7 +364,7 @@ function SDL_GetKeyFromName(name: PAnsiChar): TSDL_Keycode; cdecl;
  * \sa SDL_TextInputActive
   }
 function SDL_StartTextInput(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_StartTextInput' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_StartTextInput' {$ENDIF};
 
 {*
  * Text input type.
@@ -464,7 +464,7 @@ const
  * \sa SDL_TextInputActive
   }
 function SDL_StartTextInputWithProperties(window: PSDL_Window; props: TSDL_PropertiesID): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_StartTextInputWithProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_StartTextInputWithProperties' {$ENDIF};
 
   const
   SDL_PROP_TEXTINPUT_TYPE_NUMBER = 'SDL.textinput.type';
@@ -486,7 +486,7 @@ function SDL_StartTextInputWithProperties(window: PSDL_Window; props: TSDL_Prope
  * \sa SDL_StartTextInput
   }
 function SDL_TextInputActive(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_TextInputActive' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_TextInputActive' {$ENDIF};
 
 {*
  * Stop receiving any text input events in a window.
@@ -505,7 +505,7 @@ function SDL_TextInputActive(window: PSDL_Window): Boolean; cdecl;
  * \sa SDL_StartTextInput
   }
 function SDL_StopTextInput(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_StopTextInput' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_StopTextInput' {$ENDIF};
 
 {*
  * Dismiss the composition window/IME without disabling the subsystem.
@@ -522,7 +522,7 @@ function SDL_StopTextInput(window: PSDL_Window): Boolean; cdecl;
  * \sa SDL_StopTextInput
   }
 function SDL_ClearComposition(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ClearComposition' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ClearComposition' {$ENDIF};
 
 {*
  * Set the area used to type Unicode text input.
@@ -547,7 +547,7 @@ function SDL_ClearComposition(window: PSDL_Window): Boolean; cdecl;
   }
 
 function SDL_SetTextInputArea(window: PSDL_Window; rect: PSDL_Rect; cursor: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTextInputArea' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetTextInputArea' {$ENDIF};
 
 {*
  * Get the area used to type Unicode text input.
@@ -569,7 +569,7 @@ function SDL_SetTextInputArea(window: PSDL_Window; rect: PSDL_Rect; cursor: cint
  * \sa SDL_SetTextInputArea
   }
 function SDL_GetTextInputArea(window: PSDL_Window; rect: PSDL_Rect; cursor: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTextInputArea' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTextInputArea' {$ENDIF};
 
 {*
  * Check whether the platform has screen keyboard support.
@@ -585,7 +585,7 @@ function SDL_GetTextInputArea(window: PSDL_Window; rect: PSDL_Rect; cursor: pcin
  * \sa SDL_ScreenKeyboardShown
   }
 function SDL_HasScreenKeyboardSupport: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasScreenKeyboardSupport' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasScreenKeyboardSupport' {$ENDIF};
 
 {*
  * Check whether the screen keyboard is shown for given window.
@@ -600,5 +600,5 @@ function SDL_HasScreenKeyboardSupport: Boolean; cdecl;
  * \sa SDL_HasScreenKeyboardSupport
   }
 function SDL_ScreenKeyboardShown(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ScreenKeyboardShown' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ScreenKeyboardShown' {$ENDIF};
 

@@ -206,7 +206,7 @@ type
  * \sa SDL_WriteAsyncIO
   }
 function SDL_AsyncIOFromFile(file_: PAnsiChar; mode: PAnsiChar): PSDL_AsyncIO; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AsyncIOFromFile' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AsyncIOFromFile' {$ENDIF};
 
 {*
  * Use this function to get the size of the data stream in an SDL_AsyncIO.
@@ -224,7 +224,7 @@ function SDL_AsyncIOFromFile(file_: PAnsiChar; mode: PAnsiChar): PSDL_AsyncIO; c
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetAsyncIOSize(asyncio: PSDL_AsyncIO): cint64; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAsyncIOSize' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAsyncIOSize' {$ENDIF};
 
 {*
  * Start an async read.
@@ -263,7 +263,7 @@ function SDL_GetAsyncIOSize(asyncio: PSDL_AsyncIO): cint64; cdecl;
  * \sa SDL_CreateAsyncIOQueue
   }
 function SDL_ReadAsyncIO(asyncio: PSDL_AsyncIO; ptr: Pointer; offset: cuint64; size: cuint64; queue: PSDL_AsyncIOQueue; userdata: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadAsyncIO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadAsyncIO' {$ENDIF};
 
 {*
  * Start an async write.
@@ -301,7 +301,7 @@ function SDL_ReadAsyncIO(asyncio: PSDL_AsyncIO; ptr: Pointer; offset: cuint64; s
  * \sa SDL_CreateAsyncIOQueue
   }
 function SDL_WriteAsyncIO(asyncio: PSDL_AsyncIO; ptr: Pointer; offset: cuint64; size: cuint64; queue: PSDL_AsyncIOQueue; userdata: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteAsyncIO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteAsyncIO' {$ENDIF};
 
 {*
  * Close and free any allocated resources for an async I/O object.
@@ -351,7 +351,7 @@ function SDL_WriteAsyncIO(asyncio: PSDL_AsyncIO; ptr: Pointer; offset: cuint64; 
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_CloseAsyncIO(asyncio: PSDL_AsyncIO; flush: Boolean; queue: PSDL_AsyncIOQueue; userdata: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CloseAsyncIO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CloseAsyncIO' {$ENDIF};
 
 {*
  * Create a task queue for tracking multiple I/O operations.
@@ -371,7 +371,7 @@ function SDL_CloseAsyncIO(asyncio: PSDL_AsyncIO; flush: Boolean; queue: PSDL_Asy
  * \sa SDL_WaitAsyncIOResult
   }
 function SDL_CreateAsyncIOQueue: PSDL_AsyncIOQueue; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateAsyncIOQueue' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateAsyncIOQueue' {$ENDIF};
 
 {*
  * Destroy a previously-created async I/O task queue.
@@ -402,7 +402,7 @@ function SDL_CreateAsyncIOQueue: PSDL_AsyncIOQueue; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_DestroyAsyncIOQueue(queue: PSDL_AsyncIOQueue); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyAsyncIOQueue' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyAsyncIOQueue' {$ENDIF};
 
 {*
  * Query an async I/O task queue for completed tasks.
@@ -429,7 +429,7 @@ procedure SDL_DestroyAsyncIOQueue(queue: PSDL_AsyncIOQueue); cdecl;
  * \sa SDL_WaitAsyncIOResult
   }
 function SDL_GetAsyncIOResult(queue: PSDL_AsyncIOQueue; outcome: PSDL_AsyncIOOutcome): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAsyncIOResult' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAsyncIOResult' {$ENDIF};
 
 {*
  * Block until an async I/O task queue has a completed task.
@@ -474,7 +474,7 @@ function SDL_GetAsyncIOResult(queue: PSDL_AsyncIOQueue; outcome: PSDL_AsyncIOOut
  * \sa SDL_SignalAsyncIOQueue
   }
 function SDL_WaitAsyncIOResult(queue: PSDL_AsyncIOQueue; outcome: PSDL_AsyncIOOutcome; timeoutMS: cint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WaitAsyncIOResult' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WaitAsyncIOResult' {$ENDIF};
 
 {*
  * Wake up any threads that are blocking in SDL_WaitAsyncIOResult().
@@ -499,7 +499,7 @@ function SDL_WaitAsyncIOResult(queue: PSDL_AsyncIOQueue; outcome: PSDL_AsyncIOOu
  * \sa SDL_WaitAsyncIOResult
   }
 procedure SDL_SignalAsyncIOQueue(queue: PSDL_AsyncIOQueue); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SignalAsyncIOQueue' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SignalAsyncIOQueue' {$ENDIF};
 
 {*
  * Load all the data from a file path, asynchronously.
@@ -534,5 +534,5 @@ procedure SDL_SignalAsyncIOQueue(queue: PSDL_AsyncIOQueue); cdecl;
  * \sa SDL_LoadFile_IO
   }
 function SDL_LoadFileAsync(file_: PAnsiChar; queue: PSDL_AsyncIOQueue; userdata: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LoadFileAsync' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LoadFileAsync' {$ENDIF};
 

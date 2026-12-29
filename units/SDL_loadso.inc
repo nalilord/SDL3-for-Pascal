@@ -66,7 +66,7 @@ type
  * \sa SDL_UnloadObject
   }
 function SDL_LoadObject(sofile: PAnsiChar): PSDL_SharedObject; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LoadObject' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LoadObject' {$ENDIF};
 
 {*
  * Look up the address of the named function in a shared object.
@@ -95,7 +95,7 @@ function SDL_LoadObject(sofile: PAnsiChar): PSDL_SharedObject; cdecl;
  * \sa SDL_LoadObject
   }
 function SDL_LoadFunction(handle: PSDL_SharedObject; name: PAnsiChar): TSDL_FunctionPointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LoadFunction' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LoadFunction' {$ENDIF};
 
 {*
  * Unload a shared object from memory.
@@ -112,5 +112,5 @@ function SDL_LoadFunction(handle: PSDL_SharedObject; name: PAnsiChar): TSDL_Func
  * \sa SDL_LoadObject
   }
 procedure SDL_UnloadObject(handle: PSDL_SharedObject); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UnloadObject' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UnloadObject' {$ENDIF};
 

@@ -155,7 +155,7 @@ const
  * \sa SDL_GetCameraDriver
   }
 function SDL_GetNumCameraDrivers: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumCameraDrivers' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetNumCameraDrivers' {$ENDIF};
 
 {*
  * Use this function to get the name of a built in camera driver.
@@ -180,7 +180,7 @@ function SDL_GetNumCameraDrivers: cint; cdecl;
  * \sa SDL_GetNumCameraDrivers
   }
 function SDL_GetCameraDriver(index: cint): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCameraDriver' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCameraDriver' {$ENDIF};
 
 {*
  * Get the name of the current camera driver.
@@ -197,7 +197,7 @@ function SDL_GetCameraDriver(index: cint): PAnsiChar; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetCurrentCameraDriver: PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCurrentCameraDriver' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCurrentCameraDriver' {$ENDIF};
 
 {*
  * Get a list of currently connected camera devices.
@@ -215,7 +215,7 @@ function SDL_GetCurrentCameraDriver: PAnsiChar; cdecl;
  * \sa SDL_OpenCamera
   }
 function SDL_GetCameras(count: pcint): PSDL_CameraID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCameras' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCameras' {$ENDIF};
 
 {*
  * Get the list of native formats/sizes a camera supports.
@@ -255,7 +255,7 @@ function SDL_GetCameras(count: pcint): PSDL_CameraID; cdecl;
  * \sa SDL_OpenCamera
   }
 function SDL_GetCameraSupportedFormats(instance_id: TSDL_CameraID; count: pcint):PPSDL_CameraSpec; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCameraSupportedFormats' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCameraSupportedFormats' {$ENDIF};
 
 {*
  * Get the human-readable device name for a camera.
@@ -271,7 +271,7 @@ function SDL_GetCameraSupportedFormats(instance_id: TSDL_CameraID; count: pcint)
  * \sa SDL_GetCameras
   }
 function SDL_GetCameraName(instance_id: TSDL_CameraID): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCameraName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCameraName' {$ENDIF};
 
 {*
  * Get the position of the camera in relation to the system.
@@ -291,7 +291,7 @@ function SDL_GetCameraName(instance_id: TSDL_CameraID): PAnsiChar; cdecl;
  * \sa SDL_GetCameras
   }
 function SDL_GetCameraPosition(instance_id: TSDL_CameraID): TSDL_CameraPosition; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCameraPosition' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCameraPosition' {$ENDIF};
 
 {*
  * Open a video recording device (a "camera").
@@ -339,7 +339,7 @@ function SDL_GetCameraPosition(instance_id: TSDL_CameraID): TSDL_CameraPosition;
  * \sa SDL_GetCameraFormat
   }
 function SDL_OpenCamera(instance_id: TSDL_CameraID; spec: PSDL_CameraSpec): PSDL_Camera; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_OpenCamera' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_OpenCamera' {$ENDIF};
 
 {*
  * Query if camera access has been approved by the user.
@@ -375,7 +375,7 @@ function SDL_OpenCamera(instance_id: TSDL_CameraID; spec: PSDL_CameraSpec): PSDL
  * \sa SDL_CloseCamera
   }
 function SDL_GetCameraPermissionState(camera: PSDL_Camera): TSDL_CameraPermissionState; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCameraPermissionState' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCameraPermissionState' {$ENDIF};
 
 {*
  * Get the instance ID of an opened camera.
@@ -391,7 +391,7 @@ function SDL_GetCameraPermissionState(camera: PSDL_Camera): TSDL_CameraPermissio
  * \sa SDL_OpenCamera
   }
 function SDL_GetCameraID(camera: PSDL_Camera): TSDL_CameraID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCameraID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCameraID' {$ENDIF};
 
 {*
  * Get the properties associated with an opened camera.
@@ -405,7 +405,7 @@ function SDL_GetCameraID(camera: PSDL_Camera): TSDL_CameraID; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetCameraProperties(camera: PSDL_Camera): TSDL_PropertiesID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCameraProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCameraProperties' {$ENDIF};
 
 {*
  * Get the spec that a camera is using when generating images.
@@ -432,7 +432,7 @@ function SDL_GetCameraProperties(camera: PSDL_Camera): TSDL_PropertiesID; cdecl;
  * \sa SDL_OpenCamera
   }
 function SDL_GetCameraFormat(camera: PSDL_Camera; spec: PSDL_CameraSpec): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCameraFormat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCameraFormat' {$ENDIF};
 
 {*
  * Acquire a frame.
@@ -476,7 +476,7 @@ function SDL_GetCameraFormat(camera: PSDL_Camera; spec: PSDL_CameraSpec): Boolea
  * \sa SDL_ReleaseCameraFrame
   }
 function SDL_AcquireCameraFrame(camera: PSDL_Camera; timestampNS: pcuint64): PSDL_Surface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AcquireCameraFrame' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AcquireCameraFrame' {$ENDIF};
 
 {*
  * Release a frame of video acquired from a camera.
@@ -505,7 +505,7 @@ function SDL_AcquireCameraFrame(camera: PSDL_Camera; timestampNS: pcuint64): PSD
  * \sa SDL_AcquireCameraFrame
   }
 procedure SDL_ReleaseCameraFrame(camera: PSDL_Camera; frame: PSDL_Surface); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReleaseCameraFrame' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReleaseCameraFrame' {$ENDIF};
 
 {*
  * Use this function to shut down camera processing and close the camera
@@ -521,5 +521,5 @@ procedure SDL_ReleaseCameraFrame(camera: PSDL_Camera; frame: PSDL_Surface); cdec
  * \sa SDL_OpenCamera
   }
 procedure SDL_CloseCamera(camera: PSDL_Camera); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CloseCamera' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CloseCamera' {$ENDIF};
 

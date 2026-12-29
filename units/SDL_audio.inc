@@ -452,7 +452,7 @@ type
  * \sa SDL_GetAudioDriver
   }
 function SDL_GetNumAudioDrivers: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumAudioDrivers' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetNumAudioDrivers' {$ENDIF};
 
 {*
  * Use this function to get the name of a built in audio driver.
@@ -477,7 +477,7 @@ function SDL_GetNumAudioDrivers: cint; cdecl;
  * \sa SDL_GetNumAudioDrivers
   }
 function SDL_GetAudioDriver(index: cint): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioDriver' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioDriver' {$ENDIF};
 
 {*
  * Get the name of the current audio driver.
@@ -494,7 +494,7 @@ function SDL_GetAudioDriver(index: cint): PAnsiChar; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetCurrentAudioDriver: PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCurrentAudioDriver' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCurrentAudioDriver' {$ENDIF};
 
 {*
  * Get a list of currently-connected audio playback devices.
@@ -524,7 +524,7 @@ function SDL_GetCurrentAudioDriver: PAnsiChar; cdecl;
  * \sa SDL_GetAudioRecordingDevices
   }
 function SDL_GetAudioPlaybackDevices(count: pcint): PSDL_AudioDeviceID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioPlaybackDevices' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioPlaybackDevices' {$ENDIF};
 
 {*
  * Get a list of currently-connected audio recording devices.
@@ -554,7 +554,7 @@ function SDL_GetAudioPlaybackDevices(count: pcint): PSDL_AudioDeviceID; cdecl;
  * \sa SDL_GetAudioPlaybackDevices
   }
 function SDL_GetAudioRecordingDevices(count: pcint): PSDL_AudioDeviceID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioRecordingDevices' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioRecordingDevices' {$ENDIF};
 
 {*
  * Get the human-readable name of a specific audio device.
@@ -580,7 +580,7 @@ function SDL_GetAudioRecordingDevices(count: pcint): PSDL_AudioDeviceID; cdecl;
  * \sa SDL_GetAudioRecordingDevices
   }
 function SDL_GetAudioDeviceName(devid: TSDL_AudioDeviceID): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioDeviceName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioDeviceName' {$ENDIF};
 
 {*
  * Get the current audio format of a specific audio device.
@@ -616,7 +616,7 @@ function SDL_GetAudioDeviceName(devid: TSDL_AudioDeviceID): PAnsiChar; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetAudioDeviceFormat(devid: TSDL_AudioDeviceID; spec: PSDL_AudioSpec; sample_frames: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioDeviceFormat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioDeviceFormat' {$ENDIF};
 
 {*
  * Get the current channel map of an audio device.
@@ -640,7 +640,7 @@ function SDL_GetAudioDeviceFormat(devid: TSDL_AudioDeviceID; spec: PSDL_AudioSpe
  * \sa SDL_SetAudioStreamInputChannelMap
   }
 function SDL_GetAudioDeviceChannelMap(devid: TSDL_AudioDeviceID; count: pcint): pcint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioDeviceChannelMap' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioDeviceChannelMap' {$ENDIF};
 
 {*
  * Open a specific audio device.
@@ -717,7 +717,7 @@ function SDL_GetAudioDeviceChannelMap(devid: TSDL_AudioDeviceID; count: pcint): 
  * \sa SDL_GetAudioDeviceFormat
   }
 function SDL_OpenAudioDevice(devid: TSDL_AudioDeviceID; spec: PSDL_AudioSpec): TSDL_AudioDeviceID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_OpenAudioDevice' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_OpenAudioDevice' {$ENDIF};
 
 {*
 * Determine if an audio device is physical (instead of logical).
@@ -743,7 +743,7 @@ function SDL_OpenAudioDevice(devid: TSDL_AudioDeviceID; spec: PSDL_AudioSpec): T
 * \since This function is available since SDL 3.2.0.
 *}
 function SDL_IsAudioDevicePhysical(devid: TSDL_AudioDeviceID): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_IsAudioDevicePhysical' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_IsAudioDevicePhysical' {$ENDIF};
 
 {**
 * Determine if an audio device is a playback device (instead of recording).
@@ -758,7 +758,7 @@ function SDL_IsAudioDevicePhysical(devid: TSDL_AudioDeviceID): Boolean; cdecl;
 * \since This function is available since SDL 3.2.0.
   }
 function SDL_IsAudioDevicePlayback(devid: TSDL_AudioDeviceID): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_IsAudioDevicePlayback' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_IsAudioDevicePlayback' {$ENDIF};
 
 {*
  * Use this function to pause audio playback on a specified device.
@@ -790,7 +790,7 @@ function SDL_IsAudioDevicePlayback(devid: TSDL_AudioDeviceID): Boolean; cdecl;
  * \sa SDL_AudioDevicePaused
   }
 function SDL_PauseAudioDevice(devid: TSDL_AudioDeviceID): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PauseAudioDevice' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PauseAudioDevice' {$ENDIF};
 
 {*
  * Use this function to unpause audio playback on a specified device.
@@ -819,7 +819,7 @@ function SDL_PauseAudioDevice(devid: TSDL_AudioDeviceID): Boolean; cdecl;
  * \sa SDL_PauseAudioDevice
   }
 function SDL_ResumeAudioDevice(devid: TSDL_AudioDeviceID): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ResumeAudioDevice' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ResumeAudioDevice' {$ENDIF};
 
 {*
  * Use this function to query if an audio device is paused.
@@ -842,7 +842,7 @@ function SDL_ResumeAudioDevice(devid: TSDL_AudioDeviceID): Boolean; cdecl;
  * \sa SDL_ResumeAudioDevice
   }
 function SDL_AudioDevicePaused(devid: TSDL_AudioDeviceID): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AudioDevicePaused' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AudioDevicePaused' {$ENDIF};
 
 {*
  * Get the gain of an audio device.
@@ -866,7 +866,7 @@ function SDL_AudioDevicePaused(devid: TSDL_AudioDeviceID): Boolean; cdecl;
  * \sa SDL_SetAudioDeviceGain
   }
 function SDL_GetAudioDeviceGain(devid: TSDL_AudioDeviceID): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioDeviceGain' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioDeviceGain' {$ENDIF};
 
 {*
  * Change the gain of an audio device.
@@ -902,7 +902,7 @@ function SDL_GetAudioDeviceGain(devid: TSDL_AudioDeviceID): cfloat; cdecl;
  * \sa SDL_GetAudioDeviceGain
   }
 function SDL_SetAudioDeviceGain(devid: TSDL_AudioDeviceID; gain: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetAudioDeviceGain' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetAudioDeviceGain' {$ENDIF};
 
 {*
  * Close a previously-opened audio device.
@@ -924,7 +924,7 @@ function SDL_SetAudioDeviceGain(devid: TSDL_AudioDeviceID; gain: cfloat): Boolea
  * \sa SDL_OpenAudioDevice
   }
 procedure SDL_CloseAudioDevice(devid: TSDL_AudioDeviceID); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CloseAudioDevice' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CloseAudioDevice' {$ENDIF};
 
 {*
  * Bind a list of audio streams to an audio device.
@@ -965,7 +965,7 @@ procedure SDL_CloseAudioDevice(devid: TSDL_AudioDeviceID); cdecl;
  * \sa SDL_GetAudioStreamDevice
   }
 function SDL_BindAudioStreams(devid: TSDL_AudioDeviceID; streams: PPSDL_AudioStream; num_streams: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BindAudioStreams' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BindAudioStreams' {$ENDIF};
 
 {*
  * Bind a single audio stream to an audio device.
@@ -987,7 +987,7 @@ function SDL_BindAudioStreams(devid: TSDL_AudioDeviceID; streams: PPSDL_AudioStr
  * \sa SDL_GetAudioStreamDevice
   }
 function SDL_BindAudioStream(devid: TSDL_AudioDeviceID; stream: PSDL_AudioStream): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BindAudioStream' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BindAudioStream' {$ENDIF};
 
 {*
  * Unbind a list of audio streams from their audio devices.
@@ -1009,7 +1009,7 @@ function SDL_BindAudioStream(devid: TSDL_AudioDeviceID; stream: PSDL_AudioStream
  * \sa SDL_BindAudioStreams
   }
 procedure SDL_UnbindAudioStreams(streams: PPSDL_AudioStream; num_streams: cint); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UnbindAudioStreams' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UnbindAudioStreams' {$ENDIF};
 
 {*
  * Unbind a single audio stream from its audio device.
@@ -1026,7 +1026,7 @@ procedure SDL_UnbindAudioStreams(streams: PPSDL_AudioStream; num_streams: cint);
  * \sa SDL_BindAudioStream
   }
 procedure SDL_UnbindAudioStream(stream: PSDL_AudioStream); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UnbindAudioStream' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UnbindAudioStream' {$ENDIF};
 
 {*
  * Query an audio stream for its currently-bound device.
@@ -1048,7 +1048,7 @@ procedure SDL_UnbindAudioStream(stream: PSDL_AudioStream); cdecl;
  * \sa SDL_BindAudioStreams
   }
 function SDL_GetAudioStreamDevice(stream: PSDL_AudioStream): TSDL_AudioDeviceID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioStreamDevice' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioStreamDevice' {$ENDIF};
 
 {*
  * Create a new audio stream.
@@ -1071,7 +1071,7 @@ function SDL_GetAudioStreamDevice(stream: PSDL_AudioStream): TSDL_AudioDeviceID;
  * \sa SDL_DestroyAudioStream
   }
 function SDL_CreateAudioStream(src_spec: PSDL_AudioSpec; dst_spec: PSDL_AudioSpec): PSDL_AudioStream; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateAudioStream' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateAudioStream' {$ENDIF};
 
 {*
  * Get the properties associated with an audio stream.
@@ -1096,7 +1096,7 @@ function SDL_CreateAudioStream(src_spec: PSDL_AudioSpec; dst_spec: PSDL_AudioSpe
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetAudioStreamProperties(stream: PSDL_AudioStream): TSDL_PropertiesID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioStreamProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioStreamProperties' {$ENDIF};
 
 const
   SDL_PROP_AUDIOSTREAM_AUTO_CLEANUP_BOOLEAN = 'SDL.audiostream.auto_cleanup';
@@ -1118,7 +1118,7 @@ const
  * \sa SDL_SetAudioStreamFormat
   }
 function SDL_GetAudioStreamFormat(stream: PSDL_AudioStream; src_spec: PSDL_AudioSpec; dst_spec: PSDL_AudioSpec): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioStreamFormat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioStreamFormat' {$ENDIF};
 
 {*
  * Change the input and output formats of an audio stream.
@@ -1156,7 +1156,7 @@ function SDL_GetAudioStreamFormat(stream: PSDL_AudioStream; src_spec: PSDL_Audio
  * \sa SDL_SetAudioStreamFrequencyRatio
   }
 function SDL_SetAudioStreamFormat(stream: PSDL_AudioStream; src_spec: PSDL_AudioSpec; dst_spec: PSDL_AudioSpec): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetAudioStreamFormat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetAudioStreamFormat' {$ENDIF};
 
 {*
  * Get the frequency ratio of an audio stream.
@@ -1173,7 +1173,7 @@ function SDL_SetAudioStreamFormat(stream: PSDL_AudioStream; src_spec: PSDL_Audio
  * \sa SDL_SetAudioStreamFrequencyRatio
   }
 function SDL_GetAudioStreamFrequencyRatio(stream: PSDL_AudioStream): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioStreamFrequencyRatio' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioStreamFrequencyRatio' {$ENDIF};
 
 {*
  * Change the frequency ratio of an audio stream.
@@ -1202,7 +1202,7 @@ function SDL_GetAudioStreamFrequencyRatio(stream: PSDL_AudioStream): cfloat; cde
  * \sa SDL_SetAudioStreamFormat
   }
 function SDL_SetAudioStreamFrequencyRatio(stream: PSDL_AudioStream; ratio: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetAudioStreamFrequencyRatio' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetAudioStreamFrequencyRatio' {$ENDIF};
 
 {*
  * Get the gain of an audio stream.
@@ -1224,7 +1224,7 @@ function SDL_SetAudioStreamFrequencyRatio(stream: PSDL_AudioStream; ratio: cfloa
  * \sa SDL_SetAudioStreamGain
   }
 function SDL_GetAudioStreamGain(stream: PSDL_AudioStream): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioStreamGain' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioStreamGain' {$ENDIF};
 
 {*
  * Change the gain of an audio stream.
@@ -1250,7 +1250,7 @@ function SDL_GetAudioStreamGain(stream: PSDL_AudioStream): cfloat; cdecl;
  * \sa SDL_GetAudioStreamGain
   }
 function SDL_SetAudioStreamGain(stream: PSDL_AudioStream; gain: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetAudioStreamGain' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetAudioStreamGain' {$ENDIF};
 
 {*
  * Get the current input channel map of an audio stream.
@@ -1275,7 +1275,7 @@ function SDL_SetAudioStreamGain(stream: PSDL_AudioStream; gain: cfloat): Boolean
  * \sa SDL_SetAudioStreamInputChannelMap
   }
 function SDL_GetAudioStreamInputChannelMap(stream: PSDL_AudioStream; count: pcint): pcint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioStreamInputChannelMap' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioStreamInputChannelMap' {$ENDIF};
 
 {*
  * Get the current output channel map of an audio stream.
@@ -1300,7 +1300,7 @@ function SDL_GetAudioStreamInputChannelMap(stream: PSDL_AudioStream; count: pcin
  * \sa SDL_SetAudioStreamInputChannelMap
   }
 function SDL_GetAudioStreamOutputChannelMap(stream: PSDL_AudioStream; count: pcint): pcint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioStreamOutputChannelMap' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioStreamOutputChannelMap' {$ENDIF};
 
 {*
  * Set the current input channel map of an audio stream.
@@ -1361,7 +1361,7 @@ function SDL_GetAudioStreamOutputChannelMap(stream: PSDL_AudioStream; count: pci
  * \sa SDL_SetAudioStreamInputChannelMap
   }
 function SDL_SetAudioStreamInputChannelMap(stream: PSDL_AudioStream; chmap: pcint; count: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetAudioStreamInputChannelMap' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetAudioStreamInputChannelMap' {$ENDIF};
 
 {*
  * Set the current output channel map of an audio stream.
@@ -1421,7 +1421,7 @@ function SDL_SetAudioStreamInputChannelMap(stream: PSDL_AudioStream; chmap: pcin
   }
 
 function SDL_SetAudioStreamOutputChannelMap(stream: PSDL_AudioStream; chmap: pcint; count: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetAudioStreamOutputChannelMap' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetAudioStreamOutputChannelMap' {$ENDIF};
 
 {*
  * Add data to the stream.
@@ -1452,7 +1452,7 @@ function SDL_SetAudioStreamOutputChannelMap(stream: PSDL_AudioStream; chmap: pci
  * \sa SDL_GetAudioStreamQueued
   }
 function SDL_PutAudioStreamData(stream: PSDL_AudioStream; buf: Pointer; len: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PutAudioStreamData' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PutAudioStreamData' {$ENDIF};
 
 {*
  * A callback that fires for completed SDL_PutAudioStreamDataNoCopy() data.
@@ -1531,7 +1531,7 @@ type
  * \sa SDL_GetAudioStreamQueued
   }
 function SDL_PutAudioStreamDataNoCopy(stream: PSDL_AudioStream; buf: Pointer; len: cint; callback: TSDL_AudioStreamDataCompleteCallback; userdata: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PutAudioStreamDataNoCopy' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PutAudioStreamDataNoCopy' {$ENDIF};
 
 {*
  * Add data to the stream with each channel in a separate array.
@@ -1585,7 +1585,7 @@ function SDL_PutAudioStreamDataNoCopy(stream: PSDL_AudioStream; buf: Pointer; le
  * \sa SDL_GetAudioStreamQueued
   }
 function SDL_PutAudioStreamPlanarData(stream: PSDL_AudioStream; channel_buffers: PPointer; num_channels: cint; num_samples: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PutAudioStreamPlanarData' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PutAudioStreamPlanarData' {$ENDIF};
 
 {*
  * Get converted/resampled data from the stream.
@@ -1616,7 +1616,7 @@ function SDL_PutAudioStreamPlanarData(stream: PSDL_AudioStream; channel_buffers:
  * \sa SDL_PutAudioStreamData
   }
 function SDL_GetAudioStreamData(stream: PSDL_AudioStream; buf: Pointer; len: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioStreamData' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioStreamData' {$ENDIF};
 
 {*
  * Get the number of converted/resampled bytes available.
@@ -1643,7 +1643,7 @@ function SDL_GetAudioStreamData(stream: PSDL_AudioStream; buf: Pointer; len: cin
  * \sa SDL_PutAudioStreamData
   }
 function SDL_GetAudioStreamAvailable(stream: PSDL_AudioStream): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioStreamAvailable' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioStreamAvailable' {$ENDIF};
 
 {*
  * Get the number of bytes currently queued.
@@ -1682,7 +1682,7 @@ function SDL_GetAudioStreamAvailable(stream: PSDL_AudioStream): cint; cdecl;
  * \sa SDL_ClearAudioStream
   }
 function SDL_GetAudioStreamQueued(stream: PSDL_AudioStream): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioStreamQueued' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioStreamQueued' {$ENDIF};
 
 {*
  * Tell the stream that you're done sending data, and anything being buffered
@@ -1703,7 +1703,7 @@ function SDL_GetAudioStreamQueued(stream: PSDL_AudioStream): cint; cdecl;
  * \sa SDL_PutAudioStreamData
   }
 function SDL_FlushAudioStream(stream: PSDL_AudioStream): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_FlushAudioStream' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_FlushAudioStream' {$ENDIF};
 
 {*
  * Clear any pending data in the stream.
@@ -1725,7 +1725,7 @@ function SDL_FlushAudioStream(stream: PSDL_AudioStream): Boolean; cdecl;
  * \sa SDL_PutAudioStreamData
   }
 function SDL_ClearAudioStream(stream: PSDL_AudioStream): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ClearAudioStream' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ClearAudioStream' {$ENDIF};
 
 {*
  * Use this function to pause audio playback on the audio device associated
@@ -1750,7 +1750,7 @@ function SDL_ClearAudioStream(stream: PSDL_AudioStream): Boolean; cdecl;
  * \sa SDL_ResumeAudioStreamDevice
   }
 function SDL_PauseAudioStreamDevice(stream: PSDL_AudioStream): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PauseAudioStreamDevice' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PauseAudioStreamDevice' {$ENDIF};
 
 {*
  * Use this function to unpause audio playback on the audio device associated
@@ -1774,7 +1774,7 @@ function SDL_PauseAudioStreamDevice(stream: PSDL_AudioStream): Boolean; cdecl;
  * \sa SDL_PauseAudioStreamDevice
   }
 function SDL_ResumeAudioStreamDevice(stream: PSDL_AudioStream): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ResumeAudioStreamDevice' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ResumeAudioStreamDevice' {$ENDIF};
 
 {*
  * Use this function to query if an audio device associated with a stream is
@@ -1794,7 +1794,7 @@ function SDL_ResumeAudioStreamDevice(stream: PSDL_AudioStream): Boolean; cdecl;
  * \sa SDL_ResumeAudioStreamDevice
   }
 function SDL_AudioStreamDevicePaused(stream: PSDL_AudioStream): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AudioStreamDevicePaused' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AudioStreamDevicePaused' {$ENDIF};
 
 {*
  * Lock an audio stream for serialized access.
@@ -1823,7 +1823,7 @@ function SDL_AudioStreamDevicePaused(stream: PSDL_AudioStream): Boolean; cdecl;
  * \sa SDL_UnlockAudioStream
   }
 function SDL_LockAudioStream(stream: PSDL_AudioStream): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LockAudioStream' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LockAudioStream' {$ENDIF};
 
 {*
  * Unlock an audio stream for serialized access.
@@ -1842,7 +1842,7 @@ function SDL_LockAudioStream(stream: PSDL_AudioStream): Boolean; cdecl;
  * \sa SDL_LockAudioStream
   }
 function SDL_UnlockAudioStream(stream: PSDL_AudioStream): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UnlockAudioStream' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UnlockAudioStream' {$ENDIF};
 
 {*
  * A callback that fires when data passes through an SDL_AudioStream.
@@ -1932,7 +1932,7 @@ type
  * \sa SDL_SetAudioStreamPutCallback
   }
 function SDL_SetAudioStreamGetCallback(stream: PSDL_AudioStream; callback: TSDL_AudioStreamCallback; userdata: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetAudioStreamGetCallback' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetAudioStreamGetCallback' {$ENDIF};
 
 {*
  * Set a callback that runs when data is added to an audio stream.
@@ -1982,7 +1982,7 @@ function SDL_SetAudioStreamGetCallback(stream: PSDL_AudioStream; callback: TSDL_
  * \sa SDL_SetAudioStreamGetCallback
   }
 function SDL_SetAudioStreamPutCallback(stream: PSDL_AudioStream; callback: TSDL_AudioStreamCallback; userdata: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetAudioStreamPutCallback' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetAudioStreamPutCallback' {$ENDIF};
 
 {*
  * Free an audio stream.
@@ -2004,7 +2004,7 @@ function SDL_SetAudioStreamPutCallback(stream: PSDL_AudioStream; callback: TSDL_
  * \sa SDL_CreateAudioStream
   }
 procedure SDL_DestroyAudioStream(stream: PSDL_AudioStream); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyAudioStream' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyAudioStream' {$ENDIF};
 
 {*
  * Convenience function for straightforward audio init for the common case.
@@ -2067,7 +2067,7 @@ procedure SDL_DestroyAudioStream(stream: PSDL_AudioStream); cdecl;
  * \sa SDL_ResumeAudioStreamDevice
   }
 function SDL_OpenAudioDeviceStream(devid: TSDL_AudioDeviceID; spec: PSDL_AudioSpec; callback: TSDL_AudioStreamCallback; userdata: Pointer): PSDL_AudioStream; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_OpenAudioDeviceStream' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_OpenAudioDeviceStream' {$ENDIF};
 
 {*
  * A callback that fires when data is about to be fed to an audio device.
@@ -2160,7 +2160,7 @@ type
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_SetAudioPostmixCallback(devid: TSDL_AudioDeviceID; callback: TSDL_AudioPostmixCallback; userdata: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetAudioPostmixCallback' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetAudioPostmixCallback' {$ENDIF};
 
 {*
  * Load the audio data of a WAVE file into memory.
@@ -2241,7 +2241,7 @@ function SDL_SetAudioPostmixCallback(devid: TSDL_AudioDeviceID; callback: TSDL_A
  * \sa SDL_LoadWAV
   }
 function SDL_LoadWAV_IO(src: PSDL_IOStream; closeio: Boolean; spec: PSDL_AudioSpec; audio_buf: ppcuint8; audio_len: pcuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LoadWAV_IO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LoadWAV_IO' {$ENDIF};
 
 {*
  * Loads a WAV from a file path.
@@ -2278,7 +2278,7 @@ function SDL_LoadWAV_IO(src: PSDL_IOStream; closeio: Boolean; spec: PSDL_AudioSp
  * \sa SDL_LoadWAV_IO
   }
 function SDL_LoadWAV(path: PAnsiChar; spec: PSDL_AudioSpec; audio_buf: ppcuint8; audio_len: pcuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LoadWAV' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LoadWAV' {$ENDIF};
 
 {*
  * Mix audio data in a specified format.
@@ -2315,7 +2315,7 @@ function SDL_LoadWAV(path: PAnsiChar; spec: PSDL_AudioSpec; audio_buf: ppcuint8;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_MixAudio(dst: pcuint8; src: pcuint8; format: TSDL_AudioFormat; len: cuint32; volume: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_MixAudio' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_MixAudio' {$ENDIF};
 
 {*
  * Convert some audio data of one format to another format.
@@ -2346,7 +2346,7 @@ function SDL_MixAudio(dst: pcuint8; src: pcuint8; format: TSDL_AudioFormat; len:
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ConvertAudioSamples(src_spec: PSDL_AudioSpec; src_data: pcuint8; src_len: cint; dst_spec: PSDL_AudioSpec; dst_data: ppcuint8; dst_len: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ConvertAudioSamples' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ConvertAudioSamples' {$ENDIF};
 
 {*
  * Get the human readable name of an audio format.
@@ -2360,7 +2360,7 @@ function SDL_ConvertAudioSamples(src_spec: PSDL_AudioSpec; src_data: pcuint8; sr
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetAudioFormatName(format: TSDL_AudioFormat): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioFormatName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAudioFormatName' {$ENDIF};
 
 {*
  * Get the appropriate memset value for silencing an audio format.
@@ -2377,5 +2377,5 @@ function SDL_GetAudioFormatName(format: TSDL_AudioFormat): PAnsiChar; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetSilenceValueForFormat(format: TSDL_AudioFormat): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetSilenceValueForFormat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetSilenceValueForFormat' {$ENDIF};
 

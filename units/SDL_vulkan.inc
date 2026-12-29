@@ -122,7 +122,7 @@ type
  * \sa SDL_Vulkan_UnloadLibrary
   }
 function SDL_Vulkan_LoadLibrary(path: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_Vulkan_LoadLibrary' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_Vulkan_LoadLibrary' {$ENDIF};
 
 {*
  * Get the address of the `vkGetInstanceProcAddr` function.
@@ -144,7 +144,7 @@ function SDL_Vulkan_LoadLibrary(path: PAnsiChar): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_Vulkan_GetVkGetInstanceProcAddr: TSDL_FunctionPointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_Vulkan_GetVkGetInstanceProcAddr' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_Vulkan_GetVkGetInstanceProcAddr' {$ENDIF};
 
 {*
  * Unload the Vulkan library previously loaded by SDL_Vulkan_LoadLibrary().
@@ -167,7 +167,7 @@ function SDL_Vulkan_GetVkGetInstanceProcAddr: TSDL_FunctionPointer; cdecl;
  * \sa SDL_Vulkan_LoadLibrary
   }
 procedure SDL_Vulkan_UnloadLibrary; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_Vulkan_UnloadLibrary' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_Vulkan_UnloadLibrary' {$ENDIF};
 
 {*
  * Get the Vulkan instance extensions needed for vkCreateInstance.
@@ -192,7 +192,7 @@ procedure SDL_Vulkan_UnloadLibrary; cdecl;
  * \sa SDL_Vulkan_CreateSurface
   }
 function SDL_Vulkan_GetInstanceExtensions(count: pcuint32):PPAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_Vulkan_GetInstanceExtensions' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_Vulkan_GetInstanceExtensions' {$ENDIF};
 
 {*
  * Create a Vulkan rendering surface for a window.
@@ -219,7 +219,7 @@ function SDL_Vulkan_GetInstanceExtensions(count: pcuint32):PPAnsiChar; cdecl;
  * \sa SDL_Vulkan_DestroySurface
   }
 function SDL_Vulkan_CreateSurface(window: PSDL_Window; instance: TVkInstance; allocator: PVkAllocationCallbacks; surface: PVkSurfaceKHR): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_Vulkan_CreateSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_Vulkan_CreateSurface' {$ENDIF};
 
 {*
  * Destroy the Vulkan rendering surface of a window.
@@ -245,7 +245,7 @@ function SDL_Vulkan_CreateSurface(window: PSDL_Window; instance: TVkInstance; al
  * \sa SDL_Vulkan_CreateSurface
   }
 procedure SDL_Vulkan_DestroySurface(instance: TVkInstance; surface: TVkSurfaceKHR; allocator: PVkAllocationCallbacks); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_Vulkan_DestroySurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_Vulkan_DestroySurface' {$ENDIF};
 
 {*
  * Query support for presentation via a given physical device and queue
@@ -265,4 +265,4 @@ procedure SDL_Vulkan_DestroySurface(instance: TVkInstance; surface: TVkSurfaceKH
  * \sa SDL_Vulkan_GetInstanceExtensions
   }
 function SDL_Vulkan_GetPresentationSupport(instance: TVkInstance; physicalDevice: TVkPhysicalDevice; queueFamilyIndex: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_Vulkan_GetPresentationSupport' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_Vulkan_GetPresentationSupport' {$ENDIF};

@@ -60,9 +60,9 @@
  * \sa SDL_SetErrorV
   }
 function SDL_SetError(fmt: PAnsiChar; Args: array of const): Boolean; cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetError' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetError' {$ENDIF};
 function SDL_SetError(fmt: PAnsiChar): Boolean; cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetError' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetError' {$ENDIF};
 
 {*
  * Set the SDL error message for the current thread.
@@ -83,7 +83,7 @@ function SDL_SetError(fmt: PAnsiChar): Boolean; cdecl; overload;
   }
 { #todo : SDL3-for-Pascal: How to handle va_list? }
 //function SDL_SetErrorV(fmt: PAnsiChar; ap: va_list): Boolean; cdecl;
-//  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetErrorV' {$ENDIF} {$ENDIF};
+//  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetErrorV' {$ENDIF};
 
 {*
  * Set an error indicating that memory allocation failed.
@@ -97,7 +97,7 @@ function SDL_SetError(fmt: PAnsiChar): Boolean; cdecl; overload;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_OutOfMemory: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_OutOfMemory' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_OutOfMemory' {$ENDIF};
 
 {*
  * Retrieve a message about the last error that occurred on the current
@@ -135,7 +135,7 @@ function SDL_OutOfMemory: Boolean; cdecl;
  * \sa SDL_SetError
   }
 function SDL_GetError: PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetError' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetError' {$ENDIF};
 
 {*
  * Clear any previous error message for this thread.
@@ -150,5 +150,5 @@ function SDL_GetError: PAnsiChar; cdecl;
  * \sa SDL_SetError
   }
 function SDL_ClearError: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ClearError' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ClearError' {$ENDIF};
 

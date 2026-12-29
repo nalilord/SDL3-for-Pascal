@@ -96,7 +96,7 @@ const
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetGlobalProperties: TSDL_PropertiesID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGlobalProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGlobalProperties' {$ENDIF};
 
 {*
  * Create a group of properties.
@@ -113,7 +113,7 @@ function SDL_GetGlobalProperties: TSDL_PropertiesID; cdecl;
  * \sa SDL_DestroyProperties
   }
 function SDL_CreateProperties: TSDL_PropertiesID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateProperties' {$ENDIF};
 
 {*
  * Copy a group of properties.
@@ -135,7 +135,7 @@ function SDL_CreateProperties: TSDL_PropertiesID; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_CopyProperties(src: TSDL_PropertiesID; dst: TSDL_PropertiesID): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CopyProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CopyProperties' {$ENDIF};
 
 {*
  * Lock a group of properties.
@@ -160,7 +160,7 @@ function SDL_CopyProperties(src: TSDL_PropertiesID; dst: TSDL_PropertiesID): Boo
  * \sa SDL_UnlockProperties
   }
 function SDL_LockProperties(props: TSDL_PropertiesID): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LockProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LockProperties' {$ENDIF};
 
 {*
  * Unlock a group of properties.
@@ -174,7 +174,7 @@ function SDL_LockProperties(props: TSDL_PropertiesID): Boolean; cdecl;
  * \sa SDL_LockProperties
   }
 procedure SDL_UnlockProperties(props: TSDL_PropertiesID); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UnlockProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UnlockProperties' {$ENDIF};
 
 {*
  * A callback used to free resources when a property is deleted.
@@ -231,7 +231,7 @@ type
  * \sa SDL_CleanupPropertyCallback
   }
 function SDL_SetPointerPropertyWithCleanup(props: TSDL_PropertiesID; name: PAnsiChar; value: Pointer; cleanup: TSDL_CleanupPropertyCallback; userdata: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetPointerPropertyWithCleanup' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetPointerPropertyWithCleanup' {$ENDIF};
 
 {*
  * Set a Pointer property in a group of properties.
@@ -255,7 +255,7 @@ function SDL_SetPointerPropertyWithCleanup(props: TSDL_PropertiesID; name: PAnsi
  * \sa SDL_SetStringProperty
   }
 function SDL_SetPointerProperty(props: TSDL_PropertiesID; name: PAnsiChar; value: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetPointerProperty' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetPointerProperty' {$ENDIF};
 
 {*
  * Set a string property in a group of properties.
@@ -276,7 +276,7 @@ function SDL_SetPointerProperty(props: TSDL_PropertiesID; name: PAnsiChar; value
  * \sa SDL_GetStringProperty
   }
 function SDL_SetStringProperty(props: TSDL_PropertiesID; name: PAnsiChar; value: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetStringProperty' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetStringProperty' {$ENDIF};
 
 {*
  * Set an integer property in a group of properties.
@@ -294,7 +294,7 @@ function SDL_SetStringProperty(props: TSDL_PropertiesID; name: PAnsiChar; value:
  * \sa SDL_GetNumberProperty
   }
 function SDL_SetNumberProperty(props: TSDL_PropertiesID; name: PAnsiChar; value: cint64): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetNumberProperty' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetNumberProperty' {$ENDIF};
 
 {*
  * Set a floating point property in a group of properties.
@@ -312,7 +312,7 @@ function SDL_SetNumberProperty(props: TSDL_PropertiesID; name: PAnsiChar; value:
  * \sa SDL_GetFloatProperty
   }
 function SDL_SetFloatProperty(props: TSDL_PropertiesID; name: PAnsiChar; value: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetFloatProperty' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetFloatProperty' {$ENDIF};
 
 {*
  * Set a boolean property in a group of properties.
@@ -330,7 +330,7 @@ function SDL_SetFloatProperty(props: TSDL_PropertiesID; name: PAnsiChar; value: 
  * \sa SDL_GetBooleanProperty
   }
 function SDL_SetBooleanProperty(props: TSDL_PropertiesID; name: PAnsiChar; value: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetBooleanProperty' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetBooleanProperty' {$ENDIF};
 
 {*
  * Return whether a property exists in a group of properties.
@@ -346,7 +346,7 @@ function SDL_SetBooleanProperty(props: TSDL_PropertiesID; name: PAnsiChar; value
  * \sa SDL_GetPropertyType
   }
 function SDL_HasProperty(props: TSDL_PropertiesID; name: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasProperty' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasProperty' {$ENDIF};
 
 {*
  * Get the type of a property in a group of properties.
@@ -363,7 +363,7 @@ function SDL_HasProperty(props: TSDL_PropertiesID; name: PAnsiChar): Boolean; cd
  * \sa SDL_HasProperty
   }
 function SDL_GetPropertyType(props: TSDL_PropertiesID; name: PAnsiChar): TSDL_PropertyType; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPropertyType' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetPropertyType' {$ENDIF};
 
 {*
  * Get a Pointer property from a group of properties.
@@ -397,7 +397,7 @@ function SDL_GetPropertyType(props: TSDL_PropertiesID; name: PAnsiChar): TSDL_Pr
  * \sa SDL_SetPointerProperty
   }
 function SDL_GetPointerProperty(props: TSDL_PropertiesID; name: PAnsiChar; default_value: Pointer): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPointerProperty' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetPointerProperty' {$ENDIF};
 
 {*
  * Get a string property from a group of properties.
@@ -422,7 +422,7 @@ function SDL_GetPointerProperty(props: TSDL_PropertiesID; name: PAnsiChar; defau
  * \sa SDL_SetStringProperty
   }
 function SDL_GetStringProperty(props: TSDL_PropertiesID; name: PAnsiChar; default_value: PAnsiChar): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetStringProperty' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetStringProperty' {$ENDIF};
 
 {*
  * Get a number property from a group of properties.
@@ -445,7 +445,7 @@ function SDL_GetStringProperty(props: TSDL_PropertiesID; name: PAnsiChar; defaul
  * \sa SDL_SetNumberProperty
   }
 function SDL_GetNumberProperty(props: TSDL_PropertiesID; name: PAnsiChar; default_value: cint64): cint64; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumberProperty' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetNumberProperty' {$ENDIF};
 
 {*
  * Get a floating point property from a group of properties.
@@ -468,7 +468,7 @@ function SDL_GetNumberProperty(props: TSDL_PropertiesID; name: PAnsiChar; defaul
  * \sa SDL_SetFloatProperty
   }
 function SDL_GetFloatProperty(props: TSDL_PropertiesID; name: PAnsiChar; default_value: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetFloatProperty' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetFloatProperty' {$ENDIF};
 
 {*
  * Get a boolean property from a group of properties.
@@ -491,7 +491,7 @@ function SDL_GetFloatProperty(props: TSDL_PropertiesID; name: PAnsiChar; default
  * \sa SDL_SetBooleanProperty
   }
 function SDL_GetBooleanProperty(props: TSDL_PropertiesID; name: PAnsiChar; default_value: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetBooleanProperty' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetBooleanProperty' {$ENDIF};
 
 {*
  * Clear a property from a group of properties.
@@ -506,7 +506,7 @@ function SDL_GetBooleanProperty(props: TSDL_PropertiesID; name: PAnsiChar; defau
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ClearProperty(props: TSDL_PropertiesID; name: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ClearProperty' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ClearProperty' {$ENDIF};
 
 {*
  * A callback used to enumerate all the properties in a group of properties.
@@ -545,7 +545,7 @@ type
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_EnumerateProperties(props: TSDL_PropertiesID; callback: TSDL_EnumeratePropertiesCallback; userdata: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_EnumerateProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_EnumerateProperties' {$ENDIF};
 
 {*
  * Destroy a group of properties.
@@ -564,4 +564,4 @@ function SDL_EnumerateProperties(props: TSDL_PropertiesID; callback: TSDL_Enumer
  * \sa SDL_CreateProperties
   }
 procedure SDL_DestroyProperties(props: TSDL_PropertiesID); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyProperties' {$ENDIF};

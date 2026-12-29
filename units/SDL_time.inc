@@ -91,7 +91,7 @@ const
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetDateTimeLocalePreferences(dateFormat: PSDL_DateFormat; timeFormat: PSDL_TimeFormat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDateTimeLocalePreferences' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetDateTimeLocalePreferences' {$ENDIF};
 
 {*
  * Gets the current value of the system realtime clock in nanoseconds since
@@ -106,7 +106,7 @@ function SDL_GetDateTimeLocalePreferences(dateFormat: PSDL_DateFormat; timeForma
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetCurrentTime(ticks: PSDL_Time): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCurrentTime' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCurrentTime' {$ENDIF};
 
 {*
  * Converts an SDL_Time in nanoseconds since the epoch to a calendar time in
@@ -125,7 +125,7 @@ function SDL_GetCurrentTime(ticks: PSDL_Time): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_TimeToDateTime(ticks: TSDL_Time; dt: PSDL_DateTime; localTime: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_TimeToDateTime' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_TimeToDateTime' {$ENDIF};
 
 {*
  * Converts a calendar time to an SDL_Time in nanoseconds since the epoch.
@@ -143,7 +143,7 @@ function SDL_TimeToDateTime(ticks: TSDL_Time; dt: PSDL_DateTime; localTime: Bool
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_DateTimeToTime(dt: PSDL_DateTime; ticks: PSDL_Time): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DateTimeToTime' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DateTimeToTime' {$ENDIF};
 
 {*
  * Converts an SDL time into a Windows FILETIME (100-nanosecond intervals
@@ -162,7 +162,7 @@ function SDL_DateTimeToTime(dt: PSDL_DateTime; ticks: PSDL_Time): Boolean; cdecl
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_TimeToWindows(ticks: TSDL_Time; dwLowDateTime: pcuint32; dwHighDateTime: pcuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_TimeToWindows' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_TimeToWindows' {$ENDIF};
 
 {*
  * Converts a Windows FILETIME (100-nanosecond intervals since January 1,
@@ -180,7 +180,7 @@ procedure SDL_TimeToWindows(ticks: TSDL_Time; dwLowDateTime: pcuint32; dwHighDat
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_TimeFromWindows(dwLowDateTime: cuint32; dwHighDateTime: cuint32): TSDL_Time; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_TimeFromWindows' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_TimeFromWindows' {$ENDIF};
 
 {*
  * Get the number of days in a month for a given year.
@@ -195,7 +195,7 @@ function SDL_TimeFromWindows(dwLowDateTime: cuint32; dwHighDateTime: cuint32): T
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetDaysInMonth(year: cint; month: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDaysInMonth' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetDaysInMonth' {$ENDIF};
 
 {*
  * Get the day of year for a calendar date.
@@ -211,7 +211,7 @@ function SDL_GetDaysInMonth(year: cint; month: cint): cint; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetDayOfYear(year: cint; month: cint; day: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDayOfYear' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetDayOfYear' {$ENDIF};
 
 {*
  * Get the day of week for a calendar date.
@@ -227,5 +227,5 @@ function SDL_GetDayOfYear(year: cint; month: cint; day: cint): cint; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetDayOfWeek(year: cint; month: cint; day: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDayOfWeek' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetDayOfWeek' {$ENDIF};
 

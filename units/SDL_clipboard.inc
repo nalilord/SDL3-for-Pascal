@@ -77,7 +77,7 @@
  * \sa SDL_HasClipboardText
   }
 function SDL_SetClipboardText(text: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetClipboardText' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetClipboardText' {$ENDIF};
 
 {*
  * Get UTF-8 text from the clipboard.
@@ -97,7 +97,7 @@ function SDL_SetClipboardText(text: PAnsiChar): Boolean; cdecl;
  * \sa SDL_SetClipboardText
   }
 function SDL_GetClipboardText: PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetClipboardText' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetClipboardText' {$ENDIF};
 
 {*
  * Query whether the clipboard exists and contains a non-empty text string.
@@ -112,7 +112,7 @@ function SDL_GetClipboardText: PAnsiChar; cdecl;
  * \sa SDL_SetClipboardText
   }
 function SDL_HasClipboardText: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasClipboardText' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasClipboardText' {$ENDIF};
 
 {*
  * Put UTF-8 text into the primary selection.
@@ -129,7 +129,7 @@ function SDL_HasClipboardText: Boolean; cdecl;
  * \sa SDL_HasPrimarySelectionText
   }
 function SDL_SetPrimarySelectionText(text: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetPrimarySelectionText' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetPrimarySelectionText' {$ENDIF};
 
 {*
  * Get UTF-8 text from the primary selection.
@@ -149,7 +149,7 @@ function SDL_SetPrimarySelectionText(text: PAnsiChar): Boolean; cdecl;
  * \sa SDL_SetPrimarySelectionText
   }
 function SDL_GetPrimarySelectionText: PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPrimarySelectionText' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetPrimarySelectionText' {$ENDIF};
 
 {*
  * Query whether the primary selection exists and contains a non-empty text
@@ -165,7 +165,7 @@ function SDL_GetPrimarySelectionText: PAnsiChar; cdecl;
  * \sa SDL_SetPrimarySelectionText
   }
 function SDL_HasPrimarySelectionText: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasPrimarySelectionText' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasPrimarySelectionText' {$ENDIF};
 
 {*
  * Callback function that will be called when data for the specified mime-type
@@ -236,7 +236,7 @@ type
  * \sa SDL_HasClipboardData
   }
 function SDL_SetClipboardData(callback: TSDL_ClipboardDataCallback; cleanup: TSDL_ClipboardCleanupCallback; userdata: Pointer; mime_types: PPAnsiChar; num_mime_types: csize_t): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetClipboardData' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetClipboardData' {$ENDIF};
 
 {*
  * Clear the clipboard data.
@@ -251,7 +251,7 @@ function SDL_SetClipboardData(callback: TSDL_ClipboardDataCallback; cleanup: TSD
  * \sa SDL_SetClipboardData
   }
 function SDL_ClearClipboardData: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ClearClipboardData' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ClearClipboardData' {$ENDIF};
 
 {*
  * Get the data from the clipboard for a given mime type.
@@ -273,7 +273,7 @@ function SDL_ClearClipboardData: Boolean; cdecl;
  * \sa SDL_SetClipboardData
   }
 function SDL_GetClipboardData(mime_type: PAnsiChar; size: pcsize_t): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetClipboardData' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetClipboardData' {$ENDIF};
 
 {*
  * Query whether there is data in the clipboard for the provided mime type.
@@ -290,7 +290,7 @@ function SDL_GetClipboardData(mime_type: PAnsiChar; size: pcsize_t): Pointer; cd
  * \sa SDL_GetClipboardData
   }
 function SDL_HasClipboardData(mime_type: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasClipboardData' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasClipboardData' {$ENDIF};
 
 {*
  * Retrieve the list of mime types available in the clipboard.
@@ -308,5 +308,5 @@ function SDL_HasClipboardData(mime_type: PAnsiChar): Boolean; cdecl;
  * \sa SDL_SetClipboardData
   }
 function SDL_GetClipboardMimeTypes(num_mime_types: pcsize_t):PPAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetClipboardMimeTypes' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetClipboardMimeTypes' {$ENDIF};
 

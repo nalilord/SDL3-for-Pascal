@@ -35,7 +35,7 @@ type
  * \sa SDL_UnlockMutex
  *}
 function SDL_CreateMutex(): PSDL_Mutex; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateMutex' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateMutex' {$ENDIF};
 
 {**
  * Lock the mutex.
@@ -62,7 +62,7 @@ function SDL_CreateMutex(): PSDL_Mutex; cdecl;
  * \sa SDL_UnlockMutex
  *}
 procedure SDL_LockMutex(mutex: PSDL_Mutex); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LockMutex' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LockMutex' {$ENDIF};
 
 {**
  * Try to lock a mutex without blocking.
@@ -86,7 +86,7 @@ procedure SDL_LockMutex(mutex: PSDL_Mutex); cdecl;
  * \sa SDL_UnlockMutex
  *}
 function SDL_TryLockMutex(mutex: PSDL_Mutex): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_TryLockMutex' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_TryLockMutex' {$ENDIF};
 
 {**
  * Unlock the mutex.
@@ -109,7 +109,7 @@ function SDL_TryLockMutex(mutex: PSDL_Mutex): Boolean; cdecl;
  * \sa SDL_TryLockMutex
  *}
 procedure SDL_UnlockMutex(mutex: PSDL_Mutex); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UnlockMutex' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UnlockMutex' {$ENDIF};
 
 {**
  * Destroy a mutex created with SDL_CreateMutex().
@@ -129,7 +129,7 @@ procedure SDL_UnlockMutex(mutex: PSDL_Mutex); cdecl;
  * \sa SDL_CreateMutex
  *}
 procedure SDL_DestroyMutex(mutex: PSDL_Mutex); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyMutex' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyMutex' {$ENDIF};
 
 {**
  * A mutex that allows read-only threads to run in parallel.
@@ -196,7 +196,7 @@ type
  * \sa SDL_UnlockRWLock
  *}
 function SDL_CreateRWLock(): PSDL_RWLock; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateRWLock' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateRWLock' {$ENDIF};
 
 {**
  * Lock the read/write lock for _read only_ operations.
@@ -236,7 +236,7 @@ function SDL_CreateRWLock(): PSDL_RWLock; cdecl;
  * \sa SDL_UnlockRWLock
  *}
 procedure SDL_LockRWLockForReading(rwlock: PSDL_RWLock); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LockRWLockForReading' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LockRWLockForReading' {$ENDIF};
 
 {**
  * Lock the read/write lock for _write_ operations.
@@ -270,7 +270,7 @@ procedure SDL_LockRWLockForReading(rwlock: PSDL_RWLock); cdecl;
  * \sa SDL_UnlockRWLock
  *}
 procedure SDL_LockRWLockForWriting(rwlock: PSDL_RWLock); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LockRWLockForWriting' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LockRWLockForWriting' {$ENDIF};
 
 {**
  * Try to lock a read/write lock _for reading_ without blocking.
@@ -298,7 +298,7 @@ procedure SDL_LockRWLockForWriting(rwlock: PSDL_RWLock); cdecl;
  * \sa SDL_UnlockRWLock
  *}
 function SDL_TryLockRWLockForReading(rwlock: PSDL_RWLock): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_TryLockRWLockForReading' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_TryLockRWLockForReading' {$ENDIF};
 
 {**
  * Try to lock a read/write lock _for writing_ without blocking.
@@ -331,7 +331,7 @@ function SDL_TryLockRWLockForReading(rwlock: PSDL_RWLock): Boolean; cdecl;
  * \sa SDL_UnlockRWLock
  *}
 function SDL_TryLockRWLockForWriting(rwlock: PSDL_RWLock): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_TryLockRWLockForWriting' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_TryLockRWLockForWriting' {$ENDIF};
 
 {**
  * Unlock the read/write lock.
@@ -360,7 +360,7 @@ function SDL_TryLockRWLockForWriting(rwlock: PSDL_RWLock): Boolean; cdecl;
  * \sa SDL_TryLockRWLockForWriting
  *}
 procedure SDL_UnlockRWLock(rwlock: PSDL_RWLock); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UnlockRWLock' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UnlockRWLock' {$ENDIF};
 
 {**
  * Destroy a read/write lock created with SDL_CreateRWLock().
@@ -380,7 +380,7 @@ procedure SDL_UnlockRWLock(rwlock: PSDL_RWLock); cdecl;
  * \sa SDL_CreateRWLock
  *}
 procedure SDL_DestroyRWLock(rwlock: PSDL_RWLock); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyRWLock' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyRWLock' {$ENDIF};
 
 {**
  * A means to manage access to a resource, by count, between threads.
@@ -425,7 +425,7 @@ type
  * \sa SDL_WaitSemaphoreTimeout
  *}
 function SDL_CreateSemaphore(initial_value: cuint32): PSDL_Semaphore; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateSemaphore' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateSemaphore' {$ENDIF};
 
 {**
  * Destroy a semaphore.
@@ -442,7 +442,7 @@ function SDL_CreateSemaphore(initial_value: cuint32): PSDL_Semaphore; cdecl;
  * \sa SDL_CreateSemaphore
  *}
 procedure SDL_DestroySemaphore(sem: PSDL_Semaphore); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroySemaphore' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroySemaphore' {$ENDIF};
 
 {**
  * Wait until a semaphore has a positive value and then decrements it.
@@ -465,7 +465,7 @@ procedure SDL_DestroySemaphore(sem: PSDL_Semaphore); cdecl;
  * \sa SDL_WaitSemaphoreTimeout
  *}
 procedure SDL_WaitSemaphore(sem: PSDL_Semaphore); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WaitSemaphore' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WaitSemaphore' {$ENDIF};
 
 {**
  * See if a semaphore has a positive value and decrement it if it does.
@@ -487,7 +487,7 @@ procedure SDL_WaitSemaphore(sem: PSDL_Semaphore); cdecl;
  * \sa SDL_WaitSemaphoreTimeout
  *}
 function SDL_TryWaitSemaphore(sem: PSDL_Semaphore): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_TryWaitSemaphore' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_TryWaitSemaphore' {$ENDIF};
 
 {**
  * Wait until a semaphore has a positive value and then decrements it.
@@ -510,7 +510,7 @@ function SDL_TryWaitSemaphore(sem: PSDL_Semaphore): Boolean; cdecl;
  * \sa SDL_WaitSemaphore
  *}
 function SDL_WaitSemaphoreTimeout(sem: PSDL_Semaphore; timeoutMS: cint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WaitSemaphoreTimeout' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WaitSemaphoreTimeout' {$ENDIF};
 
 {**
  * Atomically increment a semaphore's value and wake waiting threads.
@@ -526,7 +526,7 @@ function SDL_WaitSemaphoreTimeout(sem: PSDL_Semaphore; timeoutMS: cint32): Boole
  * \sa SDL_WaitSemaphoreTimeout
  *}
 procedure SDL_SignalSemaphore(sem: PSDL_Semaphore); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SignalSemaphore' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SignalSemaphore' {$ENDIF};
 
 {**
  * Get the current value of a semaphore.
@@ -539,7 +539,7 @@ procedure SDL_SignalSemaphore(sem: PSDL_Semaphore); cdecl;
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_GetSemaphoreValue(sem: PSDL_Semaphore): cuint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetSemaphoreValue' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetSemaphoreValue' {$ENDIF};
 
 {
   *  \name Condition variable functions
@@ -579,7 +579,7 @@ type
  * \sa SDL_DestroyCondition
  *}
 function SDL_CreateCondition(): PSDL_Condition; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateCondition' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateCondition' {$ENDIF};
 
 {**
  * Destroy a condition variable.
@@ -593,7 +593,7 @@ function SDL_CreateCondition(): PSDL_Condition; cdecl;
  * \sa SDL_CreateCondition
  *}
 procedure SDL_DestroyCondition(cond: PSDL_Condition); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyCondition' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyCondition' {$ENDIF};
 
 {**
  * Restart one of the threads that are waiting on the condition variable.
@@ -609,7 +609,7 @@ procedure SDL_DestroyCondition(cond: PSDL_Condition); cdecl;
  * \sa SDL_WaitConditionTimeout
  *}	
 procedure SDL_SignalCondition(cond: PSDL_Condition); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SignalCondition' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SignalCondition' {$ENDIF};
 
 {**
  * Restart all threads that are waiting on the condition variable.
@@ -625,7 +625,7 @@ procedure SDL_SignalCondition(cond: PSDL_Condition); cdecl;
  * \sa SDL_WaitConditionTimeout
  *}
 procedure SDL_BroadcastCondition(cond: PSDL_Condition); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BroadcastCondition' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BroadcastCondition' {$ENDIF};
 
 {**
  * Wait until a condition variable is signaled.
@@ -654,7 +654,7 @@ procedure SDL_BroadcastCondition(cond: PSDL_Condition); cdecl;
  * \sa SDL_WaitConditionTimeout
  *}
 procedure SDL_WaitCondition(cond: PSDL_Condition; mutex: PSDL_Mutex); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WaitCondition' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WaitCondition' {$ENDIF};
 
 {**
  * Wait until a condition variable is signaled or a certain time has passed.
@@ -689,7 +689,7 @@ function SDL_WaitConditionTimeout(
   mutex: PSDL_Mutex;
   timeoutMS: cint32
 ): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WaitConditionTimeout' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WaitConditionTimeout' {$ENDIF};
 
 {**
  * The current status of an SDL_InitState structure.
@@ -794,7 +794,7 @@ type
  * \sa SDL_ShouldQuit
  *}
 function SDL_ShouldInit(state: PSDL_InitState): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ShouldInit' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ShouldInit' {$ENDIF};
 
 {**
  * Return whether cleanup should be done.
@@ -816,7 +816,7 @@ function SDL_ShouldInit(state: PSDL_InitState): Boolean; cdecl;
  * \sa SDL_ShouldInit
  *}
 function SDL_ShouldQuit(state: PSDL_InitState): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ShouldQuit' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ShouldQuit' {$ENDIF};
 
 {**
  * Finish an initialization state transition.
@@ -836,4 +836,4 @@ function SDL_ShouldQuit(state: PSDL_InitState): Boolean; cdecl;
  * \sa SDL_ShouldQuit
  *}
 procedure SDL_SetInitialized(state: PSDL_InitState; initialized: Boolean); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetInitialized' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetInitialized' {$ENDIF};

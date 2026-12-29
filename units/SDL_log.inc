@@ -133,7 +133,7 @@ const
  * \sa SDL_SetLogPriority
   }
 procedure SDL_SetLogPriorities(priority: TSDL_LogPriority); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetLogPriorities' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetLogPriorities' {$ENDIF};
 
 {*
  * Set the priority of a particular log category.
@@ -150,7 +150,7 @@ procedure SDL_SetLogPriorities(priority: TSDL_LogPriority); cdecl;
  * \sa SDL_SetLogPriorities
   }
 procedure SDL_SetLogPriority(category: cint; priority: TSDL_LogPriority); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetLogPriority' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetLogPriority' {$ENDIF};
 
 {*
  * Get the priority of a particular log category.
@@ -165,7 +165,7 @@ procedure SDL_SetLogPriority(category: cint; priority: TSDL_LogPriority); cdecl;
  * \sa SDL_SetLogPriority
   }
 function SDL_GetLogPriority(category: cint): TSDL_LogPriority; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetLogPriority' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetLogPriority' {$ENDIF};
 
 {*
  * Reset all priorities to default.
@@ -180,7 +180,7 @@ function SDL_GetLogPriority(category: cint): TSDL_LogPriority; cdecl;
  * \sa SDL_SetLogPriority
   }
 procedure SDL_ResetLogPriorities; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ResetLogPriorities' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ResetLogPriorities' {$ENDIF};
 
 {*
  * Set the text prepended to log messages of a given priority.
@@ -206,7 +206,7 @@ procedure SDL_ResetLogPriorities; cdecl;
  * \sa SDL_SetLogPriority
   }
 function SDL_SetLogPriorityPrefix(priority: TSDL_LogPriority; prefix: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetLogPriorityPrefix' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetLogPriorityPrefix' {$ENDIF};
 
 {*
  * Log a message with SDL_LOG_CATEGORY_APPLICATION and SDL_LOG_PRIORITY_INFO.
@@ -229,9 +229,9 @@ function SDL_SetLogPriorityPrefix(priority: TSDL_LogPriority; prefix: PAnsiChar)
  * \sa SDL_LogWarn
   }
 procedure SDL_Log(fmt: PAnsiChar; Args: array of const); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_Log' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_Log' {$ENDIF};
 procedure SDL_Log(fmt: PAnsiChar); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_Log' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_Log' {$ENDIF};
 
 {*
  * Log a message with SDL_LOG_PRIORITY_TRACE.
@@ -257,9 +257,9 @@ procedure SDL_Log(fmt: PAnsiChar); cdecl; overload;
  * \sa SDL_LogWarn
   }
 procedure SDL_LogTrace(category: cint; fmt: PAnsiChar; Args: array of const); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogTrace' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LogTrace' {$ENDIF};
 procedure SDL_LogTrace(category: cint; fmt: PAnsiChar); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogTrace' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LogTrace' {$ENDIF};
 
 {*
  * Log a message with SDL_LOG_PRIORITY_VERBOSE.
@@ -283,9 +283,9 @@ procedure SDL_LogTrace(category: cint; fmt: PAnsiChar); cdecl; overload;
  * \sa SDL_LogWarn
   }
 procedure SDL_LogVerbose(category: cint; fmt: PAnsiChar; Args: array of const); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogVerbose' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LogVerbose' {$ENDIF};
 procedure SDL_LogVerbose(category: cint; fmt: PAnsiChar); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogVerbose' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LogVerbose' {$ENDIF};
 
 {*
  * Log a message with SDL_LOG_PRIORITY_DEBUG.
@@ -310,9 +310,9 @@ procedure SDL_LogVerbose(category: cint; fmt: PAnsiChar); cdecl; overload;
  * \sa SDL_LogWarn
   }
 procedure SDL_LogDebug(category: cint; fmt: PAnsiChar; Args: array of const); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogDebug' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LogDebug' {$ENDIF};
 procedure SDL_LogDebug(category: cint; fmt: PAnsiChar); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogDebug' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LogDebug' {$ENDIF};
 
 {*
  * Log a message with SDL_LOG_PRIORITY_INFO.
@@ -337,9 +337,9 @@ procedure SDL_LogDebug(category: cint; fmt: PAnsiChar); cdecl; overload;
  * \sa SDL_LogWarn
   }
 procedure SDL_LogInfo(category: cint; fmt: PAnsiChar; Args: array of const); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogInfo' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LogInfo' {$ENDIF};
 procedure SDL_LogInfo(category: cint; fmt: PAnsiChar); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogInfo' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LogInfo' {$ENDIF};
 
 {*
  * Log a message with SDL_LOG_PRIORITY_WARN.
@@ -364,9 +364,9 @@ procedure SDL_LogInfo(category: cint; fmt: PAnsiChar); cdecl; overload;
  * \sa SDL_LogVerbose
   }
 procedure SDL_LogWarn(category: cint; fmt: PAnsiChar; Args: array of const); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogWarn' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LogWarn' {$ENDIF};
 procedure SDL_LogWarn(category: cint; fmt: PAnsiChar); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogWarn' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LogWarn' {$ENDIF};
 
 {*
  * Log a message with SDL_LOG_PRIORITY_ERROR.
@@ -391,9 +391,9 @@ procedure SDL_LogWarn(category: cint; fmt: PAnsiChar); cdecl; overload;
  * \sa SDL_LogWarn
   }
 procedure SDL_LogError(category: cint; fmt: PAnsiChar; Args: array of const); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogError' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LogError' {$ENDIF};
 procedure SDL_LogError(category: cint; fmt: PAnsiChar); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogError' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LogError' {$ENDIF};
 
 {*
  * Log a message with SDL_LOG_PRIORITY_CRITICAL.
@@ -418,9 +418,9 @@ procedure SDL_LogError(category: cint; fmt: PAnsiChar); cdecl; overload;
  * \sa SDL_LogWarn
   }
 procedure SDL_LogCritical(category: cint; fmt: PAnsiChar; Args: array of const); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogCritical' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LogCritical' {$ENDIF};
 procedure SDL_LogCritical(category: cint; fmt: PAnsiChar); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogCritical' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LogCritical' {$ENDIF};
 
 {*
  * Log a message with the specified category and priority.
@@ -446,9 +446,9 @@ procedure SDL_LogCritical(category: cint; fmt: PAnsiChar); cdecl; overload;
  * \sa SDL_LogWarn
   }
 procedure SDL_LogMessage(category: cint; priority: TSDL_LogPriority; fmt: PAnsiChar; Args: array of const); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogMessage' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LogMessage' {$ENDIF};
 procedure SDL_LogMessage(category: cint; priority: TSDL_LogPriority; fmt: PAnsiChar); cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogMessage' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LogMessage' {$ENDIF};
 
 {*
  * Log a message with the specified category and priority.
@@ -474,7 +474,7 @@ procedure SDL_LogMessage(category: cint; priority: TSDL_LogPriority; fmt: PAnsiC
   }
 { #todo : SDL3-for-Pascal: Examine how best to translate va_lists. }
 //procedure SDL_LogMessageV(category: cint; priority: TSDL_LogPriority; fmt: PAnsiChar; ap: va_list); cdecl;
-//  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogMessageV' {$ENDIF} {$ENDIF};
+//  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LogMessageV' {$ENDIF};
 
 {*
  * The prototype for the log output callback function.
@@ -509,7 +509,7 @@ type
  * \sa SDL_GetLogOutputFunction
   }
 function SDL_GetDefaultLogOutputFunction: TSDL_LogOutputFunction; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDefaultLogOutputFunction' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetDefaultLogOutputFunction' {$ENDIF};
 
 {*
  * Get the current log output function.
@@ -527,7 +527,7 @@ function SDL_GetDefaultLogOutputFunction: TSDL_LogOutputFunction; cdecl;
  * \sa SDL_SetLogOutputFunction
   }
 procedure SDL_GetLogOutputFunction(callback: PSDL_LogOutputFunction; userdata: PPointer); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetLogOutputFunction' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetLogOutputFunction' {$ENDIF};
 
 {*
  * Replace the default log output function with one of your own.
@@ -543,5 +543,5 @@ procedure SDL_GetLogOutputFunction(callback: PSDL_LogOutputFunction; userdata: P
  * \sa SDL_GetLogOutputFunction
   }
 procedure SDL_SetLogOutputFunction(callback: TSDL_LogOutputFunction; userdata: Pointer); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetLogOutputFunction' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetLogOutputFunction' {$ENDIF};
 

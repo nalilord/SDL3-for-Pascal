@@ -170,7 +170,7 @@ type
  * \sa SDL_GetRenderDriver
   }
 function SDL_GetNumRenderDrivers: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumRenderDrivers' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetNumRenderDrivers' {$ENDIF};
 
 {*
  * Use this function to get the name of a built in 2D rendering driver.
@@ -195,7 +195,7 @@ function SDL_GetNumRenderDrivers: cint; cdecl;
  * \sa SDL_GetNumRenderDrivers
   }
 function SDL_GetRenderDriver(index: cint): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderDriver' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderDriver' {$ENDIF};
 
 {*
  * Create a window and default renderer.
@@ -218,7 +218,7 @@ function SDL_GetRenderDriver(index: cint): PAnsiChar; cdecl;
  * \sa SDL_CreateWindow
   }
 function SDL_CreateWindowAndRenderer(title: PAnsiChar; width: cint; height: cint; window_flags: TSDL_WindowFlags; window: PPSDL_Window; renderer: PPSDL_Renderer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateWindowAndRenderer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateWindowAndRenderer' {$ENDIF};
 
 {*
  * Create a 2D rendering context for a window.
@@ -254,7 +254,7 @@ function SDL_CreateWindowAndRenderer(title: PAnsiChar; width: cint; height: cint
  * \sa SDL_GetRendererName
   }
 function SDL_CreateRenderer(window: PSDL_Window; name: PAnsiChar): PSDL_Renderer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateRenderer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateRenderer' {$ENDIF};
 
 {*
  * Create a 2D rendering context for a window, with the specified properties.
@@ -319,7 +319,7 @@ function SDL_CreateRenderer(window: PSDL_Window; name: PAnsiChar): PSDL_Renderer
  * \sa SDL_GetRendererName
   }
 function SDL_CreateRendererWithProperties(props: TSDL_PropertiesID): PSDL_Renderer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateRendererWithProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateRendererWithProperties' {$ENDIF};
 
 const
   SDL_PROP_RENDERER_CREATE_NAME_STRING = 'SDL.renderer.create.name';
@@ -371,7 +371,7 @@ const
  * \sa SDL_SetGPURenderState
   }
 function SDL_CreateGPURenderer(device: PSDL_GPUDevice; window: PSDL_Window): PSDL_Renderer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateGPURenderer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateGPURenderer' {$ENDIF};
 
 {*
  * Return the GPU device used by a renderer.
@@ -385,7 +385,7 @@ function SDL_CreateGPURenderer(device: PSDL_GPUDevice; window: PSDL_Window): PSD
  * \since This function is available since SDL 3.4.0.
   }
 function SDL_GetGPURendererDevice(renderer: PSDL_Renderer): PSDL_GPUDevice; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGPURendererDevice' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGPURendererDevice' {$ENDIF};
 
 {*
  * Create a 2D software rendering context for a surface.
@@ -407,7 +407,7 @@ function SDL_GetGPURendererDevice(renderer: PSDL_Renderer): PSDL_GPUDevice; cdec
  * \sa SDL_DestroyRenderer
   }
 function SDL_CreateSoftwareRenderer(surface: PSDL_Surface): PSDL_Renderer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateSoftwareRenderer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateSoftwareRenderer' {$ENDIF};
 
 {*
  * Get the renderer associated with a window.
@@ -421,7 +421,7 @@ function SDL_CreateSoftwareRenderer(surface: PSDL_Surface): PSDL_Renderer; cdecl
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetRenderer(window: PSDL_Window): PSDL_Renderer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderer' {$ENDIF};
 
 {*
  * Get the window associated with a renderer.
@@ -435,7 +435,7 @@ function SDL_GetRenderer(window: PSDL_Window): PSDL_Renderer; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetRenderWindow(renderer: PSDL_Renderer):PSDL_Window; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderWindow' {$ENDIF};
 
 {*
  * Get the name of a renderer.
@@ -452,7 +452,7 @@ function SDL_GetRenderWindow(renderer: PSDL_Renderer):PSDL_Window; cdecl;
  * \sa SDL_CreateRendererWithProperties
   }
 function SDL_GetRendererName(renderer: PSDL_Renderer):PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRendererName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRendererName' {$ENDIF};
 
 {*
  * Get the properties associated with a renderer.
@@ -541,7 +541,7 @@ function SDL_GetRendererName(renderer: PSDL_Renderer):PAnsiChar; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetRendererProperties(renderer: PSDL_Renderer): TSDL_PropertiesID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRendererProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRendererProperties' {$ENDIF};
 
 const
   SDL_PROP_RENDERER_NAME_STRING = 'SDL.renderer.name';
@@ -592,7 +592,7 @@ const
  * \sa SDL_GetCurrentRenderOutputSize
   }
 function SDL_GetRenderOutputSize(renderer: PSDL_Renderer; w: pcint; h: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderOutputSize' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderOutputSize' {$ENDIF};
 
 {*
  * Get the current output size in pixels of a rendering context.
@@ -616,7 +616,7 @@ function SDL_GetRenderOutputSize(renderer: PSDL_Renderer; w: pcint; h: pcint): B
  * \sa SDL_GetRenderOutputSize
   }
 function SDL_GetCurrentRenderOutputSize(renderer: PSDL_Renderer; w: pcint; h: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCurrentRenderOutputSize' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCurrentRenderOutputSize' {$ENDIF};
 
 {*
   * Create a texture for a rendering context.
@@ -643,7 +643,7 @@ function SDL_GetCurrentRenderOutputSize(renderer: PSDL_Renderer; w: pcint; h: pc
   * \sa SDL_UpdateTexture
   }
 function SDL_CreateTexture(renderer: PSDL_Renderer; format: TSDL_PixelFormat; access: TSDL_TextureAccess; w: cint; h: cint):PSDL_Texture; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateTexture' {$ENDIF};
 
 {*
  * Create a texture from an existing surface.
@@ -672,7 +672,7 @@ function SDL_CreateTexture(renderer: PSDL_Renderer; format: TSDL_PixelFormat; ac
  * \sa SDL_DestroyTexture
   }
 function SDL_CreateTextureFromSurface(renderer: PSDL_Renderer; surface: PSDL_Surface):PSDL_Texture; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateTextureFromSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateTextureFromSurface' {$ENDIF};
 
 {*
  * Create a texture for a rendering context with the specified properties.
@@ -801,7 +801,7 @@ function SDL_CreateTextureFromSurface(renderer: PSDL_Renderer; surface: PSDL_Sur
  * \sa SDL_UpdateTexture
   }
 function SDL_CreateTextureWithProperties(renderer: PSDL_Renderer; props: TSDL_PropertiesID):PSDL_Texture; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateTextureWithProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateTextureWithProperties' {$ENDIF};
 
 const
   SDL_PROP_TEXTURE_CREATE_COLORSPACE_NUMBER = 'SDL.texture.create.colorspace';
@@ -932,7 +932,7 @@ const
   }
 
 function SDL_GetTextureProperties(texture: PSDL_Texture): TSDL_PropertiesID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTextureProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTextureProperties' {$ENDIF};
 
 const
   SDL_PROP_TEXTURE_COLORSPACE_NUMBER = 'SDL.texture.colorspace';
@@ -979,7 +979,7 @@ const
   }
 
 function SDL_GetRendererFromTexture(texture: PSDL_Texture): PSDL_Renderer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRendererFromTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRendererFromTexture' {$ENDIF};
 
 {*
  * Get the size of a texture, as floating point values.
@@ -997,7 +997,7 @@ function SDL_GetRendererFromTexture(texture: PSDL_Texture): PSDL_Renderer; cdecl
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetTextureSize(texture: PSDL_Texture; w: pcfloat; h: pcfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTextureSize' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTextureSize' {$ENDIF};
 
 {*
  * Set the palette used by a texture.
@@ -1020,7 +1020,7 @@ function SDL_GetTextureSize(texture: PSDL_Texture; w: pcfloat; h: pcfloat): Bool
  * \sa SDL_GetTexturePalette
   }
 function SDL_SetTexturePalette(texture: PSDL_Texture; palette: PSDL_Palette): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTexturePalette' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetTexturePalette' {$ENDIF};
 
 {*
  * Get the palette used by a texture.
@@ -1036,7 +1036,7 @@ function SDL_SetTexturePalette(texture: PSDL_Texture; palette: PSDL_Palette): Bo
  * \sa SDL_SetTexturePalette
   }
 function SDL_GetTexturePalette(texture: PSDL_Texture): PSDL_Palette; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTexturePalette' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTexturePalette' {$ENDIF};
 
 {*
  * Set an additional color value multiplied into render copy operations.
@@ -1066,7 +1066,7 @@ function SDL_GetTexturePalette(texture: PSDL_Texture): PSDL_Palette; cdecl;
  * \sa SDL_SetTextureColorModFloat
   }
 function SDL_SetTextureColorMod(texture: PSDL_Texture; r: cuint8; g: cuint8; b: cuint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTextureColorMod' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetTextureColorMod' {$ENDIF};
 
 {*
  * Set an additional color value multiplied into render copy operations.
@@ -1096,7 +1096,7 @@ function SDL_SetTextureColorMod(texture: PSDL_Texture; r: cuint8; g: cuint8; b: 
  * \sa SDL_SetTextureColorMod
   }
 function SDL_SetTextureColorModFloat(texture: PSDL_Texture; r: cfloat; g: cfloat; b: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTextureColorModFloat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetTextureColorModFloat' {$ENDIF};
 
 {*
  * Get the additional color value multiplied into render copy operations.
@@ -1117,7 +1117,7 @@ function SDL_SetTextureColorModFloat(texture: PSDL_Texture; r: cfloat; g: cfloat
  * \sa SDL_SetTextureColorMod
   }
 function SDL_GetTextureColorMod(texture: PSDL_Texture; r: pcuint8; g: pcuint8; b: pcuint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTextureColorMod' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTextureColorMod' {$ENDIF};
 
 {*
  * Get the additional color value multiplied into render copy operations.
@@ -1138,7 +1138,7 @@ function SDL_GetTextureColorMod(texture: PSDL_Texture; r: pcuint8; g: pcuint8; b
  * \sa SDL_SetTextureColorModFloat
   }
 function SDL_GetTextureColorModFloat(texture: PSDL_Texture; r: pcfloat; g: pcfloat; b: pcfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTextureColorModFloat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTextureColorModFloat' {$ENDIF};
 
 {*
  * Set an additional alpha value multiplied into render copy operations.
@@ -1165,7 +1165,7 @@ function SDL_GetTextureColorModFloat(texture: PSDL_Texture; r: pcfloat; g: pcflo
  * \sa SDL_SetTextureColorMod
   }
 function SDL_SetTextureAlphaMod(texture: PSDL_Texture; alpha: cuint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTextureAlphaMod' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetTextureAlphaMod' {$ENDIF};
 
 {*
  * Set an additional alpha value multiplied into render copy operations.
@@ -1192,7 +1192,7 @@ function SDL_SetTextureAlphaMod(texture: PSDL_Texture; alpha: cuint8): Boolean; 
  * \sa SDL_SetTextureColorModFloat
   }
 function SDL_SetTextureAlphaModFloat(texture: PSDL_Texture; alpha: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTextureAlphaModFloat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetTextureAlphaModFloat' {$ENDIF};
 
 {*
  * Get the additional alpha value multiplied into render copy operations.
@@ -1211,7 +1211,7 @@ function SDL_SetTextureAlphaModFloat(texture: PSDL_Texture; alpha: cfloat): Bool
  * \sa SDL_SetTextureAlphaMod
   }
 function SDL_GetTextureAlphaMod(texture: PSDL_Texture; alpha: pcuint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTextureAlphaMod' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTextureAlphaMod' {$ENDIF};
 
 {*
  * Get the additional alpha value multiplied into render copy operations.
@@ -1230,7 +1230,7 @@ function SDL_GetTextureAlphaMod(texture: PSDL_Texture; alpha: pcuint8): Boolean;
  * \sa SDL_SetTextureAlphaModFloat
   }
 function SDL_GetTextureAlphaModFloat(texture: PSDL_Texture; alpha: pcfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTextureAlphaModFloat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTextureAlphaModFloat' {$ENDIF};
 
 {*
  * Set the blend mode for a texture, used by SDL_RenderTexture().
@@ -1250,7 +1250,7 @@ function SDL_GetTextureAlphaModFloat(texture: PSDL_Texture; alpha: pcfloat): Boo
  * \sa SDL_GetTextureBlendMode
   }
 function SDL_SetTextureBlendMode(texture: PSDL_Texture; blendMode: TSDL_BlendMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTextureBlendMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetTextureBlendMode' {$ENDIF};
 
 {*
  * Get the blend mode used for texture copy operations.
@@ -1267,7 +1267,7 @@ function SDL_SetTextureBlendMode(texture: PSDL_Texture; blendMode: TSDL_BlendMod
  * \sa SDL_SetTextureBlendMode
   }
 function SDL_GetTextureBlendMode(texture: PSDL_Texture; blendMode: PSDL_BlendMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTextureBlendMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTextureBlendMode' {$ENDIF};
 
 {*
  * Set the scale mode used for texture scale operations.
@@ -1288,7 +1288,7 @@ function SDL_GetTextureBlendMode(texture: PSDL_Texture; blendMode: PSDL_BlendMod
  * \sa SDL_GetTextureScaleMode
   }
 function SDL_SetTextureScaleMode(texture: PSDL_Texture; scaleMode: TSDL_ScaleMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTextureScaleMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetTextureScaleMode' {$ENDIF};
 
 {*
  * Get the scale mode used for texture scale operations.
@@ -1305,7 +1305,7 @@ function SDL_SetTextureScaleMode(texture: PSDL_Texture; scaleMode: TSDL_ScaleMod
  * \sa SDL_SetTextureScaleMode
   }
 function SDL_GetTextureScaleMode(texture: PSDL_Texture; scaleMode: PSDL_ScaleMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTextureScaleMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTextureScaleMode' {$ENDIF};
 
 {*
  * Update the given texture rectangle with new pixel data.
@@ -1340,7 +1340,7 @@ function SDL_GetTextureScaleMode(texture: PSDL_Texture; scaleMode: PSDL_ScaleMod
  * \sa SDL_UpdateYUVTexture
   }
 function SDL_UpdateTexture(texture: PSDL_Texture; rect: PSDL_Rect; pixels: pointer; pitch: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UpdateTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UpdateTexture' {$ENDIF};
 
 {*
  * Update a rectangle within a planar YV12 or IYUV texture with new pixel
@@ -1376,7 +1376,7 @@ function SDL_UpdateYUVTexture(texture: PSDL_Texture; rect: PSDL_Rect;
            Yplane: pcuint8; Ypitch: cint;
            Uplane: pcuint8; Upitch: cint;
            Vplane: pcuint8; Vpitch: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UpdateYUVTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UpdateYUVTexture' {$ENDIF};
 
 {*
  * Update a rectangle within a planar NV12 or NV21 texture with new pixels.
@@ -1407,7 +1407,7 @@ function SDL_UpdateYUVTexture(texture: PSDL_Texture; rect: PSDL_Rect;
 function SDL_UpdateNVTexture(texture: PSDL_Texture; rect: PSDL_Rect;
            Yplane: pcuint8; Ypitch: cint;
            UVplane: pcuint8; UVpitch: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UpdateNVTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UpdateNVTexture' {$ENDIF};
 
 {*
  * Lock a portion of the texture for **write-only** pixel access.
@@ -1440,7 +1440,7 @@ function SDL_UpdateNVTexture(texture: PSDL_Texture; rect: PSDL_Rect;
  * \sa SDL_UnlockTexture
   }
 function SDL_LockTexture(texture: PSDL_Texture; rect: PSDL_Rect; pixels: PPointer; pitch: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LockTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LockTexture' {$ENDIF};
 
 {*
  * Lock a portion of the texture for **write-only** pixel access, and expose
@@ -1477,7 +1477,7 @@ function SDL_LockTexture(texture: PSDL_Texture; rect: PSDL_Rect; pixels: PPointe
  * \sa SDL_UnlockTexture
   }
 function SDL_LockTextureToSurface(texture: PSDL_Texture; rect: PSDL_Rect; surface: PPSDL_Surface): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LockTextureToSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LockTextureToSurface' {$ENDIF};
 
 {*
  * Unlock a texture, uploading the changes to video memory, if needed.
@@ -1499,7 +1499,7 @@ function SDL_LockTextureToSurface(texture: PSDL_Texture; rect: PSDL_Rect; surfac
  * \sa SDL_LockTexture
   }
 procedure SDL_UnlockTexture(texture: PSDL_Texture); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UnlockTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UnlockTexture' {$ENDIF};
 
 {*
  * Set a texture as the current rendering target.
@@ -1527,7 +1527,7 @@ procedure SDL_UnlockTexture(texture: PSDL_Texture); cdecl;
  * \sa SDL_GetRenderTarget
   }
 function SDL_SetRenderTarget(renderer: PSDL_Renderer; texture: PSDL_Texture): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetRenderTarget' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetRenderTarget' {$ENDIF};
 
 {*
  * Get the current render target.
@@ -1545,7 +1545,7 @@ function SDL_SetRenderTarget(renderer: PSDL_Renderer; texture: PSDL_Texture): Bo
  * \sa SDL_SetRenderTarget
   }
 function SDL_GetRenderTarget(renderer: PSDL_Renderer): PSDL_Texture; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderTarget' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderTarget' {$ENDIF};
 
 {*
 * Set a device-independent resolution and presentation mode for rendering.
@@ -1593,7 +1593,7 @@ function SDL_GetRenderTarget(renderer: PSDL_Renderer): PSDL_Texture; cdecl;
  * \sa SDL_GetRenderLogicalPresentationRect
   }
 function SDL_SetRenderLogicalPresentation(renderer: PSDL_Renderer; w: cint; h: cint; mode: TSDL_RendererLogicalPresentation): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetRenderLogicalPresentation' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetRenderLogicalPresentation' {$ENDIF};
 
 {*
 * Get device independent resolution and presentation mode for rendering.
@@ -1619,7 +1619,7 @@ function SDL_SetRenderLogicalPresentation(renderer: PSDL_Renderer; w: cint; h: c
  * \sa SDL_SetRenderLogicalPresentation
   }
 function SDL_GetRenderLogicalPresentation(renderer: PSDL_Renderer; w: pcint; h: pcint; mode: PSDL_RendererLogicalPresentation): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderLogicalPresentation' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderLogicalPresentation' {$ENDIF};
 
 {*
  * Get the final presentation rectangle for rendering.
@@ -1645,7 +1645,7 @@ function SDL_GetRenderLogicalPresentation(renderer: PSDL_Renderer; w: pcint; h: 
  * \sa SDL_SetRenderLogicalPresentation
   }
 function SDL_GetRenderLogicalPresentationRect(renderer: PSDL_Renderer; rect: PSDL_FRect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderLogicalPresentationRect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderLogicalPresentationRect' {$ENDIF};
 
 {*
  * Get a point in render coordinates when given a point in window coordinates.
@@ -1673,7 +1673,7 @@ function SDL_GetRenderLogicalPresentationRect(renderer: PSDL_Renderer; rect: PSD
  * \sa SDL_SetRenderScale
   }
 function SDL_RenderCoordinatesFromWindow(renderer: PSDL_Renderer; window_x: cfloat; window_y: cfloat; x: pcfloat; y: pcfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderCoordinatesFromWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderCoordinatesFromWindow' {$ENDIF};
 
 {*
  * Get a point in window coordinates when given a point in render coordinates.
@@ -1704,7 +1704,7 @@ function SDL_RenderCoordinatesFromWindow(renderer: PSDL_Renderer; window_x: cflo
  * \sa SDL_SetRenderViewport
   }
 function SDL_RenderCoordinatesToWindow(renderer: PSDL_Renderer; x: cfloat; y: cfloat; window_x: pcfloat; window_y: pcfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderCoordinatesToWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderCoordinatesToWindow' {$ENDIF};
 
 {*
  * Convert the coordinates in an event to render coordinates.
@@ -1741,7 +1741,7 @@ function SDL_RenderCoordinatesToWindow(renderer: PSDL_Renderer; x: cfloat; y: cf
  * \sa SDL_RenderCoordinatesFromWindow
   }
 function SDL_ConvertEventToRenderCoordinates(renderer: PSDL_Renderer; event: PSDL_Event): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ConvertEventToRenderCoordinates' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ConvertEventToRenderCoordinates' {$ENDIF};
 
 {*
  * Set the drawing area for rendering on the current target.
@@ -1769,7 +1769,7 @@ function SDL_ConvertEventToRenderCoordinates(renderer: PSDL_Renderer; event: PSD
  * \sa SDL_RenderViewportSet
   }
 function SDL_SetRenderViewport(renderer: PSDL_Renderer; rect: PSDL_Rect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetRenderViewport' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetRenderViewport' {$ENDIF};
 
 {*
  * Get the drawing area for the current target.
@@ -1790,7 +1790,7 @@ function SDL_SetRenderViewport(renderer: PSDL_Renderer; rect: PSDL_Rect): Boolea
  * \sa SDL_SetRenderViewport
   }
 function SDL_GetRenderViewport(renderer: PSDL_Renderer; rect: PSDL_Rect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderViewport' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderViewport' {$ENDIF};
 
 {*
  * Return whether an explicit rectangle was set as the viewport.
@@ -1813,7 +1813,7 @@ function SDL_GetRenderViewport(renderer: PSDL_Renderer; rect: PSDL_Rect): Boolea
  * \sa SDL_SetRenderViewport
   }
 function SDL_RenderViewportSet(renderer: PSDL_Renderer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderViewportSet' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderViewportSet' {$ENDIF};
 
 {*
  * Get the safe area for rendering within the current viewport.
@@ -1836,7 +1836,7 @@ function SDL_RenderViewportSet(renderer: PSDL_Renderer): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetRenderSafeArea(renderer: PSDL_Renderer; rect: PSDL_Rect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderSafeArea' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderSafeArea' {$ENDIF};
 
 {*
  * Set the clip rectangle for rendering on the specified target.
@@ -1858,7 +1858,7 @@ function SDL_GetRenderSafeArea(renderer: PSDL_Renderer; rect: PSDL_Rect): Boolea
  * \sa SDL_RenderClipEnabled
   }
 function SDL_SetRenderClipRect(renderer: PSDL_Renderer; rect: PSDL_Rect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetRenderClipRect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetRenderClipRect' {$ENDIF};
 
 {*
  * Get the clip rectangle for the current target.
@@ -1880,7 +1880,7 @@ function SDL_SetRenderClipRect(renderer: PSDL_Renderer; rect: PSDL_Rect): Boolea
  * \sa SDL_SetRenderClipRect
   }
 function SDL_GetRenderClipRect(renderer: PSDL_Renderer; rect: PSDL_Rect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderClipRect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderClipRect' {$ENDIF};
 
 {*
 * Get whether clipping is enabled on the given render target.
@@ -1900,7 +1900,7 @@ function SDL_GetRenderClipRect(renderer: PSDL_Renderer; rect: PSDL_Rect): Boolea
  * \sa SDL_SetRenderClipRect
   }
 function SDL_RenderClipEnabled(renderer: PSDL_Renderer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderClipEnabled' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderClipEnabled' {$ENDIF};
 
 {*
  * Set the drawing scale for rendering on the current target.
@@ -1930,7 +1930,7 @@ function SDL_RenderClipEnabled(renderer: PSDL_Renderer): Boolean; cdecl;
  * \sa SDL_GetRenderScale
   }
 function SDL_SetRenderScale(renderer: PSDL_Renderer; scaleX: cfloat; scaleY: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetRenderScale' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetRenderScale' {$ENDIF};
 
 {*
  * Get the drawing scale for the current target.
@@ -1951,7 +1951,7 @@ function SDL_SetRenderScale(renderer: PSDL_Renderer; scaleX: cfloat; scaleY: cfl
  * \sa SDL_SetRenderScale
   }
 function SDL_GetRenderScale(renderer: PSDL_Renderer; scaleX: pcfloat; scaleY: pcfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderScale' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderScale' {$ENDIF};
 
 {*
  * Set the color used for drawing operations.
@@ -1977,7 +1977,7 @@ function SDL_GetRenderScale(renderer: PSDL_Renderer; scaleX: pcfloat; scaleY: pc
  * \sa SDL_SetRenderDrawColorFloat
   }
 function SDL_SetRenderDrawColor(renderer: PSDL_Renderer; r: cuint8; g: cuint8; b: cuint8; a: cuint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetRenderDrawColor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetRenderDrawColor' {$ENDIF};
 
 {*
  * Set the color used for drawing operations (Rect, Line and Clear).
@@ -2003,7 +2003,7 @@ function SDL_SetRenderDrawColor(renderer: PSDL_Renderer; r: cuint8; g: cuint8; b
  * \sa SDL_SetRenderDrawColor
   }
 function SDL_SetRenderDrawColorFloat(renderer: PSDL_Renderer; r: cfloat; g: cfloat; b: cfloat; a: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetRenderDrawColorFloat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetRenderDrawColorFloat' {$ENDIF};
 
 {*
  * Get the color used for drawing operations (Rect, Line and Clear).
@@ -2028,7 +2028,7 @@ function SDL_SetRenderDrawColorFloat(renderer: PSDL_Renderer; r: cfloat; g: cflo
  * \sa SDL_SetRenderDrawColor
   }
 function SDL_GetRenderDrawColor(renderer: PSDL_Renderer; r: pcuint8; g: pcuint8; b: pcuint8; a: pcuint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderDrawColor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderDrawColor' {$ENDIF};
 
 {*
  * Get the color used for drawing operations (Rect, Line and Clear).
@@ -2053,7 +2053,7 @@ function SDL_GetRenderDrawColor(renderer: PSDL_Renderer; r: pcuint8; g: pcuint8;
  * \sa SDL_GetRenderDrawColor
   }
 function SDL_GetRenderDrawColorFloat(renderer: PSDL_Renderer; r: pcfloat; g: pcfloat; b: pcfloat; a: pcfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderDrawColorFloat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderDrawColorFloat' {$ENDIF};
 
 {*
  * Set the color scale used for render operations.
@@ -2078,7 +2078,7 @@ function SDL_GetRenderDrawColorFloat(renderer: PSDL_Renderer; r: pcfloat; g: pcf
  * \sa SDL_GetRenderColorScale
   }
 function SDL_SetRenderColorScale(renderer: PSDL_Renderer; scale: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetRenderColorScale' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetRenderColorScale' {$ENDIF};
 
 {*
  * Get the color scale used for render operations.
@@ -2095,7 +2095,7 @@ function SDL_SetRenderColorScale(renderer: PSDL_Renderer; scale: cfloat): Boolea
  * \sa SDL_SetRenderColorScale
   }
 function SDL_GetRenderColorScale(renderer: PSDL_Renderer; scale: pcfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderColorScale' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderColorScale' {$ENDIF};
 
 {*
  * Set the blend mode used for drawing operations (Fill and Line).
@@ -2114,7 +2114,7 @@ function SDL_GetRenderColorScale(renderer: PSDL_Renderer; scale: pcfloat): Boole
  * \sa SDL_GetRenderDrawBlendMode
   }
 function SDL_SetRenderDrawBlendMode(renderer: PSDL_Renderer; blendMode: TSDL_BlendMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetRenderDrawBlendMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetRenderDrawBlendMode' {$ENDIF};
 
 {*
  * Get the blend mode used for drawing operations.
@@ -2131,7 +2131,7 @@ function SDL_SetRenderDrawBlendMode(renderer: PSDL_Renderer; blendMode: TSDL_Ble
  * \sa SDL_SetRenderDrawBlendMode
   }
 function SDL_GetRenderDrawBlendMode(renderer: PSDL_Renderer; blendMode: PSDL_BlendMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderDrawBlendMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderDrawBlendMode' {$ENDIF};
 
 {*
  * Clear the current rendering target with the drawing color.
@@ -2152,7 +2152,7 @@ function SDL_GetRenderDrawBlendMode(renderer: PSDL_Renderer; blendMode: PSDL_Ble
  * \sa SDL_SetRenderDrawColor
   }
 function SDL_RenderClear(renderer: PSDL_Renderer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderClear' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderClear' {$ENDIF};
 
 {*
  * Draw a point on the current rendering target at subpixel precision.
@@ -2170,7 +2170,7 @@ function SDL_RenderClear(renderer: PSDL_Renderer): Boolean; cdecl;
  * \sa SDL_RenderPoints
   }
 function SDL_RenderPoint(renderer: PSDL_Renderer; x: cfloat; y: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderPoint' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderPoint' {$ENDIF};
 
 {*
  * Draw multiple points on the current rendering target at subpixel precision.
@@ -2188,7 +2188,7 @@ function SDL_RenderPoint(renderer: PSDL_Renderer; x: cfloat; y: cfloat): Boolean
  * \sa SDL_RenderPoint
   }
 function SDL_RenderPoints(renderer: PSDL_Renderer; points: PSDL_FPoint; count: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderPoints' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderPoints' {$ENDIF};
 
 {*
  * Draw a line on the current rendering target at subpixel precision.
@@ -2208,7 +2208,7 @@ function SDL_RenderPoints(renderer: PSDL_Renderer; points: PSDL_FPoint; count: c
  * \sa SDL_RenderLines
   }
 function SDL_RenderLine(renderer: PSDL_Renderer; x1: cfloat; y1: cfloat; x2: cfloat; y2: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderLine' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderLine' {$ENDIF};
 
 {*
  * Draw a series of connected lines on the current rendering target at
@@ -2227,7 +2227,7 @@ function SDL_RenderLine(renderer: PSDL_Renderer; x1: cfloat; y1: cfloat; x2: cfl
  * \sa SDL_RenderLine
   }
 function SDL_RenderLines(renderer: PSDL_Renderer; points: PSDL_FPoint; count: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderLines' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderLines' {$ENDIF};
 
 {*
  * Draw a rectangle on the current rendering target at subpixel precision.
@@ -2245,7 +2245,7 @@ function SDL_RenderLines(renderer: PSDL_Renderer; points: PSDL_FPoint; count: ci
  * \sa SDL_RenderRects
   }
 function SDL_RenderRect(renderer: PSDL_Renderer; rect: PSDL_FRect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderRect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderRect' {$ENDIF};
 
 {*
  * Draw some number of rectangles on the current rendering target at subpixel
@@ -2264,7 +2264,7 @@ function SDL_RenderRect(renderer: PSDL_Renderer; rect: PSDL_FRect): Boolean; cde
  * \sa SDL_RenderRect
   }
 function SDL_RenderRects(renderer: PSDL_Renderer; rects: PSDL_FRect; count: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderRects' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderRects' {$ENDIF};
 
 {*
  * Fill a rectangle on the current rendering target with the drawing color at
@@ -2284,7 +2284,7 @@ function SDL_RenderRects(renderer: PSDL_Renderer; rects: PSDL_FRect; count: cint
   }
 
 function SDL_RenderFillRect(renderer: PSDL_Renderer; rect: PSDL_FRect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderFillRect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderFillRect' {$ENDIF};
 
 {*
  * Fill some number of rectangles on the current rendering target with the
@@ -2303,7 +2303,7 @@ function SDL_RenderFillRect(renderer: PSDL_Renderer; rect: PSDL_FRect): Boolean;
  * \sa SDL_RenderFillRect
   }
 function SDL_RenderFillRects(renderer: PSDL_Renderer; rects: PSDL_FRect; count: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderFillRects' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderFillRects' {$ENDIF};
 
 {*
  * Copy a portion of the texture to the current rendering target at subpixel
@@ -2326,7 +2326,7 @@ function SDL_RenderFillRects(renderer: PSDL_Renderer; rects: PSDL_FRect; count: 
  * \sa SDL_RenderTextureTiled
   }
 function SDL_RenderTexture(renderer: PSDL_Renderer; texture: PSDL_Texture; srcrect: PSDL_FRect; dstrect: PSDL_FRect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderTexture' {$ENDIF};
 
 {*
  * Copy a portion of the source texture to the current rendering target, with
@@ -2358,7 +2358,7 @@ function SDL_RenderTextureRotated(renderer: PSDL_Renderer; texture: PSDL_Texture
            srcrect: PSDL_FRect; dstrect: PSDL_FRect;
            angle: cdouble; center: PSDL_FPoint;
            flip: TSDL_FlipMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderTextureRotated' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderTextureRotated' {$ENDIF};
 
 {*
  * Copy a portion of the source texture to the current rendering target, with
@@ -2389,7 +2389,7 @@ function SDL_RenderTextureRotated(renderer: PSDL_Renderer; texture: PSDL_Texture
 function SDL_RenderTextureAffine(renderer: PSDL_Renderer; texture: PSDL_Texture;
   srcrect: PSDL_FRect; origin: PSDL_FPoint; right: PSDL_FPoint;
   down: PSDL_FPoint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderTextureAffine' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderTextureAffine' {$ENDIF};
 
 {*
  * Tile a portion of the texture to the current rendering target at subpixel
@@ -2417,7 +2417,7 @@ function SDL_RenderTextureAffine(renderer: PSDL_Renderer; texture: PSDL_Texture;
  * \sa SDL_RenderTexture
   }
 function SDL_RenderTextureTiled(renderer: PSDL_Renderer; texture: PSDL_Texture; srcrect: PSDL_FRect; scale: cfloat; dstrect: PSDL_FRect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderTextureTiled' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderTextureTiled' {$ENDIF};
 
 {*
  * Perform a scaled copy using the 9-grid algorithm to the current rendering
@@ -2453,7 +2453,7 @@ function SDL_RenderTextureTiled(renderer: PSDL_Renderer; texture: PSDL_Texture; 
  * \sa SDL_RenderTexture9GridTiled
   }
 function SDL_RenderTexture9Grid(renderer: PSDL_Renderer; texture: PSDL_Texture; srcrect: PSDL_FRect; left_width: cfloat; right_width: cfloat; top_height: cfloat; bottom_height: cfloat; scale: cfloat; dstrect: PSDL_FRect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderTexture9Grid' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderTexture9Grid' {$ENDIF};
 
 {*
  * Perform a scaled copy using the 9-grid algorithm to the current rendering
@@ -2494,7 +2494,7 @@ function SDL_RenderTexture9Grid(renderer: PSDL_Renderer; texture: PSDL_Texture; 
 function SDL_RenderTexture9GridTiled(renderer: PSDL_Renderer; texture: PSDL_Texture;
   srcrect: PSDL_FRect; left_width: cfloat; right_width: cfloat; top_height: cfloat;
   bottom_height: cfloat; scale: cfloat; dstrect: PSDL_FRect; tileScale: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderTexture9GridTiled' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderTexture9GridTiled' {$ENDIF};
 
 {*
  * Render a list of triangles, optionally using a texture and indices into the
@@ -2520,7 +2520,7 @@ function SDL_RenderTexture9GridTiled(renderer: PSDL_Renderer; texture: PSDL_Text
  * \sa SDL_SetRenderTextureAddressMode
   }
 function SDL_RenderGeometry(renderer: PSDL_Renderer; texture: PSDL_Texture; vertices: PSDL_Vertex; num_vertices: cint; indices: pcint; num_indices: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderGeometry' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderGeometry' {$ENDIF};
 
 {*
  * Render a list of triangles, optionally using a texture and indices into the
@@ -2556,7 +2556,7 @@ function SDL_RenderGeometryRaw(renderer: PSDL_Renderer; texture: PSDL_Texture;
            uv: pcfloat; uv_stride: cint;
            num_vertices: cint;
            indices: pointer; num_indices: cint; size_indices: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderGeometryRaw' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderGeometryRaw' {$ENDIF};
 
 {*
  * Set the texture addressing mode used in SDL_RenderGeometry().
@@ -2579,7 +2579,7 @@ function SDL_RenderGeometryRaw(renderer: PSDL_Renderer; texture: PSDL_Texture;
   }
 function SDL_SetRenderTextureAddressMode(renderer: PSDL_Renderer;
   u_mode: TSDL_TextureAddressMode; v_mode: TSDL_TextureAddressMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetRenderTextureAddressMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetRenderTextureAddressMode' {$ENDIF};
 
 {*
  * Get the texture addressing mode used in SDL_RenderGeometry().
@@ -2602,7 +2602,7 @@ function SDL_SetRenderTextureAddressMode(renderer: PSDL_Renderer;
   }
 function SDL_GetRenderTextureAddressMode(renderer: PSDL_Renderer;
   u_mode: PSDL_TextureAddressMode; v_mode: PSDL_TextureAddressMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderTextureAddressMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderTextureAddressMode' {$ENDIF};
 
 {*
 * Read pixels from the current rendering target.
@@ -2630,7 +2630,7 @@ function SDL_GetRenderTextureAddressMode(renderer: PSDL_Renderer;
 * \since This function is available since SDL 3.2.0.
   }
 function SDL_RenderReadPixels(renderer: PSDL_Renderer; rect: PSDL_Rect): PSDL_Surface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderReadPixels' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderReadPixels' {$ENDIF};
 
 {*
  * Update the screen with any rendering performed since the previous call.
@@ -2680,7 +2680,7 @@ function SDL_RenderReadPixels(renderer: PSDL_Renderer; rect: PSDL_Rect): PSDL_Su
  * \sa SDL_SetRenderDrawColor
   }
 function SDL_RenderPresent(renderer: PSDL_Renderer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderPresent' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderPresent' {$ENDIF};
 
 {*
  * Destroy the specified texture.
@@ -2698,7 +2698,7 @@ function SDL_RenderPresent(renderer: PSDL_Renderer): Boolean; cdecl;
  * \sa SDL_CreateTextureFromSurface
   }
 procedure SDL_DestroyTexture(texture: PSDL_Texture); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyTexture' {$ENDIF};
 
 {*
  * Destroy the rendering context for a window and free all associated
@@ -2715,7 +2715,7 @@ procedure SDL_DestroyTexture(texture: PSDL_Texture); cdecl;
  * \sa SDL_CreateRenderer
   }
 procedure SDL_DestroyRenderer(renderer: PSDL_Renderer); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyRenderer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyRenderer' {$ENDIF};
 
 {*
  * Force the rendering context to flush any pending commands and state.
@@ -2749,7 +2749,7 @@ procedure SDL_DestroyRenderer(renderer: PSDL_Renderer); cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_FlushRenderer(renderer: PSDL_Renderer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_FlushRenderer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_FlushRenderer' {$ENDIF};
 
 {*
  * Get the CAMetalLayer associated with the given Metal renderer.
@@ -2768,7 +2768,7 @@ function SDL_FlushRenderer(renderer: PSDL_Renderer): Boolean; cdecl;
  * \sa SDL_GetRenderMetalCommandEncoder
   }
 function SDL_GetRenderMetalLayer(renderer: PSDL_Renderer): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderMetalLayer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderMetalLayer' {$ENDIF};
 
 {*
  * Get the Metal command encoder for the current frame.
@@ -2792,7 +2792,7 @@ function SDL_GetRenderMetalLayer(renderer: PSDL_Renderer): Pointer; cdecl;
  * \sa SDL_GetRenderMetalLayer
   }
 function SDL_GetRenderMetalCommandEncoder(renderer: PSDL_Renderer): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderMetalCommandEncoder' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderMetalCommandEncoder' {$ENDIF};
 
 {*
  * Add a set of synchronization semaphores for the current frame.
@@ -2823,7 +2823,7 @@ function SDL_GetRenderMetalCommandEncoder(renderer: PSDL_Renderer): Pointer; cde
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_AddVulkanRenderSemaphores(renderer: PSDL_Renderer; wait_stage_mask: cuint32; wait_semaphore: cint64; signal_semaphore: cint64): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AddVulkanRenderSemaphores' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AddVulkanRenderSemaphores' {$ENDIF};
 
 {*
  * Toggle VSync of the given renderer.
@@ -2849,7 +2849,7 @@ function SDL_AddVulkanRenderSemaphores(renderer: PSDL_Renderer; wait_stage_mask:
  * \sa SDL_GetRenderVSync
   }
 function SDL_SetRenderVSync(renderer: PSDL_Renderer; vsync: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetRenderVSync' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetRenderVSync' {$ENDIF};
 
 const
   SDL_RENDERER_VSYNC_DISABLED = 0;
@@ -2871,7 +2871,7 @@ const
  * \sa SDL_SetRenderVSync
   }
 function SDL_GetRenderVSync(renderer: PSDL_Renderer; vsync: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderVSync' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRenderVSync' {$ENDIF};
 
 {*
  * The size, in pixels, of a single SDL_RenderDebugText() character.
@@ -2926,7 +2926,7 @@ const
  * \sa SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE
   }
 function SDL_RenderDebugText(renderer: PSDL_Renderer; x: cfloat; y: cfloat; str: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderDebugText' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderDebugText' {$ENDIF};
 
 {*
  * Draw debug text to an SDL_Renderer.
@@ -2955,9 +2955,9 @@ function SDL_RenderDebugText(renderer: PSDL_Renderer; x: cfloat; y: cfloat; str:
  * \sa SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE
   }
 function SDL_RenderDebugTextFormat(renderer: PSDL_Renderer; x: cfloat; y: cfloat; fmt: PAnsiChar; Args: array of const): Boolean; cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderDebugTextFormat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderDebugTextFormat' {$ENDIF};
 function SDL_RenderDebugTextFormat(renderer: PSDL_Renderer; x: cfloat; y: cfloat; fmt: PAnsiChar): Boolean; cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderDebugTextFormat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenderDebugTextFormat' {$ENDIF};
 
 {*
  * Set default scale mode for new textures for given renderer.
@@ -2976,7 +2976,7 @@ function SDL_RenderDebugTextFormat(renderer: PSDL_Renderer; x: cfloat; y: cfloat
  * \sa SDL_GetDefaultTextureScaleMode
   }
 function SDL_SetDefaultTextureScaleMode(renderer: PSDL_Renderer; scale_mode: TSDL_ScaleMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetDefaultTextureScaleMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetDefaultTextureScaleMode' {$ENDIF};
 
 {*
  * Get default texture scale mode of the given renderer.
@@ -2995,7 +2995,7 @@ function SDL_SetDefaultTextureScaleMode(renderer: PSDL_Renderer; scale_mode: TSD
  * \sa SDL_SetDefaultTextureScaleMode
   }
 function SDL_GetDefaultTextureScaleMode(renderer: PSDL_Renderer; scale_mode: PSDL_ScaleMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDefaultTextureScaleMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetDefaultTextureScaleMode' {$ENDIF};
 
 {*
  * A structure specifying the parameters of a GPU render state.
@@ -3050,7 +3050,7 @@ type
  * \sa SDL_DestroyGPURenderState
   }
 function SDL_CreateGPURenderState(renderer: PSDL_Renderer; createinfo: PSDL_GPURenderStateCreateInfo): PSDL_GPURenderState; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateGPURenderState' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateGPURenderState' {$ENDIF};
 
 {*
  * Set fragment shader uniform variables in a custom GPU render state.
@@ -3071,7 +3071,7 @@ function SDL_CreateGPURenderState(renderer: PSDL_Renderer; createinfo: PSDL_GPUR
  * \since This function is available since SDL 3.4.0.
   }
 function SDL_SetGPURenderStateFragmentUniforms(state: PSDL_GPURenderState; slot_index: cuint32; data: Pointer; length: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetGPURenderStateFragmentUniforms' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetGPURenderStateFragmentUniforms' {$ENDIF};
 
 {*
  * Set custom GPU render state.
@@ -3090,7 +3090,7 @@ function SDL_SetGPURenderStateFragmentUniforms(state: PSDL_GPURenderState; slot_
  * \since This function is available since SDL 3.4.0.
   }
 function SDL_SetGPURenderState(renderer: PSDL_Renderer; state: PSDL_GPURenderState): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetGPURenderState' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetGPURenderState' {$ENDIF};
 
 {*
  * Destroy custom GPU render state.
@@ -3105,5 +3105,5 @@ function SDL_SetGPURenderState(renderer: PSDL_Renderer; state: PSDL_GPURenderSta
  * \sa SDL_CreateGPURenderState
   }
 procedure SDL_DestroyGPURenderState(state: PSDL_GPURenderState); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyGPURenderState' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyGPURenderState' {$ENDIF};
 

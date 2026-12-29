@@ -139,7 +139,7 @@ type
  * \sa SDL_ShowFileDialogWithProperties
   }
 procedure SDL_ShowOpenFileDialog(callback: TSDL_DialogFileCallback; userdata: Pointer; window: PSDL_Window; filters: PSDL_DialogFileFilter; nfilters: cint; default_location: PAnsiChar; allow_many: Boolean); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ShowOpenFileDialog' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ShowOpenFileDialog' {$ENDIF};
 
 {*
 * Displays a dialog that lets the user choose a new or existing file on their
@@ -189,7 +189,7 @@ procedure SDL_ShowOpenFileDialog(callback: TSDL_DialogFileCallback; userdata: Po
 * \sa SDL_ShowFileDialogWithProperties
   }
 procedure SDL_ShowSaveFileDialog(callback: TSDL_DialogFileCallback; userdata: Pointer; window: PSDL_Window; filters: PSDL_DialogFileFilter; nfilters: cint; default_location: PAnsiChar); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ShowSaveFileDialog' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ShowSaveFileDialog' {$ENDIF};
 
 {*
 * Displays a dialog that lets the user select a folder on their filesystem.
@@ -235,7 +235,7 @@ procedure SDL_ShowSaveFileDialog(callback: TSDL_DialogFileCallback; userdata: Po
 * \sa SDL_ShowFileDialogWithProperties
   }
 procedure SDL_ShowOpenFolderDialog(callback: TSDL_DialogFileCallback; userdata: Pointer; window: PSDL_Window; default_location: PAnsiChar; allow_many: Boolean); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ShowOpenFolderDialog' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ShowOpenFolderDialog' {$ENDIF};
 
 {*
  * Various types of file dialogs.
@@ -304,7 +304,7 @@ const
  * \sa SDL_ShowOpenFolderDialog
   }
 procedure SDL_ShowFileDialogWithProperties(type_: TSDL_FileDialogType; callback: TSDL_DialogFileCallback; userdata: Pointer; props: TSDL_PropertiesID); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ShowFileDialogWithProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ShowFileDialogWithProperties' {$ENDIF};
 
 const
   SDL_PROP_FILE_DIALOG_FILTERS_POINTER = 'SDL.filedialog.filters';

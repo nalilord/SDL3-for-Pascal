@@ -2323,7 +2323,7 @@ type
  * \sa SDL_CreateGPUDevice
   }
 function SDL_GPUSupportsShaderFormats(format_flags: TSDL_GPUShaderFormat; name: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GPUSupportsShaderFormats' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GPUSupportsShaderFormats' {$ENDIF};
 
 {*
  * Checks for GPU runtime support.
@@ -2336,7 +2336,7 @@ function SDL_GPUSupportsShaderFormats(format_flags: TSDL_GPUShaderFormat; name: 
  * \sa SDL_CreateGPUDeviceWithProperties
   }
 function SDL_GPUSupportsProperties(props: TSDL_PropertiesID): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GPUSupportsProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GPUSupportsProperties' {$ENDIF};
 
 {*
  * Creates a GPU context.
@@ -2365,7 +2365,7 @@ function SDL_GPUSupportsProperties(props: TSDL_PropertiesID): Boolean; cdecl;
  * \sa SDL_GPUSupportsShaderFormats
   }
 function SDL_CreateGPUDevice(format_flags: TSDL_GPUShaderFormat; debug_mode: Boolean; name: PAnsiChar): PSDL_GPUDevice; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateGPUDevice' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateGPUDevice' {$ENDIF};
 
 {*
  * Creates a GPU context.
@@ -2480,7 +2480,7 @@ function SDL_CreateGPUDevice(format_flags: TSDL_GPUShaderFormat; debug_mode: Boo
  * \sa SDL_GPUSupportsProperties
   }
 function SDL_CreateGPUDeviceWithProperties(props: TSDL_PropertiesID): PSDL_GPUDevice; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateGPUDeviceWithProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateGPUDeviceWithProperties' {$ENDIF};
 
 const
   SDL_PROP_GPU_DEVICE_CREATE_DEBUGMODE_BOOLEAN = 'SDL.gpu.device.create.debugmode';
@@ -2539,7 +2539,7 @@ type
  * \sa SDL_CreateGPUDevice
   }
 procedure SDL_DestroyGPUDevice(device: PSDL_GPUDevice); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyGPUDevice' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyGPUDevice' {$ENDIF};
 
 {*
  * Get the number of GPU drivers compiled into SDL.
@@ -2551,7 +2551,7 @@ procedure SDL_DestroyGPUDevice(device: PSDL_GPUDevice); cdecl;
  * \sa SDL_GetGPUDriver
   }
 function SDL_GetNumGPUDrivers: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumGPUDrivers' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetNumGPUDrivers' {$ENDIF};
 
 {*
  * Get the name of a built in GPU driver.
@@ -2571,7 +2571,7 @@ function SDL_GetNumGPUDrivers: cint; cdecl;
  * \sa SDL_GetNumGPUDrivers
   }
 function SDL_GetGPUDriver(index: cint): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGPUDriver' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGPUDriver' {$ENDIF};
 
 {*
  * Returns the name of the backend used to create this GPU context.
@@ -2582,7 +2582,7 @@ function SDL_GetGPUDriver(index: cint): PAnsiChar; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetGPUDeviceDriver(device: PSDL_GPUDevice): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGPUDeviceDriver' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGPUDeviceDriver' {$ENDIF};
 
 {*
  * Returns the supported shader formats for this GPU context.
@@ -2594,7 +2594,7 @@ function SDL_GetGPUDeviceDriver(device: PSDL_GPUDevice): PAnsiChar; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetGPUShaderFormats(device: PSDL_GPUDevice): TSDL_GPUShaderFormat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGPUShaderFormats' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGPUShaderFormats' {$ENDIF};
 
 {*
  * Get the properties associated with a GPU device.
@@ -2699,7 +2699,7 @@ function SDL_GetGPUShaderFormats(device: PSDL_GPUDevice): TSDL_GPUShaderFormat; 
  * \since This function is available since SDL 3.4.0.
   }
 function SDL_GetGPUDeviceProperties(device: PSDL_GPUDevice): TSDL_PropertiesID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGPUDeviceProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGPUDeviceProperties' {$ENDIF};
 
 const
   SDL_PROP_GPU_DEVICE_NAME_STRING = 'SDL.gpu.device.name';
@@ -2755,7 +2755,7 @@ const
  * \sa SDL_ReleaseGPUComputePipeline
   }
 function SDL_CreateGPUComputePipeline(device: PSDL_GPUDevice; createinfo: PSDL_GPUComputePipelineCreateInfo): PSDL_GPUComputePipeline; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateGPUComputePipeline' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateGPUComputePipeline' {$ENDIF};
 
 const
   SDL_PROP_GPU_COMPUTEPIPELINE_CREATE_NAME_STRING = 'SDL.gpu.computepipeline.create.name';
@@ -2782,7 +2782,7 @@ const
  * \sa SDL_ReleaseGPUGraphicsPipeline
   }
 function SDL_CreateGPUGraphicsPipeline(device: PSDL_GPUDevice; createinfo: PSDL_GPUGraphicsPipelineCreateInfo): PSDL_GPUGraphicsPipeline; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateGPUGraphicsPipeline' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateGPUGraphicsPipeline' {$ENDIF};
 
 const
   SDL_PROP_GPU_GRAPHICSPIPELINE_CREATE_NAME_STRING = 'SDL.gpu.graphicspipeline.create.name';
@@ -2809,7 +2809,7 @@ const
  * \sa SDL_ReleaseGPUSampler
   }
 function SDL_CreateGPUSampler(device: PSDL_GPUDevice; createinfo: PSDL_GPUSamplerCreateInfo): PSDL_GPUSampler; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateGPUSampler' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateGPUSampler' {$ENDIF};
 
 const
   SDL_PROP_GPU_SAMPLER_CREATE_NAME_STRING = 'SDL.gpu.sampler.create.name';
@@ -2888,7 +2888,7 @@ const
  * \sa SDL_ReleaseGPUShader
   }
 function SDL_CreateGPUShader(device: PSDL_GPUDevice; createinfo: PSDL_GPUShaderCreateInfo): PSDL_GPUShader; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateGPUShader' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateGPUShader' {$ENDIF};
 
 const
   SDL_PROP_GPU_SHADER_CREATE_NAME_STRING = 'SDL.gpu.shader.create.name';
@@ -2952,7 +2952,7 @@ const
  * \sa SDL_GPUTextureSupportsFormat
   }
 function SDL_CreateGPUTexture(device: PSDL_GPUDevice; createinfo: PSDL_GPUTextureCreateInfo): PSDL_GPUTexture; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateGPUTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateGPUTexture' {$ENDIF};
 
 const
   SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_R_FLOAT = 'SDL.gpu.texture.create.d3d12.clear.r';
@@ -3008,7 +3008,7 @@ const
  * \sa SDL_ReleaseGPUBuffer
   }
 function SDL_CreateGPUBuffer(device: PSDL_GPUDevice; createinfo: PSDL_GPUBufferCreateInfo): PSDL_GPUBuffer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateGPUBuffer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateGPUBuffer' {$ENDIF};
 
 const
   SDL_PROP_GPU_BUFFER_CREATE_NAME_STRING = 'SDL.gpu.buffer.create.name';
@@ -3041,7 +3041,7 @@ const
  * \sa SDL_ReleaseGPUTransferBuffer
   }
 function SDL_CreateGPUTransferBuffer(device: PSDL_GPUDevice; createinfo: PSDL_GPUTransferBufferCreateInfo): PSDL_GPUTransferBuffer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateGPUTransferBuffer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateGPUTransferBuffer' {$ENDIF};
 
 const
   SDL_PROP_GPU_TRANSFERBUFFER_CREATE_NAME_STRING = 'SDL.gpu.transferbuffer.create.name';
@@ -3066,7 +3066,7 @@ const
  * \sa SDL_CreateGPUBuffer
   }
 procedure SDL_SetGPUBufferName(device: PSDL_GPUDevice; buffer: PSDL_GPUBuffer; text: PAnsiChar); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetGPUBufferName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetGPUBufferName' {$ENDIF};
 
 {*
  * Sets an arbitrary string constant to label a texture.
@@ -3087,7 +3087,7 @@ procedure SDL_SetGPUBufferName(device: PSDL_GPUDevice; buffer: PSDL_GPUBuffer; t
  * \sa SDL_CreateGPUTexture
   }
 procedure SDL_SetGPUTextureName(device: PSDL_GPUDevice; texture: PSDL_GPUTexture; text: PAnsiChar); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetGPUTextureName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetGPUTextureName' {$ENDIF};
 
 {*
  * Inserts an arbitrary string label into the command buffer callstream.
@@ -3106,7 +3106,7 @@ procedure SDL_SetGPUTextureName(device: PSDL_GPUDevice; texture: PSDL_GPUTexture
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_InsertGPUDebugLabel(command_buffer: PSDL_GPUCommandBuffer; text: PAnsiChar); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_InsertGPUDebugLabel' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_InsertGPUDebugLabel' {$ENDIF};
 
 {*
  * Begins a debug group with an arbitrary name.
@@ -3135,7 +3135,7 @@ procedure SDL_InsertGPUDebugLabel(command_buffer: PSDL_GPUCommandBuffer; text: P
  * \sa SDL_PopGPUDebugGroup
   }
 procedure SDL_PushGPUDebugGroup(command_buffer: PSDL_GPUCommandBuffer; name: PAnsiChar); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PushGPUDebugGroup' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PushGPUDebugGroup' {$ENDIF};
 
 {*
  * Ends the most-recently pushed debug group.
@@ -3152,7 +3152,7 @@ procedure SDL_PushGPUDebugGroup(command_buffer: PSDL_GPUCommandBuffer; name: PAn
  * \sa SDL_PushGPUDebugGroup
   }
 procedure SDL_PopGPUDebugGroup(command_buffer: PSDL_GPUCommandBuffer); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PopGPUDebugGroup' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PopGPUDebugGroup' {$ENDIF};
 
 { Disposal  }
 
@@ -3167,7 +3167,7 @@ procedure SDL_PopGPUDebugGroup(command_buffer: PSDL_GPUCommandBuffer); cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_ReleaseGPUTexture(device: PSDL_GPUDevice; texture: PSDL_GPUTexture); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReleaseGPUTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReleaseGPUTexture' {$ENDIF};
 
 {*
  * Frees the given sampler as soon as it is safe to do so.
@@ -3180,7 +3180,7 @@ procedure SDL_ReleaseGPUTexture(device: PSDL_GPUDevice; texture: PSDL_GPUTexture
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_ReleaseGPUSampler(device: PSDL_GPUDevice; sampler: PSDL_GPUSampler); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReleaseGPUSampler' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReleaseGPUSampler' {$ENDIF};
 
 {*
  * Frees the given buffer as soon as it is safe to do so.
@@ -3193,7 +3193,7 @@ procedure SDL_ReleaseGPUSampler(device: PSDL_GPUDevice; sampler: PSDL_GPUSampler
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_ReleaseGPUBuffer(device: PSDL_GPUDevice; buffer: PSDL_GPUBuffer); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReleaseGPUBuffer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReleaseGPUBuffer' {$ENDIF};
 
 {*
  * Frees the given transfer buffer as soon as it is safe to do so.
@@ -3206,7 +3206,7 @@ procedure SDL_ReleaseGPUBuffer(device: PSDL_GPUDevice; buffer: PSDL_GPUBuffer); 
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_ReleaseGPUTransferBuffer(device: PSDL_GPUDevice; transfer_buffer: PSDL_GPUTransferBuffer); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReleaseGPUTransferBuffer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReleaseGPUTransferBuffer' {$ENDIF};
 
 {*
  * Frees the given compute pipeline as soon as it is safe to do so.
@@ -3219,7 +3219,7 @@ procedure SDL_ReleaseGPUTransferBuffer(device: PSDL_GPUDevice; transfer_buffer: 
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_ReleaseGPUComputePipeline(device: PSDL_GPUDevice; compute_pipeline: PSDL_GPUComputePipeline); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReleaseGPUComputePipeline' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReleaseGPUComputePipeline' {$ENDIF};
 
 {*
  * Frees the given shader as soon as it is safe to do so.
@@ -3232,7 +3232,7 @@ procedure SDL_ReleaseGPUComputePipeline(device: PSDL_GPUDevice; compute_pipeline
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_ReleaseGPUShader(device: PSDL_GPUDevice; shader: PSDL_GPUShader); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReleaseGPUShader' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReleaseGPUShader' {$ENDIF};
 
 {*
  * Frees the given graphics pipeline as soon as it is safe to do so.
@@ -3245,7 +3245,7 @@ procedure SDL_ReleaseGPUShader(device: PSDL_GPUDevice; shader: PSDL_GPUShader); 
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_ReleaseGPUGraphicsPipeline(device: PSDL_GPUDevice; graphics_pipeline: PSDL_GPUGraphicsPipeline); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReleaseGPUGraphicsPipeline' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReleaseGPUGraphicsPipeline' {$ENDIF};
 
 {*
  * Acquire a command buffer.
@@ -3272,7 +3272,7 @@ procedure SDL_ReleaseGPUGraphicsPipeline(device: PSDL_GPUDevice; graphics_pipeli
  * \sa SDL_SubmitGPUCommandBufferAndAcquireFence
   }
 function SDL_AcquireGPUCommandBuffer(device: PSDL_GPUDevice): PSDL_GPUCommandBuffer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AcquireGPUCommandBuffer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AcquireGPUCommandBuffer' {$ENDIF};
 
 { Uniform Data  }
 
@@ -3296,7 +3296,7 @@ function SDL_AcquireGPUCommandBuffer(device: PSDL_GPUDevice): PSDL_GPUCommandBuf
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_PushGPUVertexUniformData(command_buffer: PSDL_GPUCommandBuffer; slot_index: cuint32; data: Pointer; length: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PushGPUVertexUniformData' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PushGPUVertexUniformData' {$ENDIF};
 
 {*
  * Pushes data to a fragment uniform slot on the command buffer.
@@ -3315,7 +3315,7 @@ procedure SDL_PushGPUVertexUniformData(command_buffer: PSDL_GPUCommandBuffer; sl
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_PushGPUFragmentUniformData(command_buffer: PSDL_GPUCommandBuffer; slot_index: cuint32; data: Pointer; length: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PushGPUFragmentUniformData' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PushGPUFragmentUniformData' {$ENDIF};
 
 {*
  * Pushes data to a uniform slot on the command buffer.
@@ -3334,7 +3334,7 @@ procedure SDL_PushGPUFragmentUniformData(command_buffer: PSDL_GPUCommandBuffer; 
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_PushGPUComputeUniformData(command_buffer: PSDL_GPUCommandBuffer; slot_index: cuint32; data: Pointer; length: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PushGPUComputeUniformData' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PushGPUComputeUniformData' {$ENDIF};
 
 { Graphics State  }
 
@@ -3372,7 +3372,7 @@ procedure SDL_PushGPUComputeUniformData(command_buffer: PSDL_GPUCommandBuffer; s
  * \sa SDL_EndGPURenderPass
   }
 function SDL_BeginGPURenderPass(command_buffer: PSDL_GPUCommandBuffer; color_target_infos: PSDL_GPUColorTargetInfo; num_color_targets: cuint32; depth_stencil_target_info: PSDL_GPUDepthStencilTargetInfo): PSDL_GPURenderPass; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BeginGPURenderPass' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BeginGPURenderPass' {$ENDIF};
 
 {*
  * Binds a graphics pipeline on a render pass to be used in rendering.
@@ -3385,7 +3385,7 @@ function SDL_BeginGPURenderPass(command_buffer: PSDL_GPUCommandBuffer; color_tar
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_BindGPUGraphicsPipeline(render_pass: PSDL_GPURenderPass; graphics_pipeline: PSDL_GPUGraphicsPipeline); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BindGPUGraphicsPipeline' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BindGPUGraphicsPipeline' {$ENDIF};
 
 {*
  * Sets the current viewport state on a command buffer.
@@ -3396,7 +3396,7 @@ procedure SDL_BindGPUGraphicsPipeline(render_pass: PSDL_GPURenderPass; graphics_
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_SetGPUViewport(render_pass: PSDL_GPURenderPass; viewport: PSDL_GPUViewport); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetGPUViewport' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetGPUViewport' {$ENDIF};
 
 {*
  * Sets the current scissor state on a command buffer.
@@ -3407,7 +3407,7 @@ procedure SDL_SetGPUViewport(render_pass: PSDL_GPURenderPass; viewport: PSDL_GPU
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_SetGPUScissor(render_pass: PSDL_GPURenderPass; scissor: PSDL_Rect); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetGPUScissor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetGPUScissor' {$ENDIF};
 
 {*
  * Sets the current blend constants on a command buffer.
@@ -3421,7 +3421,7 @@ procedure SDL_SetGPUScissor(render_pass: PSDL_GPURenderPass; scissor: PSDL_Rect)
  * \sa SDL_GPU_BLENDFACTOR_ONE_MINUS_CONSTANT_COLOR
   }
 procedure SDL_SetGPUBlendConstants(render_pass: PSDL_GPURenderPass; blend_constants: TSDL_FColor); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetGPUBlendConstants' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetGPUBlendConstants' {$ENDIF};
 
 {*
  * Sets the current stencil reference value on a command buffer.
@@ -3432,7 +3432,7 @@ procedure SDL_SetGPUBlendConstants(render_pass: PSDL_GPURenderPass; blend_consta
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_SetGPUStencilReference(render_pass: PSDL_GPURenderPass; reference: cuint8); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetGPUStencilReference' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetGPUStencilReference' {$ENDIF};
 
 {*
  * Binds vertex buffers on a command buffer for use with subsequent draw
@@ -3447,7 +3447,7 @@ procedure SDL_SetGPUStencilReference(render_pass: PSDL_GPURenderPass; reference:
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_BindGPUVertexBuffers(render_pass: PSDL_GPURenderPass; first_slot: cuint32; bindings: PSDL_GPUBufferBinding; num_bindings: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BindGPUVertexBuffers' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BindGPUVertexBuffers' {$ENDIF};
 
 {*
  * Binds an index buffer on a command buffer for use with subsequent draw
@@ -3461,7 +3461,7 @@ procedure SDL_BindGPUVertexBuffers(render_pass: PSDL_GPURenderPass; first_slot: 
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_BindGPUIndexBuffer(render_pass: PSDL_GPURenderPass; binding: PSDL_GPUBufferBinding; index_element_size: TSDL_GPUIndexElementSize); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BindGPUIndexBuffer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BindGPUIndexBuffer' {$ENDIF};
 
 {*
  * Binds texture-sampler pairs for use on the vertex shader.
@@ -3483,7 +3483,7 @@ procedure SDL_BindGPUIndexBuffer(render_pass: PSDL_GPURenderPass; binding: PSDL_
  * \sa SDL_CreateGPUShader
   }
 procedure SDL_BindGPUVertexSamplers(render_pass: PSDL_GPURenderPass; first_slot: cuint32; texture_sampler_bindings: PSDL_GPUTextureSamplerBinding; num_bindings: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BindGPUVertexSamplers' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BindGPUVertexSamplers' {$ENDIF};
 
 {*
  * Binds storage textures for use on the vertex shader.
@@ -3504,7 +3504,7 @@ procedure SDL_BindGPUVertexSamplers(render_pass: PSDL_GPURenderPass; first_slot:
  * \sa SDL_CreateGPUShader
   }
 procedure SDL_BindGPUVertexStorageTextures(render_pass: PSDL_GPURenderPass; first_slot: cuint32; storage_textures: PPSDL_GPUTexture; num_bindings: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BindGPUVertexStorageTextures' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BindGPUVertexStorageTextures' {$ENDIF};
 
 {*
  * Binds storage buffers for use on the vertex shader.
@@ -3525,7 +3525,7 @@ procedure SDL_BindGPUVertexStorageTextures(render_pass: PSDL_GPURenderPass; firs
  * \sa SDL_CreateGPUShader
   }
 procedure SDL_BindGPUVertexStorageBuffers(render_pass: PSDL_GPURenderPass; first_slot: cuint32; storage_buffers: PPSDL_GPUBuffer; num_bindings: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BindGPUVertexStorageBuffers' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BindGPUVertexStorageBuffers' {$ENDIF};
 
 {*
  * Binds texture-sampler pairs for use on the fragment shader.
@@ -3547,7 +3547,7 @@ procedure SDL_BindGPUVertexStorageBuffers(render_pass: PSDL_GPURenderPass; first
  * \sa SDL_CreateGPUShader
   }
 procedure SDL_BindGPUFragmentSamplers(render_pass: PSDL_GPURenderPass; first_slot: cuint32; texture_sampler_bindings: PSDL_GPUTextureSamplerBinding; num_bindings: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BindGPUFragmentSamplers' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BindGPUFragmentSamplers' {$ENDIF};
 
 {*
  * Binds storage textures for use on the fragment shader.
@@ -3568,7 +3568,7 @@ procedure SDL_BindGPUFragmentSamplers(render_pass: PSDL_GPURenderPass; first_slo
  * \sa SDL_CreateGPUShader
   }
 procedure SDL_BindGPUFragmentStorageTextures(render_pass: PSDL_GPURenderPass; first_slot: cuint32; storage_textures: PPSDL_GPUTexture; num_bindings: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BindGPUFragmentStorageTextures' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BindGPUFragmentStorageTextures' {$ENDIF};
 
 {*
  * Binds storage buffers for use on the fragment shader.
@@ -3589,7 +3589,7 @@ procedure SDL_BindGPUFragmentStorageTextures(render_pass: PSDL_GPURenderPass; fi
  * \sa SDL_CreateGPUShader
   }
 procedure SDL_BindGPUFragmentStorageBuffers(render_pass: PSDL_GPURenderPass; first_slot: cuint32; storage_buffers: PPSDL_GPUBuffer; num_bindings: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BindGPUFragmentStorageBuffers' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BindGPUFragmentStorageBuffers' {$ENDIF};
 
 { Drawing  }
 
@@ -3617,7 +3617,7 @@ procedure SDL_BindGPUFragmentStorageBuffers(render_pass: PSDL_GPURenderPass; fir
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_DrawGPUIndexedPrimitives(render_pass: PSDL_GPURenderPass; num_indices: cuint32; num_instances: cuint32; first_index: cuint32; vertex_offset: cint32; first_instance: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DrawGPUIndexedPrimitives' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DrawGPUIndexedPrimitives' {$ENDIF};
 
 {*
  * Draws data using bound graphics state.
@@ -3640,7 +3640,7 @@ procedure SDL_DrawGPUIndexedPrimitives(render_pass: PSDL_GPURenderPass; num_indi
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_DrawGPUPrimitives(render_pass: PSDL_GPURenderPass; num_vertices: cuint32; num_instances: cuint32; first_vertex: cuint32; first_instance: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DrawGPUPrimitives' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DrawGPUPrimitives' {$ENDIF};
 
 {*
  * Draws data using bound graphics state and with draw parameters set from a
@@ -3659,7 +3659,7 @@ procedure SDL_DrawGPUPrimitives(render_pass: PSDL_GPURenderPass; num_vertices: c
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_DrawGPUPrimitivesIndirect(render_pass: PSDL_GPURenderPass; buffer: PSDL_GPUBuffer; offset: cuint32; draw_count: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DrawGPUPrimitivesIndirect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DrawGPUPrimitivesIndirect' {$ENDIF};
 
 {*
  * Draws data using bound graphics state with an index buffer enabled and with
@@ -3678,7 +3678,7 @@ procedure SDL_DrawGPUPrimitivesIndirect(render_pass: PSDL_GPURenderPass; buffer:
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_DrawGPUIndexedPrimitivesIndirect(render_pass: PSDL_GPURenderPass; buffer: PSDL_GPUBuffer; offset: cuint32; draw_count: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DrawGPUIndexedPrimitivesIndirect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DrawGPUIndexedPrimitivesIndirect' {$ENDIF};
 
 {*
  * Ends the given render pass.
@@ -3691,7 +3691,7 @@ procedure SDL_DrawGPUIndexedPrimitivesIndirect(render_pass: PSDL_GPURenderPass; 
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_EndGPURenderPass(render_pass: PSDL_GPURenderPass); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_EndGPURenderPass' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_EndGPURenderPass' {$ENDIF};
 
 { Compute Pass  }
 {*
@@ -3732,7 +3732,7 @@ procedure SDL_EndGPURenderPass(render_pass: PSDL_GPURenderPass); cdecl;
  * \sa SDL_EndGPUComputePass
   }
 function SDL_BeginGPUComputePass(command_buffer: PSDL_GPUCommandBuffer; storage_texture_bindings: PSDL_GPUStorageTextureReadWriteBinding; num_storage_texture_bindings: cuint32; storage_buffer_bindings: PSDL_GPUStorageBufferReadWriteBinding; num_storage_buffer_bindings: cuint32): PSDL_GPUComputePass; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BeginGPUComputePass' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BeginGPUComputePass' {$ENDIF};
 
 {*
  * Binds a compute pipeline on a command buffer for use in compute dispatch.
@@ -3743,7 +3743,7 @@ function SDL_BeginGPUComputePass(command_buffer: PSDL_GPUCommandBuffer; storage_
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_BindGPUComputePipeline(compute_pass: PSDL_GPUComputePass; compute_pipeline: PSDL_GPUComputePipeline); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BindGPUComputePipeline' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BindGPUComputePipeline' {$ENDIF};
 
 {*
  * Binds texture-sampler pairs for use on the compute shader.
@@ -3765,7 +3765,7 @@ procedure SDL_BindGPUComputePipeline(compute_pass: PSDL_GPUComputePass; compute_
  * \sa SDL_CreateGPUComputePipeline
   }
 procedure SDL_BindGPUComputeSamplers(compute_pass: PSDL_GPUComputePass; first_slot: cuint32; texture_sampler_bindings: PSDL_GPUTextureSamplerBinding; num_bindings: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BindGPUComputeSamplers' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BindGPUComputeSamplers' {$ENDIF};
 
 {*
  * Binds storage textures as readonly for use on the compute pipeline.
@@ -3786,7 +3786,7 @@ procedure SDL_BindGPUComputeSamplers(compute_pass: PSDL_GPUComputePass; first_sl
  * \sa SDL_CreateGPUComputePipeline
   }
 procedure SDL_BindGPUComputeStorageTextures(compute_pass: PSDL_GPUComputePass; first_slot: cuint32; storage_textures: PPSDL_GPUTexture; num_bindings: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BindGPUComputeStorageTextures' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BindGPUComputeStorageTextures' {$ENDIF};
 
 {*
  * Binds storage buffers as readonly for use on the compute pipeline.
@@ -3807,7 +3807,7 @@ procedure SDL_BindGPUComputeStorageTextures(compute_pass: PSDL_GPUComputePass; f
  * \sa SDL_CreateGPUComputePipeline
   }
 procedure SDL_BindGPUComputeStorageBuffers(compute_pass: PSDL_GPUComputePass; first_slot: cuint32; storage_buffers: PPSDL_GPUBuffer; num_bindings: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BindGPUComputeStorageBuffers' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BindGPUComputeStorageBuffers' {$ENDIF};
 
 {*
  * Dispatches compute work.
@@ -3830,7 +3830,7 @@ procedure SDL_BindGPUComputeStorageBuffers(compute_pass: PSDL_GPUComputePass; fi
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_DispatchGPUCompute(compute_pass: PSDL_GPUComputePass; groupcount_x: cuint32; groupcount_y: cuint32; groupcount_z: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DispatchGPUCompute' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DispatchGPUCompute' {$ENDIF};
 
 {*
  * Dispatches compute work with parameters set from a buffer.
@@ -3851,7 +3851,7 @@ procedure SDL_DispatchGPUCompute(compute_pass: PSDL_GPUComputePass; groupcount_x
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_DispatchGPUComputeIndirect(compute_pass: PSDL_GPUComputePass; buffer: PSDL_GPUBuffer; offset: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DispatchGPUComputeIndirect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DispatchGPUComputeIndirect' {$ENDIF};
 
 {*
  * Ends the current compute pass.
@@ -3864,7 +3864,7 @@ procedure SDL_DispatchGPUComputeIndirect(compute_pass: PSDL_GPUComputePass; buff
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_EndGPUComputePass(compute_pass: PSDL_GPUComputePass); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_EndGPUComputePass' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_EndGPUComputePass' {$ENDIF};
 
 { TransferBuffer Data  }
 
@@ -3884,7 +3884,7 @@ procedure SDL_EndGPUComputePass(compute_pass: PSDL_GPUComputePass); cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_MapGPUTransferBuffer(device: PSDL_GPUDevice; transfer_buffer: PSDL_GPUTransferBuffer; cycle: Boolean): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_MapGPUTransferBuffer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_MapGPUTransferBuffer' {$ENDIF};
 
 {*
  * Unmaps a previously mapped transfer buffer.
@@ -3895,7 +3895,7 @@ function SDL_MapGPUTransferBuffer(device: PSDL_GPUDevice; transfer_buffer: PSDL_
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_UnmapGPUTransferBuffer(device: PSDL_GPUDevice; transfer_buffer: PSDL_GPUTransferBuffer); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UnmapGPUTransferBuffer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UnmapGPUTransferBuffer' {$ENDIF};
 
 { Copy Pass  }
 
@@ -3914,7 +3914,7 @@ procedure SDL_UnmapGPUTransferBuffer(device: PSDL_GPUDevice; transfer_buffer: PS
  * \sa SDL_EndGPUCopyPass
   }
 function SDL_BeginGPUCopyPass(command_buffer: PSDL_GPUCommandBuffer): PSDL_GPUCopyPass; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BeginGPUCopyPass' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BeginGPUCopyPass' {$ENDIF};
 
 {*
  * Uploads data from a transfer buffer to a texture.
@@ -3934,7 +3934,7 @@ function SDL_BeginGPUCopyPass(command_buffer: PSDL_GPUCommandBuffer): PSDL_GPUCo
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_UploadToGPUTexture(copy_pass: PSDL_GPUCopyPass; source: PSDL_GPUTextureTransferInfo; destination: PSDL_GPUTextureRegion; cycle: Boolean); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UploadToGPUTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UploadToGPUTexture' {$ENDIF};
 
 {*
  * Uploads data from a transfer buffer to a buffer.
@@ -3951,7 +3951,7 @@ procedure SDL_UploadToGPUTexture(copy_pass: PSDL_GPUCopyPass; source: PSDL_GPUTe
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_UploadToGPUBuffer(copy_pass: PSDL_GPUCopyPass; source: PSDL_GPUTransferBufferLocation; destination: PSDL_GPUBufferRegion; cycle: Boolean); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UploadToGPUBuffer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UploadToGPUBuffer' {$ENDIF};
 
 {*
  * Performs a texture-to-texture copy.
@@ -3975,7 +3975,7 @@ procedure SDL_UploadToGPUBuffer(copy_pass: PSDL_GPUCopyPass; source: PSDL_GPUTra
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_CopyGPUTextureToTexture(copy_pass: PSDL_GPUCopyPass; source: PSDL_GPUTextureLocation; destination: PSDL_GPUTextureLocation; w: cuint32; h: cuint32; d: cuint32; cycle: Boolean); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CopyGPUTextureToTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CopyGPUTextureToTexture' {$ENDIF};
 
 {*
  * Performs a buffer-to-buffer copy.
@@ -3993,7 +3993,7 @@ procedure SDL_CopyGPUTextureToTexture(copy_pass: PSDL_GPUCopyPass; source: PSDL_
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_CopyGPUBufferToBuffer(copy_pass: PSDL_GPUCopyPass; source: PSDL_GPUBufferLocation; destination: PSDL_GPUBufferLocation; size: cuint32; cycle: Boolean); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CopyGPUBufferToBuffer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CopyGPUBufferToBuffer' {$ENDIF};
 
 {*
  * Copies data from a texture to a transfer buffer on the GPU timeline.
@@ -4009,7 +4009,7 @@ procedure SDL_CopyGPUBufferToBuffer(copy_pass: PSDL_GPUCopyPass; source: PSDL_GP
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_DownloadFromGPUTexture(copy_pass: PSDL_GPUCopyPass; source: PSDL_GPUTextureRegion; destination: PSDL_GPUTextureTransferInfo); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DownloadFromGPUTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DownloadFromGPUTexture' {$ENDIF};
 
 {*
  * Copies data from a buffer to a transfer buffer on the GPU timeline.
@@ -4024,7 +4024,7 @@ procedure SDL_DownloadFromGPUTexture(copy_pass: PSDL_GPUCopyPass; source: PSDL_G
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_DownloadFromGPUBuffer(copy_pass: PSDL_GPUCopyPass; source: PSDL_GPUBufferRegion; destination: PSDL_GPUTransferBufferLocation); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DownloadFromGPUBuffer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DownloadFromGPUBuffer' {$ENDIF};
 
 {*
  * Ends the current copy pass.
@@ -4034,7 +4034,7 @@ procedure SDL_DownloadFromGPUBuffer(copy_pass: PSDL_GPUCopyPass; source: PSDL_GP
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_EndGPUCopyPass(copy_pass: PSDL_GPUCopyPass); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_EndGPUCopyPass' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_EndGPUCopyPass' {$ENDIF};
 
 {*
  * Generates mipmaps for the given texture.
@@ -4047,7 +4047,7 @@ procedure SDL_EndGPUCopyPass(copy_pass: PSDL_GPUCopyPass); cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_GenerateMipmapsForGPUTexture(command_buffer: PSDL_GPUCommandBuffer; texture: PSDL_GPUTexture); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GenerateMipmapsForGPUTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GenerateMipmapsForGPUTexture' {$ENDIF};
 
 {*
  * Blits from a source texture region to a destination texture region.
@@ -4061,7 +4061,7 @@ procedure SDL_GenerateMipmapsForGPUTexture(command_buffer: PSDL_GPUCommandBuffer
   }
 
 procedure SDL_BlitGPUTexture(command_buffer: PSDL_GPUCommandBuffer; info: PSDL_GPUBlitInfo); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BlitGPUTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BlitGPUTexture' {$ENDIF};
 
 { Submission/Presentation  }
 
@@ -4080,7 +4080,7 @@ procedure SDL_BlitGPUTexture(command_buffer: PSDL_GPUCommandBuffer; info: PSDL_G
  * \sa SDL_ClaimWindowForGPUDevice
   }
 function SDL_WindowSupportsGPUSwapchainComposition(device: PSDL_GPUDevice; window: PSDL_Window; swapchain_composition: TSDL_GPUSwapchainComposition): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WindowSupportsGPUSwapchainComposition' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WindowSupportsGPUSwapchainComposition' {$ENDIF};
 
 {*
  * Determines whether a presentation mode is supported by the window.
@@ -4097,7 +4097,7 @@ function SDL_WindowSupportsGPUSwapchainComposition(device: PSDL_GPUDevice; windo
  * \sa SDL_ClaimWindowForGPUDevice
   }
 function SDL_WindowSupportsGPUPresentMode(device: PSDL_GPUDevice; window: PSDL_Window; present_mode: TSDL_GPUPresentMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WindowSupportsGPUPresentMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WindowSupportsGPUPresentMode' {$ENDIF};
 
 {*
  * Claims a window, creating a swapchain structure for it.
@@ -4127,7 +4127,7 @@ function SDL_WindowSupportsGPUPresentMode(device: PSDL_GPUDevice; window: PSDL_W
  * \sa SDL_WindowSupportsGPUSwapchainComposition
   }
 function SDL_ClaimWindowForGPUDevice(device: PSDL_GPUDevice; window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ClaimWindowForGPUDevice' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ClaimWindowForGPUDevice' {$ENDIF};
 
 {*
  * Unclaims a window, destroying its swapchain structure.
@@ -4140,7 +4140,7 @@ function SDL_ClaimWindowForGPUDevice(device: PSDL_GPUDevice; window: PSDL_Window
  * \sa SDL_ClaimWindowForGPUDevice
   }
 procedure SDL_ReleaseWindowFromGPUDevice(device: PSDL_GPUDevice; window: PSDL_Window); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReleaseWindowFromGPUDevice' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReleaseWindowFromGPUDevice' {$ENDIF};
 
 {*
  * Changes the swapchain parameters for the given claimed window.
@@ -4166,7 +4166,7 @@ procedure SDL_ReleaseWindowFromGPUDevice(device: PSDL_GPUDevice; window: PSDL_Wi
  * \sa SDL_WindowSupportsGPUSwapchainComposition
   }
 function SDL_SetGPUSwapchainParameters(device: PSDL_GPUDevice; window: PSDL_Window; swapchain_composition: TSDL_GPUSwapchainComposition; present_mode: TSDL_GPUPresentMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetGPUSwapchainParameters' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetGPUSwapchainParameters' {$ENDIF};
 
 {*
  * Configures the maximum allowed number of frames in flight.
@@ -4194,7 +4194,7 @@ function SDL_SetGPUSwapchainParameters(device: PSDL_GPUDevice; window: PSDL_Wind
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_SetGPUAllowedFramesInFlight(device: PSDL_GPUDevice; allowed_frames_in_flight: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetGPUAllowedFramesInFlight' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetGPUAllowedFramesInFlight' {$ENDIF};
 
 {*
  * Obtains the texture format of the swapchain for the given window.
@@ -4208,7 +4208,7 @@ function SDL_SetGPUAllowedFramesInFlight(device: PSDL_GPUDevice; allowed_frames_
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetGPUSwapchainTextureFormat(device: PSDL_GPUDevice; window: PSDL_Window): TSDL_GPUTextureFormat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGPUSwapchainTextureFormat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGPUSwapchainTextureFormat' {$ENDIF};
 
 {*
  * Acquire a texture to use in presentation.
@@ -4259,7 +4259,7 @@ function SDL_GetGPUSwapchainTextureFormat(device: PSDL_GPUDevice; window: PSDL_W
  * \sa SDL_SetGPUAllowedFramesInFlight
   }
 function SDL_AcquireGPUSwapchainTexture(command_buffer: PSDL_GPUCommandBuffer; window: PSDL_Window; swapchain_texture: PPSDL_GPUTexture; swapchain_texture_width: pcuint32; swapchain_texture_height: pcuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AcquireGPUSwapchainTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AcquireGPUSwapchainTexture' {$ENDIF};
 
 {*
  * Blocks the thread until a swapchain texture is available to be acquired.
@@ -4279,7 +4279,7 @@ function SDL_AcquireGPUSwapchainTexture(command_buffer: PSDL_GPUCommandBuffer; w
  * \sa SDL_SetGPUAllowedFramesInFlight
   }
 function SDL_WaitForGPUSwapchain(device: PSDL_GPUDevice; window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WaitForGPUSwapchain' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WaitForGPUSwapchain' {$ENDIF};
 
 {*
  * Blocks the thread until a swapchain texture is available to be acquired,
@@ -4324,7 +4324,7 @@ function SDL_WaitForGPUSwapchain(device: PSDL_GPUDevice; window: PSDL_Window): B
  * \sa SDL_AcquireGPUSwapchainTexture
   }
 function SDL_WaitAndAcquireGPUSwapchainTexture(command_buffer: PSDL_GPUCommandBuffer; window: PSDL_Window; swapchain_texture: PPSDL_GPUTexture; swapchain_texture_width: pcuint32; swapchain_texture_height: pcuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WaitAndAcquireGPUSwapchainTexture' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WaitAndAcquireGPUSwapchainTexture' {$ENDIF};
 
 {*
  * Submits a command buffer so its commands can be processed on the GPU.
@@ -4348,7 +4348,7 @@ function SDL_WaitAndAcquireGPUSwapchainTexture(command_buffer: PSDL_GPUCommandBu
  * \sa SDL_SubmitGPUCommandBufferAndAcquireFence
   }
 function SDL_SubmitGPUCommandBuffer(command_buffer: PSDL_GPUCommandBuffer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SubmitGPUCommandBuffer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SubmitGPUCommandBuffer' {$ENDIF};
 
 {*
  * Submits a command buffer so its commands can be processed on the GPU, and
@@ -4375,7 +4375,7 @@ function SDL_SubmitGPUCommandBuffer(command_buffer: PSDL_GPUCommandBuffer): Bool
  * \sa SDL_ReleaseGPUFence
   }
 function SDL_SubmitGPUCommandBufferAndAcquireFence(command_buffer: PSDL_GPUCommandBuffer): PSDL_GPUFence; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SubmitGPUCommandBufferAndAcquireFence' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SubmitGPUCommandBufferAndAcquireFence' {$ENDIF};
 
 {*
  * Cancels a command buffer.
@@ -4400,7 +4400,7 @@ function SDL_SubmitGPUCommandBufferAndAcquireFence(command_buffer: PSDL_GPUComma
  * \sa SDL_AcquireGPUSwapchainTexture
   }
 function SDL_CancelGPUCommandBuffer(command_buffer: PSDL_GPUCommandBuffer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CancelGPUCommandBuffer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CancelGPUCommandBuffer' {$ENDIF};
 
 {*
  * Blocks the thread until the GPU is completely idle.
@@ -4414,7 +4414,7 @@ function SDL_CancelGPUCommandBuffer(command_buffer: PSDL_GPUCommandBuffer): Bool
  * \sa SDL_WaitForGPUFences
   }
 function SDL_WaitForGPUIdle(device: PSDL_GPUDevice): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WaitForGPUIdle' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WaitForGPUIdle' {$ENDIF};
 
 {*
  * Blocks the thread until the given fences are signaled.
@@ -4433,7 +4433,7 @@ function SDL_WaitForGPUIdle(device: PSDL_GPUDevice): Boolean; cdecl;
  * \sa SDL_WaitForGPUIdle
   }
 function SDL_WaitForGPUFences(device: PSDL_GPUDevice; wait_all: Boolean; fences: PPSDL_GPUFence; num_fences: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WaitForGPUFences' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WaitForGPUFences' {$ENDIF};
 
 {*
  * Checks the status of a fence.
@@ -4447,7 +4447,7 @@ function SDL_WaitForGPUFences(device: PSDL_GPUDevice; wait_all: Boolean; fences:
  * \sa SDL_SubmitGPUCommandBufferAndAcquireFence
   }
 function SDL_QueryGPUFence(device: PSDL_GPUDevice; fence: PSDL_GPUFence): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_QueryGPUFence' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_QueryGPUFence' {$ENDIF};
 
 {*
  * Releases a fence obtained from SDL_SubmitGPUCommandBufferAndAcquireFence.
@@ -4462,7 +4462,7 @@ function SDL_QueryGPUFence(device: PSDL_GPUDevice; fence: PSDL_GPUFence): Boolea
  * \sa SDL_SubmitGPUCommandBufferAndAcquireFence
   }
 procedure SDL_ReleaseGPUFence(device: PSDL_GPUDevice; fence: PSDL_GPUFence); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReleaseGPUFence' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReleaseGPUFence' {$ENDIF};
 
 { Format Info  }
 
@@ -4477,7 +4477,7 @@ procedure SDL_ReleaseGPUFence(device: PSDL_GPUDevice; fence: PSDL_GPUFence); cde
  * \sa SDL_UploadToGPUTexture
   }
 function SDL_GPUTextureFormatTexelBlockSize(format: TSDL_GPUTextureFormat): cuint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GPUTextureFormatTexelBlockSize' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GPUTextureFormatTexelBlockSize' {$ENDIF};
 
 {*
  * Determines whether a texture format is supported for a given type and
@@ -4492,7 +4492,7 @@ function SDL_GPUTextureFormatTexelBlockSize(format: TSDL_GPUTextureFormat): cuin
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GPUTextureSupportsFormat(device: PSDL_GPUDevice; format: TSDL_GPUTextureFormat; type_: TSDL_GPUTextureType; usage: TSDL_GPUTextureUsageFlags): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GPUTextureSupportsFormat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GPUTextureSupportsFormat' {$ENDIF};
 
 {*
  * Determines if a sample count for a texture format is supported.
@@ -4505,7 +4505,7 @@ function SDL_GPUTextureSupportsFormat(device: PSDL_GPUDevice; format: TSDL_GPUTe
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GPUTextureSupportsSampleCount(device: PSDL_GPUDevice; format: TSDL_GPUTextureFormat; sample_count: TSDL_GPUSampleCount): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GPUTextureSupportsSampleCount' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GPUTextureSupportsSampleCount' {$ENDIF};
 
 {*
  * Calculate the size in bytes of a texture format with dimensions.
@@ -4519,7 +4519,7 @@ function SDL_GPUTextureSupportsSampleCount(device: PSDL_GPUDevice; format: TSDL_
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_CalculateGPUTextureFormatSize(format: TSDL_GPUTextureFormat; width: cuint32; height: cuint32; depth_or_layer_count: cuint32): cuint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CalculateGPUTextureFormatSize' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CalculateGPUTextureFormatSize' {$ENDIF};
 
 {*
  * Get the SDL pixel format corresponding to a GPU texture format.
@@ -4531,7 +4531,7 @@ function SDL_CalculateGPUTextureFormatSize(format: TSDL_GPUTextureFormat; width:
  * \since This function is available since SDL 3.4.0.
   }
 function SDL_GetPixelFormatFromGPUTextureFormat(format: TSDL_GPUTextureFormat): TSDL_PixelFormat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPixelFormatFromGPUTextureFormat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetPixelFormatFromGPUTextureFormat' {$ENDIF};
 
 {*
  * Get the GPU texture format corresponding to an SDL pixel format.
@@ -4544,7 +4544,7 @@ function SDL_GetPixelFormatFromGPUTextureFormat(format: TSDL_GPUTextureFormat): 
  * \since This function is available since SDL 3.4.0.
   }
 function SDL_GetGPUTextureFormatFromPixelFormat(format: TSDL_PixelFormat): TSDL_GPUTextureFormat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGPUTextureFormatFromPixelFormat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGPUTextureFormatFromPixelFormat' {$ENDIF};
 
 {*
  * Call this to suspend GPU operation on Xbox when you receive the
@@ -4560,7 +4560,7 @@ function SDL_GetGPUTextureFormatFromPixelFormat(format: TSDL_PixelFormat): TSDL_
  * \sa SDL_AddEventWatch
   }
 procedure SDL_GDKSuspendGPU(device: PSDL_GPUDevice); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GDKSuspendGPU' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GDKSuspendGPU' {$ENDIF};
 
 {*
  * Call this to resume GPU operation on Xbox when you receive the
@@ -4576,5 +4576,5 @@ procedure SDL_GDKSuspendGPU(device: PSDL_GPUDevice); cdecl;
  * \sa SDL_AddEventWatch
   }
 procedure SDL_GDKResumeGPU(device: PSDL_GPUDevice); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GDKResumeGPU' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GDKResumeGPU' {$ENDIF};
 

@@ -253,7 +253,7 @@ type
  * \sa SDL_WriteIO
   }
 function SDL_IOFromFile(file_: PAnsiChar; mode: PAnsiChar): PSDL_IOStream; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_IOFromFile' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_IOFromFile' {$ENDIF};
 
   const
   SDL_PROP_IOSTREAM_WINDOWS_HANDLE_POINTER = 'SDL.iostream.windows.handle';
@@ -307,7 +307,7 @@ function SDL_IOFromFile(file_: PAnsiChar; mode: PAnsiChar): PSDL_IOStream; cdecl
  * \sa SDL_WriteIO
   }
 function SDL_IOFromMem(mem: Pointer; size: csize_t): PSDL_IOStream; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_IOFromMem' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_IOFromMem' {$ENDIF};
 
 const
   SDL_PROP_IOSTREAM_MEMORY_POINTER = 'SDL.iostream.memory.base';
@@ -360,7 +360,7 @@ const
  * \sa SDL_TellIO
   }
 function SDL_IOFromConstMem(mem: Pointer; size: csize_t): PSDL_IOStream; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_IOFromConstMem' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_IOFromConstMem' {$ENDIF};
 
 {*
  * Use this function to create an SDL_IOStream that is backed by dynamically
@@ -391,7 +391,7 @@ function SDL_IOFromConstMem(mem: Pointer; size: csize_t): PSDL_IOStream; cdecl;
  * \sa SDL_WriteIO
   }
 function SDL_IOFromDynamicMem: PSDL_IOStream; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_IOFromDynamicMem' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_IOFromDynamicMem' {$ENDIF};
 
 const
   SDL_PROP_IOSTREAM_DYNAMIC_MEMORY_POINTER = 'SDL.iostream.dynamic.memory';
@@ -427,7 +427,7 @@ const
  * \sa SDL_IOFromMem
   }
 function SDL_OpenIO(iface: PSDL_IOStreamInterface; userdata: Pointer): PSDL_IOStream; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_OpenIO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_OpenIO' {$ENDIF};
 
 {*
  * Close and free an allocated SDL_IOStream structure.
@@ -460,7 +460,7 @@ function SDL_OpenIO(iface: PSDL_IOStreamInterface; userdata: Pointer): PSDL_IOSt
  * \sa SDL_OpenIO
   }
 function SDL_CloseIO(context: PSDL_IOStream): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CloseIO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CloseIO' {$ENDIF};
 
 {*
  * Get the properties associated with an SDL_IOStream.
@@ -474,7 +474,7 @@ function SDL_CloseIO(context: PSDL_IOStream): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetIOProperties(context: PSDL_IOStream): TSDL_PropertiesID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetIOProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetIOProperties' {$ENDIF};
 
 {*
  * Query the stream status of an SDL_IOStream.
@@ -495,7 +495,7 @@ function SDL_GetIOProperties(context: PSDL_IOStream): TSDL_PropertiesID; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetIOStatus(context: PSDL_IOStream): TSDL_IOStatus; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetIOStatus' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetIOStatus' {$ENDIF};
 
 {*
  * Use this function to get the size of the data stream in an SDL_IOStream.
@@ -510,7 +510,7 @@ function SDL_GetIOStatus(context: PSDL_IOStream): TSDL_IOStatus; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetIOSize(context: PSDL_IOStream): cint64; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetIOSize' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetIOSize' {$ENDIF};
 
 {*
  * Seek within an SDL_IOStream data stream.
@@ -540,7 +540,7 @@ function SDL_GetIOSize(context: PSDL_IOStream): cint64; cdecl;
  * \sa SDL_TellIO
   }
 function SDL_SeekIO(context: PSDL_IOStream; offset: cint64; whence: TSDL_IOWhence): cint64; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SeekIO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SeekIO' {$ENDIF};
 
 {*
  * Determine the current read/write offset in an SDL_IOStream data stream.
@@ -561,7 +561,7 @@ function SDL_SeekIO(context: PSDL_IOStream; offset: cint64; whence: TSDL_IOWhenc
  * \sa SDL_SeekIO
   }
 function SDL_TellIO(context: PSDL_IOStream): cint64; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_TellIO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_TellIO' {$ENDIF};
 
 {*
  * Read from a data source.
@@ -592,7 +592,7 @@ function SDL_TellIO(context: PSDL_IOStream): cint64; cdecl;
  * \sa SDL_GetIOStatus
   }
 function SDL_ReadIO(context: PSDL_IOStream; ptr: Pointer; size: csize_t): csize_t; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadIO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadIO' {$ENDIF};
 
 {*
  * Write to an SDL_IOStream data stream.
@@ -629,7 +629,7 @@ function SDL_ReadIO(context: PSDL_IOStream; ptr: Pointer; size: csize_t): csize_
  * \sa SDL_GetIOStatus
   }
 function SDL_WriteIO(context: PSDL_IOStream; ptr: Pointer; size: csize_t): csize_t; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteIO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteIO' {$ENDIF};
 
 {*
  * Print to an SDL_IOStream data stream.
@@ -651,9 +651,9 @@ function SDL_WriteIO(context: PSDL_IOStream; ptr: Pointer; size: csize_t): csize
  * \sa SDL_WriteIO
   }
 function SDL_IOprintf(context: PSDL_IOStream; fmt: PAnsiChar; Args: array of const): csize_t; cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_IOprintf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_IOprintf' {$ENDIF};
 function SDL_IOprintf(context: PSDL_IOStream; fmt: PAnsiChar): csize_t; cdecl; overload;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_IOprintf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_IOprintf' {$ENDIF};
 
 {*
  * Print to an SDL_IOStream data stream.
@@ -694,7 +694,7 @@ function SDL_IOprintf(context: PSDL_IOStream; fmt: PAnsiChar): csize_t; cdecl; o
  * \sa SDL_WriteIO
   }
 function SDL_FlushIO(context: PSDL_IOStream): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_FlushIO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_FlushIO' {$ENDIF};
 
 {*
  * Load all the data from an SDL data stream.
@@ -721,7 +721,7 @@ function SDL_FlushIO(context: PSDL_IOStream): Boolean; cdecl;
  * \sa SDL_SaveFile_IO
   }
 function SDL_LoadFile_IO(src: PSDL_IOStream; datasize: pcsize_t; closeio: Boolean): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LoadFile_IO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LoadFile_IO' {$ENDIF};
 
 {*
  * Load all the data from a file path.
@@ -745,7 +745,7 @@ function SDL_LoadFile_IO(src: PSDL_IOStream; datasize: pcsize_t; closeio: Boolea
  * \sa SDL_SaveFile
   }
 function SDL_LoadFile(file_: PAnsiChar; datasize: pcsize_t): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LoadFile' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LoadFile' {$ENDIF};
 
 {*
  * Save all the data into an SDL data stream.
@@ -767,7 +767,7 @@ function SDL_LoadFile(file_: PAnsiChar; datasize: pcsize_t): Pointer; cdecl;
  * \sa SDL_LoadFile_IO
   }
 function SDL_SaveFile_IO(src: PSDL_IOStream; data: Pointer; datasize: csize_t; closeio: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SaveFile_IO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SaveFile_IO' {$ENDIF};
 
 {*
  * Save all the data into a file path.
@@ -787,7 +787,7 @@ function SDL_SaveFile_IO(src: PSDL_IOStream; data: Pointer; datasize: csize_t; c
  * \sa SDL_LoadFile
   }
 function SDL_SaveFile(file_: PAnsiChar; data: Pointer; datasize: csize_t): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SaveFile' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SaveFile' {$ENDIF};
 
 {*
  *  \name Read endian functions
@@ -813,7 +813,7 @@ function SDL_SaveFile(file_: PAnsiChar; data: Pointer; datasize: csize_t): Boole
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ReadU8(src: PSDL_IOStream; value: pcuint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadU8' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadU8' {$ENDIF};
 
 {*
  * Use this function to read a signed byte from an SDL_IOStream.
@@ -833,7 +833,7 @@ function SDL_ReadU8(src: PSDL_IOStream; value: pcuint8): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ReadS8(src: PSDL_IOStream; value: pcint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadS8' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadS8' {$ENDIF};
 
 {*
  * Use this function to read 16 bits of little-endian data from an
@@ -857,7 +857,7 @@ function SDL_ReadS8(src: PSDL_IOStream; value: pcint8): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ReadU16LE(src: PSDL_IOStream; value: pcuint16): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadU16LE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadU16LE' {$ENDIF};
 
 {*
  * Use this function to read 16 bits of little-endian data from an
@@ -881,7 +881,7 @@ function SDL_ReadU16LE(src: PSDL_IOStream; value: pcuint16): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ReadS16LE(src: PSDL_IOStream; value: pcint16): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadS16LE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadS16LE' {$ENDIF};
 
 {*
  * Use this function to read 16 bits of big-endian data from an SDL_IOStream
@@ -905,7 +905,7 @@ function SDL_ReadS16LE(src: PSDL_IOStream; value: pcint16): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ReadU16BE(src: PSDL_IOStream; value: pcuint16): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadU16BE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadU16BE' {$ENDIF};
 
 {*
  * Use this function to read 16 bits of big-endian data from an SDL_IOStream
@@ -929,7 +929,7 @@ function SDL_ReadU16BE(src: PSDL_IOStream; value: pcuint16): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ReadS16BE(src: PSDL_IOStream; value: pcint16): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadS16BE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadS16BE' {$ENDIF};
 
 {*
  * Use this function to read 32 bits of little-endian data from an
@@ -953,7 +953,7 @@ function SDL_ReadS16BE(src: PSDL_IOStream; value: pcint16): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ReadU32LE(src: PSDL_IOStream; value: pcuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadU32LE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadU32LE' {$ENDIF};
 
 {*
  * Use this function to read 32 bits of little-endian data from an
@@ -977,7 +977,7 @@ function SDL_ReadU32LE(src: PSDL_IOStream; value: pcuint32): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ReadS32LE(src: PSDL_IOStream; value: pcint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadS32LE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadS32LE' {$ENDIF};
 
 {*
  * Use this function to read 32 bits of big-endian data from an SDL_IOStream
@@ -1001,7 +1001,7 @@ function SDL_ReadS32LE(src: PSDL_IOStream; value: pcint32): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ReadU32BE(src: PSDL_IOStream; value: pcuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadU32BE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadU32BE' {$ENDIF};
 
 {*
  * Use this function to read 32 bits of big-endian data from an SDL_IOStream
@@ -1025,7 +1025,7 @@ function SDL_ReadU32BE(src: PSDL_IOStream; value: pcuint32): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ReadS32BE(src: PSDL_IOStream; value: pcint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadS32BE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadS32BE' {$ENDIF};
 
 {*
  * Use this function to read 64 bits of little-endian data from an
@@ -1049,7 +1049,7 @@ function SDL_ReadS32BE(src: PSDL_IOStream; value: pcint32): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ReadU64LE(src: PSDL_IOStream; value: pcuint64): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadU64LE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadU64LE' {$ENDIF};
 
 {*
  * Use this function to read 64 bits of little-endian data from an
@@ -1073,7 +1073,7 @@ function SDL_ReadU64LE(src: PSDL_IOStream; value: pcuint64): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ReadS64LE(src: PSDL_IOStream; value: pcint64): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadS64LE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadS64LE' {$ENDIF};
 
 {*
  * Use this function to read 64 bits of big-endian data from an SDL_IOStream
@@ -1097,7 +1097,7 @@ function SDL_ReadS64LE(src: PSDL_IOStream; value: pcint64): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ReadU64BE(src: PSDL_IOStream; value: pcuint64): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadU64BE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadU64BE' {$ENDIF};
 
 {*
  * Use this function to read 64 bits of big-endian data from an SDL_IOStream
@@ -1121,7 +1121,7 @@ function SDL_ReadU64BE(src: PSDL_IOStream; value: pcuint64): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ReadS64BE(src: PSDL_IOStream; value: pcint64): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadS64BE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadS64BE' {$ENDIF};
 
 { Read endian functions  }
 
@@ -1144,7 +1144,7 @@ function SDL_ReadS64BE(src: PSDL_IOStream; value: pcint64): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_WriteU8(dst: PSDL_IOStream; value: cuint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteU8' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteU8' {$ENDIF};
 
 {*
  * Use this function to write a signed byte to an SDL_IOStream.
@@ -1159,7 +1159,7 @@ function SDL_WriteU8(dst: PSDL_IOStream; value: cuint8): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_WriteS8(dst: PSDL_IOStream; value: cint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteS8' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteS8' {$ENDIF};
 
 {*
  * Use this function to write 16 bits in native format to an SDL_IOStream as
@@ -1179,7 +1179,7 @@ function SDL_WriteS8(dst: PSDL_IOStream; value: cint8): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_WriteU16LE(dst: PSDL_IOStream; value: cuint16): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteU16LE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteU16LE' {$ENDIF};
 
 {*
  * Use this function to write 16 bits in native format to an SDL_IOStream as
@@ -1199,7 +1199,7 @@ function SDL_WriteU16LE(dst: PSDL_IOStream; value: cuint16): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_WriteS16LE(dst: PSDL_IOStream; value: cint16): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteS16LE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteS16LE' {$ENDIF};
 
 {*
  * Use this function to write 16 bits in native format to an SDL_IOStream as
@@ -1218,7 +1218,7 @@ function SDL_WriteS16LE(dst: PSDL_IOStream; value: cint16): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_WriteU16BE(dst: PSDL_IOStream; value: cuint16): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteU16BE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteU16BE' {$ENDIF};
 
 {*
  * Use this function to write 16 bits in native format to an SDL_IOStream as
@@ -1237,7 +1237,7 @@ function SDL_WriteU16BE(dst: PSDL_IOStream; value: cuint16): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_WriteS16BE(dst: PSDL_IOStream; value: cint16): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteS16BE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteS16BE' {$ENDIF};
 
 {*
  * Use this function to write 32 bits in native format to an SDL_IOStream as
@@ -1257,7 +1257,7 @@ function SDL_WriteS16BE(dst: PSDL_IOStream; value: cint16): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_WriteU32LE(dst: PSDL_IOStream; value: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteU32LE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteU32LE' {$ENDIF};
 
 {*
  * Use this function to write 32 bits in native format to an SDL_IOStream as
@@ -1277,7 +1277,7 @@ function SDL_WriteU32LE(dst: PSDL_IOStream; value: cuint32): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_WriteS32LE(dst: PSDL_IOStream; value: cint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteS32LE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteS32LE' {$ENDIF};
 
 {*
  * Use this function to write 32 bits in native format to an SDL_IOStream as
@@ -1296,7 +1296,7 @@ function SDL_WriteS32LE(dst: PSDL_IOStream; value: cint32): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_WriteU32BE(dst: PSDL_IOStream; value: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteU32BE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteU32BE' {$ENDIF};
 
 {*
  * Use this function to write 32 bits in native format to an SDL_IOStream as
@@ -1315,7 +1315,7 @@ function SDL_WriteU32BE(dst: PSDL_IOStream; value: cuint32): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_WriteS32BE(dst: PSDL_IOStream; value: cint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteS32BE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteS32BE' {$ENDIF};
 
 {*
  * Use this function to write 64 bits in native format to an SDL_IOStream as
@@ -1335,7 +1335,7 @@ function SDL_WriteS32BE(dst: PSDL_IOStream; value: cint32): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_WriteU64LE(dst: PSDL_IOStream; value: cuint64): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteU64LE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteU64LE' {$ENDIF};
 
 {*
  * Use this function to write 64 bits in native format to an SDL_IOStream as
@@ -1355,7 +1355,7 @@ function SDL_WriteU64LE(dst: PSDL_IOStream; value: cuint64): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_WriteS64LE(dst: PSDL_IOStream; value: cint64): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteS64LE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteS64LE' {$ENDIF};
 
 {*
  * Use this function to write 64 bits in native format to an SDL_IOStream as
@@ -1374,7 +1374,7 @@ function SDL_WriteS64LE(dst: PSDL_IOStream; value: cint64): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_WriteU64BE(dst: PSDL_IOStream; value: cuint64): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteU64BE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteU64BE' {$ENDIF};
 
 {*
  * Use this function to write 64 bits in native format to an SDL_IOStream as
@@ -1393,5 +1393,5 @@ function SDL_WriteU64BE(dst: PSDL_IOStream; value: cuint64): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_WriteS64BE(dst: PSDL_IOStream; value: cint64): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteS64BE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteS64BE' {$ENDIF};
 

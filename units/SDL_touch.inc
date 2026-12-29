@@ -123,7 +123,7 @@ type
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetTouchDevices(count: pcint): PSDL_TouchID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTouchDevices' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTouchDevices' {$ENDIF};
 
 {*
  * Get the touch device name as reported from the driver.
@@ -135,7 +135,7 @@ function SDL_GetTouchDevices(count: pcint): PSDL_TouchID; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetTouchDeviceName(touchID: TSDL_TouchID): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTouchDeviceName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTouchDeviceName' {$ENDIF};
 
 {*
  * Get the type of the given touch device.
@@ -146,7 +146,7 @@ function SDL_GetTouchDeviceName(touchID: TSDL_TouchID): PAnsiChar; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetTouchDeviceType(touchID: TSDL_TouchID): TSDL_TouchDeviceType; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTouchDeviceType' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTouchDeviceType' {$ENDIF};
 
 {*
  * Get a list of active fingers for a given touch device.
@@ -162,5 +162,5 @@ function SDL_GetTouchDeviceType(touchID: TSDL_TouchID): TSDL_TouchDeviceType; cd
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetTouchFingers(touchID: TSDL_TouchID; count: pcint):PPSDL_Finger; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTouchFingers' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTouchFingers' {$ENDIF};
 

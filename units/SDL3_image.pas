@@ -98,7 +98,7 @@ function SDL_IMAGE_VERSION_ATLEAST(X, Y, Z: Integer): Boolean;
  * \since This function is available since SDL_image 3.0.0.
   }
 function IMG_Version: cint; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_Version' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_Version' {$ENDIF};
 
 {*
  * Load an image from an SDL data source into a software surface.
@@ -161,7 +161,7 @@ function IMG_Version: cint; cdecl;
  * \sa SDL_DestroySurface
   }
 function IMG_LoadTyped_IO(src: PSDL_IOStream; closeio: Boolean; type_: PAnsiChar): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadTyped_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadTyped_IO' {$ENDIF};
 
 {*
  * Load an image from a filesystem path into a software surface.
@@ -207,7 +207,7 @@ function IMG_LoadTyped_IO(src: PSDL_IOStream; closeio: Boolean; type_: PAnsiChar
  * \sa SDL_DestroySurface
   }
 function IMG_Load(file_: PAnsiChar): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_Load' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_Load' {$ENDIF};
 
 {*
  * Load an image from an SDL data source into a software surface.
@@ -262,7 +262,7 @@ function IMG_Load(file_: PAnsiChar): PSDL_Surface; cdecl;
  * \sa SDL_DestroySurface
   }
 function IMG_Load_IO(src: PSDL_IOStream; closeio: Boolean): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_Load_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_Load_IO' {$ENDIF};
 
 {*
  * Load an image from a filesystem path into a GPU texture.
@@ -298,7 +298,7 @@ function IMG_Load_IO(src: PSDL_IOStream; closeio: Boolean): PSDL_Surface; cdecl;
  * \sa IMG_LoadTexture_IO
   }
 function IMG_LoadTexture(renderer: PSDL_Renderer; file_: PAnsiChar): PSDL_Texture; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadTexture' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadTexture' {$ENDIF};
 
 {*
  * Load an image from an SDL data source into a GPU texture.
@@ -346,7 +346,7 @@ function IMG_LoadTexture(renderer: PSDL_Renderer; file_: PAnsiChar): PSDL_Textur
  * \sa SDL_DestroyTexture
   }
 function IMG_LoadTexture_IO(renderer: PSDL_Renderer; src: PSDL_IOStream; closeio: Boolean): PSDL_Texture; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadTexture_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadTexture_IO' {$ENDIF};
 
 {*
  * Load an image from an SDL data source into a GPU texture.
@@ -402,7 +402,7 @@ function IMG_LoadTexture_IO(renderer: PSDL_Renderer; src: PSDL_IOStream; closeio
  * \sa SDL_DestroyTexture
   }
 function IMG_LoadTextureTyped_IO(renderer: PSDL_Renderer; src: PSDL_IOStream; closeio: Boolean; type_: PAnsiChar): PSDL_Texture; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadTextureTyped_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadTextureTyped_IO' {$ENDIF};
 
 {*
  * Detect AVIF image data on a readable/seekable SDL_IOStream.
@@ -447,7 +447,7 @@ function IMG_LoadTextureTyped_IO(renderer: PSDL_Renderer; src: PSDL_IOStream; cl
  * \sa IMG_isWEBP
   }
 function IMG_isAVIF(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isAVIF' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isAVIF' {$ENDIF};
 
 {*
  * Detect ICO image data on a readable/seekable SDL_IOStream.
@@ -491,7 +491,7 @@ function IMG_isAVIF(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_isWEBP
   }
 function IMG_isICO(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isICO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isICO' {$ENDIF};
 
 {*
  * Detect CUR image data on a readable/seekable SDL_IOStream.
@@ -535,7 +535,7 @@ function IMG_isICO(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_isWEBP
   }
 function IMG_isCUR(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isCUR' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isCUR' {$ENDIF};
 
 {*
  * Detect BMP image data on a readable/seekable SDL_IOStream.
@@ -579,7 +579,7 @@ function IMG_isCUR(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_isWEBP
   }
 function IMG_isBMP(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isBMP' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isBMP' {$ENDIF};
 
 {*
  * Detect GIF image data on a readable/seekable SDL_IOStream.
@@ -623,7 +623,7 @@ function IMG_isBMP(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_isWEBP
   }
 function IMG_isGIF(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isGIF' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isGIF' {$ENDIF};
 
 {*
  * Detect JPG image data on a readable/seekable SDL_IOStream.
@@ -667,7 +667,7 @@ function IMG_isGIF(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_isWEBP
   }
 function IMG_isJPG(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isJPG' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isJPG' {$ENDIF};
 
 {*
  * Detect JXL image data on a readable/seekable SDL_IOStream.
@@ -711,7 +711,7 @@ function IMG_isJPG(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_isWEBP
   }
 function IMG_isJXL(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isJXL' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isJXL' {$ENDIF};
 
 {*
  * Detect LBM image data on a readable/seekable SDL_IOStream.
@@ -755,7 +755,7 @@ function IMG_isJXL(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_isWEBP
   }
 function IMG_isLBM(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isLBM' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isLBM' {$ENDIF};
 
 {*
  * Detect PCX image data on a readable/seekable SDL_IOStream.
@@ -799,7 +799,7 @@ function IMG_isLBM(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_isWEBP
   }
 function IMG_isPCX(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isPCX' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isPCX' {$ENDIF};
 
 {*
  * Detect PNG image data on a readable/seekable SDL_IOStream.
@@ -843,7 +843,7 @@ function IMG_isPCX(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_isWEBP
   }
 function IMG_isPNG(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isPNG' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isPNG' {$ENDIF};
 
 {*
  * Detect PNM image data on a readable/seekable SDL_IOStream.
@@ -887,7 +887,7 @@ function IMG_isPNG(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_isWEBP
   }
 function IMG_isPNM(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isPNM' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isPNM' {$ENDIF};
 
 {*
  * Detect SVG image data on a readable/seekable SDL_IOStream.
@@ -931,7 +931,7 @@ function IMG_isPNM(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_isWEBP
   }
 function IMG_isSVG(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isSVG' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isSVG' {$ENDIF};
 
 {*
  * Detect QOI image data on a readable/seekable SDL_IOStream.
@@ -975,7 +975,7 @@ function IMG_isSVG(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_isWEBP
   }
 function IMG_isQOI(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isQOI' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isQOI' {$ENDIF};
 
 {*
  * Detect TIFF image data on a readable/seekable SDL_IOStream.
@@ -1019,7 +1019,7 @@ function IMG_isQOI(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_isWEBP
   }
 function IMG_isTIF(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isTIF' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isTIF' {$ENDIF};
 
 {*
  * Detect XCF image data on a readable/seekable SDL_IOStream.
@@ -1063,7 +1063,7 @@ function IMG_isTIF(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_isWEBP
   }
 function IMG_isXCF(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isXCF' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isXCF' {$ENDIF};
 
 {*
  * Detect XPM image data on a readable/seekable SDL_IOStream.
@@ -1107,7 +1107,7 @@ function IMG_isXCF(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_isWEBP
   }
 function IMG_isXPM(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isXPM' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isXPM' {$ENDIF};
 
 {*
  * Detect XV image data on a readable/seekable SDL_IOStream.
@@ -1151,7 +1151,7 @@ function IMG_isXPM(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_isWEBP
   }
 function IMG_isXV(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isXV' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isXV' {$ENDIF};
 
 {*
  * Detect WEBP image data on a readable/seekable SDL_IOStream.
@@ -1195,7 +1195,7 @@ function IMG_isXV(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_isXV
   }
 function IMG_isWEBP(src: PSDL_IOStream): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_isWEBP' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_isWEBP' {$ENDIF};
 
 {*
  * Load a AVIF image directly.
@@ -1230,7 +1230,7 @@ function IMG_isWEBP(src: PSDL_IOStream): Boolean; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadAVIF_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadAVIF_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadAVIF_IO' {$ENDIF};
 
 {*
  * Load a ICO image directly.
@@ -1265,7 +1265,7 @@ function IMG_LoadAVIF_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadICO_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadICO_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadICO_IO' {$ENDIF};
 
 {*
  * Load a CUR image directly.
@@ -1300,7 +1300,7 @@ function IMG_LoadICO_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadCUR_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadCUR_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadCUR_IO' {$ENDIF};
 
 {*
  * Load a BMP image directly.
@@ -1335,7 +1335,7 @@ function IMG_LoadCUR_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadBMP_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadBMP_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadBMP_IO' {$ENDIF};
 
 {*
  * Load a GIF image directly.
@@ -1370,7 +1370,7 @@ function IMG_LoadBMP_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadGIF_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadGIF_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadGIF_IO' {$ENDIF};
 
 {*
  * Load a JPG image directly.
@@ -1405,7 +1405,7 @@ function IMG_LoadGIF_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadJPG_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadJPG_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadJPG_IO' {$ENDIF};
 
 {*
  * Load a JXL image directly.
@@ -1440,7 +1440,7 @@ function IMG_LoadJPG_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadJXL_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadJXL_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadJXL_IO' {$ENDIF};
 
 {*
  * Load a LBM image directly.
@@ -1475,7 +1475,7 @@ function IMG_LoadJXL_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadLBM_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadLBM_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadLBM_IO' {$ENDIF};
 
 {*
  * Load a PCX image directly.
@@ -1510,7 +1510,7 @@ function IMG_LoadLBM_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadPCX_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadPCX_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadPCX_IO' {$ENDIF};
 
 {*
  * Load a PNG image directly.
@@ -1545,7 +1545,7 @@ function IMG_LoadPCX_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadPNG_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadPNG_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadPNG_IO' {$ENDIF};
 
 {*
  * Load a PNM image directly.
@@ -1580,7 +1580,7 @@ function IMG_LoadPNG_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadPNM_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadPNM_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadPNM_IO' {$ENDIF};
 
 {*
  * Load a SVG image directly.
@@ -1615,7 +1615,7 @@ function IMG_LoadPNM_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadSVG_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadSVG_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadSVG_IO' {$ENDIF};
 
 {*
  * Load a QOI image directly.
@@ -1650,7 +1650,7 @@ function IMG_LoadSVG_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadQOI_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadQOI_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadQOI_IO' {$ENDIF};
 
 {*
  * Load a TGA image directly.
@@ -1685,7 +1685,7 @@ function IMG_LoadQOI_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadTGA_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadTGA_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadTGA_IO' {$ENDIF};
 
 {*
  * Load a TIFF image directly.
@@ -1720,7 +1720,7 @@ function IMG_LoadTGA_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadTIF_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadTIF_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadTIF_IO' {$ENDIF};
 
 {*
  * Load a XCF image directly.
@@ -1755,7 +1755,7 @@ function IMG_LoadTIF_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadXCF_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadXCF_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadXCF_IO' {$ENDIF};
 
 {*
  * Load a XPM image directly.
@@ -1790,7 +1790,7 @@ function IMG_LoadXCF_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadXPM_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadXPM_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadXPM_IO' {$ENDIF};
 
 {*
  * Load a XV image directly.
@@ -1825,7 +1825,7 @@ function IMG_LoadXPM_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadWEBP_IO
   }
 function IMG_LoadXV_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadXV_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadXV_IO' {$ENDIF};
 
 {*
  * Load a WEBP image directly.
@@ -1860,7 +1860,7 @@ function IMG_LoadXV_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \sa IMG_LoadXV_IO
   }
 function IMG_LoadWEBP_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadWEBP_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadWEBP_IO' {$ENDIF};
 
 {*
  * Load an SVG image, scaled to a specific size.
@@ -1882,7 +1882,7 @@ function IMG_LoadWEBP_IO(src: PSDL_IOStream): PSDL_Surface; cdecl;
  * \since This function is available since SDL_image 3.0.0.
   }
 function IMG_LoadSizedSVG_IO(src: PSDL_IOStream; width: cint; height: cint): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadSizedSVG_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadSizedSVG_IO' {$ENDIF};
 
 {*
  * Load an XPM image from a memory array.
@@ -1902,7 +1902,7 @@ function IMG_LoadSizedSVG_IO(src: PSDL_IOStream; width: cint; height: cint): PSD
  * \sa IMG_ReadXPMFromArrayToRGB888
   }
 function IMG_ReadXPMFromArray(xpm: PPAnsiChar): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_ReadXPMFromArray' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_ReadXPMFromArray' {$ENDIF};
 
 {*
  * Load an XPM image from a memory array.
@@ -1922,7 +1922,7 @@ function IMG_ReadXPMFromArray(xpm: PPAnsiChar): PSDL_Surface; cdecl;
  * \sa IMG_ReadXPMFromArray
   }
 function IMG_ReadXPMFromArrayToRGB888(xpm: PPAnsiChar): PSDL_Surface; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_ReadXPMFromArrayToRGB888' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_ReadXPMFromArrayToRGB888' {$ENDIF};
 
 {*
  * Save an SDL_Surface into a AVIF image file.
@@ -1941,7 +1941,7 @@ function IMG_ReadXPMFromArrayToRGB888(xpm: PPAnsiChar): PSDL_Surface; cdecl;
  * \sa IMG_SaveAVIF_IO
   }
 function IMG_SaveAVIF(surface: PSDL_Surface; file_: PAnsiChar; quality: cint): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_SaveAVIF' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_SaveAVIF' {$ENDIF};
 
 {*
  * Save an SDL_Surface into AVIF image data, via an SDL_IOStream.
@@ -1965,7 +1965,7 @@ function IMG_SaveAVIF(surface: PSDL_Surface; file_: PAnsiChar; quality: cint): B
  * \sa IMG_SaveAVIF
   }
 function IMG_SaveAVIF_IO(surface: PSDL_Surface; dst: PSDL_IOStream; closeio: Boolean; quality: cint): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_SaveAVIF_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_SaveAVIF_IO' {$ENDIF};
 
 {*
  * Save an SDL_Surface into a PNG image file.
@@ -1982,7 +1982,7 @@ function IMG_SaveAVIF_IO(surface: PSDL_Surface; dst: PSDL_IOStream; closeio: Boo
  * \sa IMG_SavePNG_IO
   }
 function IMG_SavePNG(surface: PSDL_Surface; file_: PAnsiChar): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_SavePNG' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_SavePNG' {$ENDIF};
 
 {*
  * Save an SDL_Surface into PNG image data, via an SDL_IOStream.
@@ -2004,7 +2004,7 @@ function IMG_SavePNG(surface: PSDL_Surface; file_: PAnsiChar): Boolean; cdecl;
  * \sa IMG_SavePNG
   }
 function IMG_SavePNG_IO(surface: PSDL_Surface; dst: PSDL_IOStream; closeio: Boolean): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_SavePNG_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_SavePNG_IO' {$ENDIF};
 
 {*
  * Save an SDL_Surface into a JPEG image file.
@@ -2023,7 +2023,7 @@ function IMG_SavePNG_IO(surface: PSDL_Surface; dst: PSDL_IOStream; closeio: Bool
  * \sa IMG_SaveJPG_IO
   }
 function IMG_SaveJPG(surface: PSDL_Surface; file_: PAnsiChar; quality: cint): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_SaveJPG' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_SaveJPG' {$ENDIF};
 
 {*
  * Save an SDL_Surface into JPEG image data, via an SDL_IOStream.
@@ -2047,7 +2047,7 @@ function IMG_SaveJPG(surface: PSDL_Surface; file_: PAnsiChar; quality: cint): Bo
  * \sa IMG_SaveJPG
   }
 function IMG_SaveJPG_IO(surface: PSDL_Surface; dst: PSDL_IOStream; closeio: Boolean; quality: cint): Boolean; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_SaveJPG_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_SaveJPG_IO' {$ENDIF};
 
 {*
  * Animated image support
@@ -2079,7 +2079,7 @@ type
  * \sa IMG_FreeAnimation
   }
 function IMG_LoadAnimation(file_: PAnsiChar): PIMG_Animation; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadAnimation' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadAnimation' {$ENDIF};
 
 {*
  * Load an animation from an SDL_IOStream.
@@ -2101,7 +2101,7 @@ function IMG_LoadAnimation(file_: PAnsiChar): PIMG_Animation; cdecl;
  * \sa IMG_FreeAnimation
   }
 function IMG_LoadAnimation_IO(src: PSDL_IOStream; closeio: Boolean): PIMG_Animation; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadAnimation_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadAnimation_IO' {$ENDIF};
 
 {*
  * Load an animation from an SDL datasource
@@ -2132,7 +2132,7 @@ function IMG_LoadAnimation_IO(src: PSDL_IOStream; closeio: Boolean): PIMG_Animat
  * \sa IMG_FreeAnimation
   }
 function IMG_LoadAnimationTyped_IO(src: PSDL_IOStream; closeio: Boolean; type_: PAnsiChar): PIMG_Animation; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadAnimationTyped_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadAnimationTyped_IO' {$ENDIF};
 
 {*
  * Dispose of an IMG_Animation and free its resources.
@@ -2148,7 +2148,7 @@ function IMG_LoadAnimationTyped_IO(src: PSDL_IOStream; closeio: Boolean; type_: 
  * \sa IMG_LoadAnimationTyped_IO
   }
 procedure IMG_FreeAnimation(anim: PIMG_Animation); cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_FreeAnimation' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_FreeAnimation' {$ENDIF};
 
 {*
  * Load a GIF animation directly.
@@ -2169,7 +2169,7 @@ procedure IMG_FreeAnimation(anim: PIMG_Animation); cdecl;
  * \sa IMG_FreeAnimation
   }
 function IMG_LoadGIFAnimation_IO(src: PSDL_IOStream): PIMG_Animation; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadGIFAnimation_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadGIFAnimation_IO' {$ENDIF};
 
 {*
  * Load a WEBP animation directly.
@@ -2190,7 +2190,7 @@ function IMG_LoadGIFAnimation_IO(src: PSDL_IOStream): PIMG_Animation; cdecl;
  * \sa IMG_FreeAnimation
   }
 function IMG_LoadWEBPAnimation_IO(src: PSDL_IOStream): PIMG_Animation; cdecl;
-  external IMG_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_IMG_LoadWEBPAnimation_IO' {$ENDIF} {$ENDIF};
+  external IMG_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_IMG_LoadWEBPAnimation_IO' {$ENDIF};
 
 implementation
 

@@ -175,7 +175,7 @@ function SDL_NS_TO_US(NS: Integer): Integer;
  * \sa SDL_GetTicksNS
   }
 function SDL_GetTicks: cuint64; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTicks' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTicks' {$ENDIF};
 
 {*
  * Get the number of nanoseconds since SDL library initialization.
@@ -188,7 +188,7 @@ function SDL_GetTicks: cuint64; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetTicksNS: cuint64; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTicksNS' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetTicksNS' {$ENDIF};
 
 {*
  * Get the current value of the high resolution counter.
@@ -208,7 +208,7 @@ function SDL_GetTicksNS: cuint64; cdecl;
  * \sa SDL_GetPerformanceFrequency
   }
 function SDL_GetPerformanceCounter: cuint64; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPerformanceCounter' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetPerformanceCounter' {$ENDIF};
 
 {*
  * Get the count per second of the high resolution counter.
@@ -222,7 +222,7 @@ function SDL_GetPerformanceCounter: cuint64; cdecl;
  * \sa SDL_GetPerformanceCounter
   }
 function SDL_GetPerformanceFrequency: cuint64; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPerformanceFrequency' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetPerformanceFrequency' {$ENDIF};
 
 {*
  * Wait a specified number of milliseconds before returning.
@@ -241,7 +241,7 @@ function SDL_GetPerformanceFrequency: cuint64; cdecl;
  * \sa SDL_DelayPrecise
   }
 procedure SDL_Delay(ms: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_Delay' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_Delay' {$ENDIF};
 
 {*
  * Wait a specified number of nanoseconds before returning.
@@ -260,7 +260,7 @@ procedure SDL_Delay(ms: cuint32); cdecl;
  * \sa SDL_DelayPrecise
   }
 procedure SDL_DelayNS(ns: cuint64); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DelayNS' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DelayNS' {$ENDIF};
 
 {*
  * Wait a specified number of nanoseconds before returning.
@@ -279,7 +279,7 @@ procedure SDL_DelayNS(ns: cuint64); cdecl;
  * \sa SDL_DelayNS
   }
 procedure SDL_DelayPrecise(ns: cuint64); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DelayPrecise' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DelayPrecise' {$ENDIF};
 
 {*
  * Definition of the timer ID type.
@@ -353,7 +353,7 @@ type
  * \sa SDL_RemoveTimer
   }
 function SDL_AddTimer(interval: cuint32; callback: TSDL_TimerCallback; userdata: Pointer): TSDL_TimerID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AddTimer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AddTimer' {$ENDIF};
 
 {*
  * Function prototype for the nanosecond timer callback function.
@@ -417,7 +417,7 @@ type
  * \sa SDL_RemoveTimer
   }
 function SDL_AddTimerNS(interval: cuint64; callback: TSDL_NSTimerCallback; userdata: Pointer): TSDL_TimerID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AddTimerNS' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AddTimerNS' {$ENDIF};
 
 {*
  * Remove a timer created with SDL_AddTimer().
@@ -433,5 +433,5 @@ function SDL_AddTimerNS(interval: cuint64; callback: TSDL_NSTimerCallback; userd
  * \sa SDL_AddTimer
   }
 function SDL_RemoveTimer(id: TSDL_TimerID): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RemoveTimer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RemoveTimer' {$ENDIF};
 

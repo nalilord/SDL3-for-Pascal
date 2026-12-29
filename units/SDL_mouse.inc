@@ -211,7 +211,7 @@ type
  * \sa SDL_GetMice
   }
 function SDL_HasMouse: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasMouse' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasMouse' {$ENDIF};
 
 {*
  * Get a list of currently connected mice.
@@ -235,7 +235,7 @@ function SDL_HasMouse: Boolean; cdecl;
  * \sa SDL_HasMouse
   }
 function SDL_GetMice(count: pcint): PSDL_MouseID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetMice' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetMice' {$ENDIF};
 
 {*
  * Get the name of a mouse.
@@ -253,7 +253,7 @@ function SDL_GetMice(count: pcint): PSDL_MouseID; cdecl;
  * \sa SDL_GetMice
   }
 function SDL_GetMouseNameForID(instance_id: TSDL_MouseID): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetMouseNameForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetMouseNameForID' {$ENDIF};
 
 {*
  * Get the window which currently has mouse focus.
@@ -265,7 +265,7 @@ function SDL_GetMouseNameForID(instance_id: TSDL_MouseID): PAnsiChar; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetMouseFocus: PSDL_Window; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetMouseFocus' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetMouseFocus' {$ENDIF};
 
 {*
 * Query SDL's cache for the synchronous mouse button state and the
@@ -299,7 +299,7 @@ function SDL_GetMouseFocus: PSDL_Window; cdecl;
  * \sa SDL_GetRelativeMouseState
   }
 function SDL_GetMouseState(x: pcfloat; y: pcfloat): TSDL_MouseButtonFlags; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetMouseState' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetMouseState' {$ENDIF};
 
 {*
 * Query the platform for the asynchronous mouse button state and the
@@ -337,7 +337,7 @@ function SDL_GetMouseState(x: pcfloat; y: pcfloat): TSDL_MouseButtonFlags; cdecl
 * \sa SDL_GetGlobalMouseState
   }
 function SDL_GetGlobalMouseState(x: pcfloat; y: pcfloat): TSDL_MouseButtonFlags; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetGlobalMouseState' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetGlobalMouseState' {$ENDIF};
 
 {*
 * Query SDL's cache for the synchronous mouse button state and accumulated
@@ -373,7 +373,7 @@ function SDL_GetGlobalMouseState(x: pcfloat; y: pcfloat): TSDL_MouseButtonFlags;
  * \sa SDL_GetGlobalMouseState
   }
 function SDL_GetRelativeMouseState(x: pcfloat; y: pcfloat): TSDL_MouseButtonFlags; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRelativeMouseState' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetRelativeMouseState' {$ENDIF};
 
 {*
  * Move the mouse cursor to the given position within the window.
@@ -397,7 +397,7 @@ function SDL_GetRelativeMouseState(x: pcfloat; y: pcfloat): TSDL_MouseButtonFlag
  * \sa SDL_WarpMouseGlobal
   }
 procedure SDL_WarpMouseInWindow(window: PSDL_Window; x: cfloat; y: cfloat); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WarpMouseInWindow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WarpMouseInWindow' {$ENDIF};
 
 {*
  * Move the mouse to the given position in global screen space.
@@ -422,7 +422,7 @@ procedure SDL_WarpMouseInWindow(window: PSDL_Window; x: cfloat; y: cfloat); cdec
  * \sa SDL_WarpMouseInWindow
   }
 function SDL_WarpMouseGlobal(x: cfloat; y: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WarpMouseGlobal' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WarpMouseGlobal' {$ENDIF};
 
 {*
  * Set a user-defined function by which to transform relative mouse inputs.
@@ -441,7 +441,7 @@ function SDL_WarpMouseGlobal(x: cfloat; y: cfloat): Boolean; cdecl;
  * \since This function is available since SDL 3.4.0.
   }
 function SDL_SetRelativeMouseTransform(callback: TSDL_MouseMotionTransformCallback; userdata: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetRelativeMouseTransform' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetRelativeMouseTransform' {$ENDIF};
 
 {*
  * Set relative mouse mode for a window.
@@ -470,7 +470,7 @@ function SDL_SetRelativeMouseTransform(callback: TSDL_MouseMotionTransformCallba
  * \sa SDL_GetWindowRelativeMouseMode
   }
 function SDL_SetWindowRelativeMouseMode(window: PSDL_Window; enabled: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowRelativeMouseMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetWindowRelativeMouseMode' {$ENDIF};
 
 {*
  * Query whether relative mouse mode is enabled for a window.
@@ -485,7 +485,7 @@ function SDL_SetWindowRelativeMouseMode(window: PSDL_Window; enabled: Boolean): 
  * \sa SDL_SetWindowRelativeMouseMode
   }
 function SDL_GetWindowRelativeMouseMode(window: PSDL_Window): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowRelativeMouseMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowRelativeMouseMode' {$ENDIF};
 
 {*
  * Capture the mouse and to track input outside an SDL window.
@@ -534,7 +534,7 @@ function SDL_GetWindowRelativeMouseMode(window: PSDL_Window): Boolean; cdecl;
  * \sa SDL_GetGlobalMouseState
   }
 function SDL_CaptureMouse(enabled: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CaptureMouse' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CaptureMouse' {$ENDIF};
 
 {*
  * Create a cursor using the specified bitmap data and mask (in MSB format).
@@ -582,7 +582,7 @@ function SDL_CaptureMouse(enabled: Boolean): Boolean; cdecl;
  * \sa SDL_SetCursor
   }
 function SDL_CreateCursor(data: pcuint8; mask: pcuint8; w: cint; h: cint; hot_x: cint; hot_y: cint): PSDL_Cursor; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateCursor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateCursor' {$ENDIF};
 
 {*
  * Create a color cursor.
@@ -617,7 +617,7 @@ function SDL_CreateCursor(data: pcuint8; mask: pcuint8; w: cint; h: cint; hot_x:
  * \sa SDL_SetCursor
   }
 function SDL_CreateColorCursor(surface: PSDL_Surface; hot_x: cint; hot_y: cint): PSDL_Cursor; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateColorCursor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateColorCursor' {$ENDIF};
 
 {*
  * Create an animated color cursor.
@@ -666,7 +666,7 @@ function SDL_CreateColorCursor(surface: PSDL_Surface; hot_x: cint; hot_y: cint):
  * \sa SDL_SetCursor
   }
 function SDL_CreateAnimatedCursor(frames: PSDL_CursorFrameInfo; frame_count: cint; hot_x: cint; hot_y: cint): PSDL_Cursor; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateAnimatedCursor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateAnimatedCursor' {$ENDIF};
 
 {*
  * Create a system cursor.
@@ -682,7 +682,7 @@ function SDL_CreateAnimatedCursor(frames: PSDL_CursorFrameInfo; frame_count: cin
  * \sa SDL_DestroyCursor
   }
 function SDL_CreateSystemCursor(id: TSDL_SystemCursor): PSDL_Cursor; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateSystemCursor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateSystemCursor' {$ENDIF};
 
 {*
  * Set the active cursor.
@@ -703,7 +703,7 @@ function SDL_CreateSystemCursor(id: TSDL_SystemCursor): PSDL_Cursor; cdecl;
  * \sa SDL_GetCursor
   }
 function SDL_SetCursor(cursor: PSDL_Cursor): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetCursor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetCursor' {$ENDIF};
 
 {*
  * Get the active cursor.
@@ -720,7 +720,7 @@ function SDL_SetCursor(cursor: PSDL_Cursor): Boolean; cdecl;
  * \sa SDL_SetCursor
   }
 function SDL_GetCursor: PSDL_Cursor; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCursor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCursor' {$ENDIF};
 
 {*
  * Get the default cursor.
@@ -736,7 +736,7 @@ function SDL_GetCursor: PSDL_Cursor; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetDefaultCursor: PSDL_Cursor; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDefaultCursor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetDefaultCursor' {$ENDIF};
 
 {*
  * Free a previously-created cursor.
@@ -756,7 +756,7 @@ function SDL_GetDefaultCursor: PSDL_Cursor; cdecl;
  * \sa SDL_CreateSystemCursor
   }
 procedure SDL_DestroyCursor(cursor: PSDL_Cursor); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyCursor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyCursor' {$ENDIF};
 
 {*
  * Show the cursor.
@@ -772,7 +772,7 @@ procedure SDL_DestroyCursor(cursor: PSDL_Cursor); cdecl;
  * \sa SDL_HideCursor
   }
 function SDL_ShowCursor: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ShowCursor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ShowCursor' {$ENDIF};
 
 {*
  * Hide the cursor.
@@ -788,7 +788,7 @@ function SDL_ShowCursor: Boolean; cdecl;
  * \sa SDL_ShowCursor
   }
 function SDL_HideCursor: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HideCursor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HideCursor' {$ENDIF};
 
 {*
  * Return whether the cursor is currently being shown.
@@ -804,4 +804,4 @@ function SDL_HideCursor: Boolean; cdecl;
  * \sa SDL_ShowCursor
   }
 function SDL_CursorVisible: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CursorVisible' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CursorVisible' {$ENDIF};

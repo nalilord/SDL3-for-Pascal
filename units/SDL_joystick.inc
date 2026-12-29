@@ -181,7 +181,7 @@ const
  * \sa SDL_GetJoysticks
   }
 function SDL_HasJoystick: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasJoystick' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasJoystick' {$ENDIF};
 
 {*
  * Get a list of currently connected joysticks.
@@ -200,7 +200,7 @@ function SDL_HasJoystick: Boolean; cdecl;
  * \sa SDL_OpenJoystick
   }
 function SDL_GetJoysticks(count: pcint): PSDL_JoystickID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoysticks' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoysticks' {$ENDIF};
 
 {*
  * Get the implementation dependent name of a joystick.
@@ -219,7 +219,7 @@ function SDL_GetJoysticks(count: pcint): PSDL_JoystickID; cdecl;
  * \sa SDL_GetJoysticks
   }
 function SDL_GetJoystickNameForID(instance_id: TSDL_JoystickID): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickNameForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickNameForID' {$ENDIF};
 
 {*
  * Get the implementation dependent path of a joystick.
@@ -238,7 +238,7 @@ function SDL_GetJoystickNameForID(instance_id: TSDL_JoystickID): PAnsiChar; cdec
  * \sa SDL_GetJoysticks
   }
 function SDL_GetJoystickPathForID(instance_id: TSDL_JoystickID): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickPathForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickPathForID' {$ENDIF};
 
 {*
  * Get the player index of a joystick.
@@ -256,7 +256,7 @@ function SDL_GetJoystickPathForID(instance_id: TSDL_JoystickID): PAnsiChar; cdec
  * \sa SDL_GetJoysticks
   }
 function SDL_GetJoystickPlayerIndexForID(instance_id: TSDL_JoystickID): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickPlayerIndexForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickPlayerIndexForID' {$ENDIF};
 
 {*
  * Get the implementation-dependent GUID of a joystick.
@@ -275,7 +275,7 @@ function SDL_GetJoystickPlayerIndexForID(instance_id: TSDL_JoystickID): cint; cd
  * \sa SDL_GUIDToString
   }
 function SDL_GetJoystickGUIDForID(instance_id: TSDL_JoystickID): TSDL_GUID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickGUIDForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickGUIDForID' {$ENDIF};
 
 {*
  * Get the USB vendor ID of a joystick, if available.
@@ -295,7 +295,7 @@ function SDL_GetJoystickGUIDForID(instance_id: TSDL_JoystickID): TSDL_GUID; cdec
  * \sa SDL_GetJoysticks
   }
 function SDL_GetJoystickVendorForID(instance_id: TSDL_JoystickID): cuint16; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickVendorForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickVendorForID' {$ENDIF};
 
 {*
  * Get the USB product ID of a joystick, if available.
@@ -315,7 +315,7 @@ function SDL_GetJoystickVendorForID(instance_id: TSDL_JoystickID): cuint16; cdec
  * \sa SDL_GetJoysticks
   }
 function SDL_GetJoystickProductForID(instance_id: TSDL_JoystickID): cuint16; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickProductForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickProductForID' {$ENDIF};
 
 {*
  * Get the product version of a joystick, if available.
@@ -335,7 +335,7 @@ function SDL_GetJoystickProductForID(instance_id: TSDL_JoystickID): cuint16; cde
  * \sa SDL_GetJoysticks
   }
 function SDL_GetJoystickProductVersionForID(instance_id: TSDL_JoystickID): cuint16; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickProductVersionForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickProductVersionForID' {$ENDIF};
 
 {*
  * Get the type of a joystick, if available.
@@ -355,7 +355,7 @@ function SDL_GetJoystickProductVersionForID(instance_id: TSDL_JoystickID): cuint
  * \sa SDL_GetJoysticks
   }
 function SDL_GetJoystickTypeForID(instance_id: TSDL_JoystickID): TSDL_JoystickType; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickTypeForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickTypeForID' {$ENDIF};
 
 {*
  * Open a joystick for use.
@@ -374,7 +374,7 @@ function SDL_GetJoystickTypeForID(instance_id: TSDL_JoystickID): TSDL_JoystickTy
  * \sa SDL_CloseJoystick
   }
 function SDL_OpenJoystick(instance_id: TSDL_JoystickID): PSDL_Joystick; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_OpenJoystick' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_OpenJoystick' {$ENDIF};
 
 {*
  * Get the SDL_Joystick associated with an instance ID, if it has been opened.
@@ -388,7 +388,7 @@ function SDL_OpenJoystick(instance_id: TSDL_JoystickID): PSDL_Joystick; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetJoystickFromID(instance_id: TSDL_JoystickID): PSDL_Joystick; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickFromID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickFromID' {$ENDIF};
 
 {*
  * Get the SDL_Joystick associated with a player index.
@@ -405,7 +405,7 @@ function SDL_GetJoystickFromID(instance_id: TSDL_JoystickID): PSDL_Joystick; cde
  * \sa SDL_SetJoystickPlayerIndex
   }
 function SDL_GetJoystickFromPlayerIndex(player_index: cint): PSDL_Joystick; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickFromPlayerIndex' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickFromPlayerIndex' {$ENDIF};
 
 {*
  * The structure that describes a virtual joystick touchpad.
@@ -525,7 +525,7 @@ type
  * \sa SDL_SetJoystickVirtualSensorData
   }
 function SDL_AttachVirtualJoystick(desc: PSDL_VirtualJoystickDesc): TSDL_JoystickID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AttachVirtualJoystick' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AttachVirtualJoystick' {$ENDIF};
 
 {*
  * Detach a virtual joystick.
@@ -542,7 +542,7 @@ function SDL_AttachVirtualJoystick(desc: PSDL_VirtualJoystickDesc): TSDL_Joystic
  * \sa SDL_AttachVirtualJoystick
   }
 function SDL_DetachVirtualJoystick(instance_id: TSDL_JoystickID): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DetachVirtualJoystick' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DetachVirtualJoystick' {$ENDIF};
 
 {*
  * Query whether or not a joystick is virtual.
@@ -555,7 +555,7 @@ function SDL_DetachVirtualJoystick(instance_id: TSDL_JoystickID): Boolean; cdecl
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_IsJoystickVirtual(instance_id: TSDL_JoystickID): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_IsJoystickVirtual' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_IsJoystickVirtual' {$ENDIF};
 
 {*
  * Set the state of an axis on an opened virtual joystick.
@@ -587,7 +587,7 @@ function SDL_IsJoystickVirtual(instance_id: TSDL_JoystickID): Boolean; cdecl;
  * \sa SDL_SetJoystickVirtualSensorData
   }
 function SDL_SetJoystickVirtualAxis(joystick: PSDL_Joystick; axis: cint; value: cint16): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetJoystickVirtualAxis' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetJoystickVirtualAxis' {$ENDIF};
 
 {*
  * Generate ball motion on an opened virtual joystick.
@@ -616,7 +616,7 @@ function SDL_SetJoystickVirtualAxis(joystick: PSDL_Joystick; axis: cint; value: 
  * \sa SDL_SetJoystickVirtualSensorData
   }
 function SDL_SetJoystickVirtualBall(joystick: PSDL_Joystick; ball: cint; xrel: cint16; yrel: cint16): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetJoystickVirtualBall' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetJoystickVirtualBall' {$ENDIF};
 
 {*
  * Set the state of a button on an opened virtual joystick.
@@ -644,7 +644,7 @@ function SDL_SetJoystickVirtualBall(joystick: PSDL_Joystick; ball: cint; xrel: c
  * \sa SDL_SetJoystickVirtualSensorData
   }
 function SDL_SetJoystickVirtualButton(joystick: PSDL_Joystick; button: cint; down: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetJoystickVirtualButton' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetJoystickVirtualButton' {$ENDIF};
 
 {*
  * Set the state of a hat on an opened virtual joystick.
@@ -672,7 +672,7 @@ function SDL_SetJoystickVirtualButton(joystick: PSDL_Joystick; button: cint; dow
  * \sa SDL_SetJoystickVirtualSensorData
   }
 function SDL_SetJoystickVirtualHat(joystick: PSDL_Joystick; hat: cint; value: cuint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetJoystickVirtualHat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetJoystickVirtualHat' {$ENDIF};
 
 {*
  * Set touchpad finger state on an opened virtual joystick.
@@ -708,7 +708,7 @@ function SDL_SetJoystickVirtualHat(joystick: PSDL_Joystick; hat: cint; value: cu
   }
 function SDL_SetJoystickVirtualTouchpad(joystick: PSDL_Joystick; touchpad: cint; finger: cint; down: Boolean; x: cfloat;
            y: cfloat; pressure: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetJoystickVirtualTouchpad' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetJoystickVirtualTouchpad' {$ENDIF};
 
 {*
  * Send a sensor update for an opened virtual joystick.
@@ -739,7 +739,7 @@ function SDL_SetJoystickVirtualTouchpad(joystick: PSDL_Joystick; touchpad: cint;
  * \sa SDL_SetJoystickVirtualSensorData
   }
 function SDL_SendJoystickVirtualSensorData(joystick: PSDL_Joystick; type_: TSDL_SensorType; sensor_timestamp: cuint64; data: pcfloat; num_values: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SendJoystickVirtualSensorData' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SendJoystickVirtualSensorData' {$ENDIF};
 
 {*
  * Get the properties associated with a joystick.
@@ -766,7 +766,7 @@ function SDL_SendJoystickVirtualSensorData(joystick: PSDL_Joystick; type_: TSDL_
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetJoystickProperties(joystick: PSDL_Joystick): TSDL_PropertiesID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickProperties' {$ENDIF};
 
 const
   SDL_PROP_JOYSTICK_CAP_MONO_LED_BOOLEAN = 'SDL.joystick.cap.mono_led';
@@ -789,7 +789,7 @@ const
  * \sa SDL_GetJoystickNameForID
   }
 function SDL_GetJoystickName(joystick: PSDL_Joystick): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickName' {$ENDIF};
 
 {*
  * Get the implementation dependent path of a joystick.
@@ -805,7 +805,7 @@ function SDL_GetJoystickName(joystick: PSDL_Joystick): PAnsiChar; cdecl;
  * \sa SDL_GetJoystickPathForID
   }
 function SDL_GetJoystickPath(joystick: PSDL_Joystick): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickPath' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickPath' {$ENDIF};
 
 {*
  * Get the player index of an opened joystick.
@@ -823,7 +823,7 @@ function SDL_GetJoystickPath(joystick: PSDL_Joystick): PAnsiChar; cdecl;
  * \sa SDL_SetJoystickPlayerIndex
   }
 function SDL_GetJoystickPlayerIndex(joystick: PSDL_Joystick): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickPlayerIndex' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickPlayerIndex' {$ENDIF};
 
 {*
  * Set the player index of an opened joystick.
@@ -841,7 +841,7 @@ function SDL_GetJoystickPlayerIndex(joystick: PSDL_Joystick): cint; cdecl;
  * \sa SDL_GetJoystickPlayerIndex
   }
 function SDL_SetJoystickPlayerIndex(joystick: PSDL_Joystick; player_index: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetJoystickPlayerIndex' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetJoystickPlayerIndex' {$ENDIF};
 
 {*
  * Get the implementation-dependent GUID for the joystick.
@@ -861,7 +861,7 @@ function SDL_SetJoystickPlayerIndex(joystick: PSDL_Joystick; player_index: cint)
  * \sa SDL_GUIDToString
   }
 function SDL_GetJoystickGUID(joystick: PSDL_Joystick): TSDL_GUID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickGUID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickGUID' {$ENDIF};
 
 {*
  * Get the USB vendor ID of an opened joystick, if available.
@@ -878,7 +878,7 @@ function SDL_GetJoystickGUID(joystick: PSDL_Joystick): TSDL_GUID; cdecl;
  * \sa SDL_GetJoystickVendorForID
   }
 function SDL_GetJoystickVendor(joystick: PSDL_Joystick): cuint16; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickVendor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickVendor' {$ENDIF};
 
 {*
  * Get the USB product ID of an opened joystick, if available.
@@ -895,7 +895,7 @@ function SDL_GetJoystickVendor(joystick: PSDL_Joystick): cuint16; cdecl;
  * \sa SDL_GetJoystickProductForID
   }
 function SDL_GetJoystickProduct(joystick: PSDL_Joystick): cuint16; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickProduct' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickProduct' {$ENDIF};
 
 {*
  * Get the product version of an opened joystick, if available.
@@ -912,7 +912,7 @@ function SDL_GetJoystickProduct(joystick: PSDL_Joystick): cuint16; cdecl;
  * \sa SDL_GetJoystickProductVersionForID
   }
 function SDL_GetJoystickProductVersion(joystick: PSDL_Joystick): cuint16; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickProductVersion' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickProductVersion' {$ENDIF};
 
 {*
  * Get the firmware version of an opened joystick, if available.
@@ -928,7 +928,7 @@ function SDL_GetJoystickProductVersion(joystick: PSDL_Joystick): cuint16; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetJoystickFirmwareVersion(joystick: PSDL_Joystick): cuint16; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickFirmwareVersion' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickFirmwareVersion' {$ENDIF};
 
 {*
  * Get the serial number of an opened joystick, if available.
@@ -944,7 +944,7 @@ function SDL_GetJoystickFirmwareVersion(joystick: PSDL_Joystick): cuint16; cdecl
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetJoystickSerial(joystick: PSDL_Joystick): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickSerial' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickSerial' {$ENDIF};
 
 {*
  * Get the type of an opened joystick.
@@ -959,7 +959,7 @@ function SDL_GetJoystickSerial(joystick: PSDL_Joystick): PAnsiChar; cdecl;
  * \sa SDL_GetJoystickTypeForID
   }
 function SDL_GetJoystickType(joystick: PSDL_Joystick): TSDL_JoystickType; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickType' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickType' {$ENDIF};
 
 {*
  * Get the device information encoded in a SDL_GUID structure.
@@ -981,7 +981,7 @@ function SDL_GetJoystickType(joystick: PSDL_Joystick): TSDL_JoystickType; cdecl;
  * \sa SDL_GetJoystickGUIDForID
   }
 procedure SDL_GetJoystickGUIDInfo(guid: TSDL_GUID; vendor: pcuint16; product: pcuint16; version: pcuint16; crc16: pcuint16); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickGUIDInfo' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickGUIDInfo' {$ENDIF};
 
 {*
  * Get the status of a specified joystick.
@@ -995,7 +995,7 @@ procedure SDL_GetJoystickGUIDInfo(guid: TSDL_GUID; vendor: pcuint16; product: pc
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_JoystickConnected(joystick: PSDL_Joystick): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_JoystickConnected' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_JoystickConnected' {$ENDIF};
 
 {*
  * Get the instance ID of an opened joystick.
@@ -1009,7 +1009,7 @@ function SDL_JoystickConnected(joystick: PSDL_Joystick): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetJoystickID(joystick: PSDL_Joystick): TSDL_JoystickID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickID' {$ENDIF};
 
 {*
  * Get the number of general axis controls on a joystick.
@@ -1032,7 +1032,7 @@ function SDL_GetJoystickID(joystick: PSDL_Joystick): TSDL_JoystickID; cdecl;
  * \sa SDL_GetNumJoystickHats
   }
 function SDL_GetNumJoystickAxes(joystick: PSDL_Joystick): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumJoystickAxes' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetNumJoystickAxes' {$ENDIF};
 
 {*
  * Get the number of trackballs on a joystick.
@@ -1056,7 +1056,7 @@ function SDL_GetNumJoystickAxes(joystick: PSDL_Joystick): cint; cdecl;
  * \sa SDL_GetNumJoystickHats
   }
 function SDL_GetNumJoystickBalls(joystick: PSDL_Joystick): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumJoystickBalls' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetNumJoystickBalls' {$ENDIF};
 
 {*
  * Get the number of POV hats on a joystick.
@@ -1075,7 +1075,7 @@ function SDL_GetNumJoystickBalls(joystick: PSDL_Joystick): cint; cdecl;
  * \sa SDL_GetNumJoystickButtons
   }
 function SDL_GetNumJoystickHats(joystick: PSDL_Joystick): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumJoystickHats' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetNumJoystickHats' {$ENDIF};
 
 {*
  * Get the number of buttons on a joystick.
@@ -1094,7 +1094,7 @@ function SDL_GetNumJoystickHats(joystick: PSDL_Joystick): cint; cdecl;
  * \sa SDL_GetNumJoystickHats
   }
 function SDL_GetNumJoystickButtons(joystick: PSDL_Joystick): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumJoystickButtons' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetNumJoystickButtons' {$ENDIF};
 
 {*
  * Set the state of joystick event processing.
@@ -1113,7 +1113,7 @@ function SDL_GetNumJoystickButtons(joystick: PSDL_Joystick): cint; cdecl;
  * \sa SDL_UpdateJoysticks
   }
 procedure SDL_SetJoystickEventsEnabled(enabled: Boolean); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetJoystickEventsEnabled' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetJoystickEventsEnabled' {$ENDIF};
 
 {*
  * Query the state of joystick event processing.
@@ -1131,7 +1131,7 @@ procedure SDL_SetJoystickEventsEnabled(enabled: Boolean); cdecl;
  * \sa SDL_SetJoystickEventsEnabled
   }
 function SDL_JoystickEventsEnabled: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_JoystickEventsEnabled' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_JoystickEventsEnabled' {$ENDIF};
 
 {*
  * Update the current state of the open joysticks.
@@ -1144,7 +1144,7 @@ function SDL_JoystickEventsEnabled: Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_UpdateJoysticks; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UpdateJoysticks' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UpdateJoysticks' {$ENDIF};
 
 {*
  * Get the current state of an axis control on a joystick.
@@ -1171,7 +1171,7 @@ procedure SDL_UpdateJoysticks; cdecl;
  * \sa SDL_GetNumJoystickAxes
   }
 function SDL_GetJoystickAxis(joystick: PSDL_Joystick; axis: cint): cint16; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickAxis' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickAxis' {$ENDIF};
 
 {*
  * Get the initial state of an axis control on a joystick.
@@ -1190,7 +1190,7 @@ function SDL_GetJoystickAxis(joystick: PSDL_Joystick; axis: cint): cint16; cdecl
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetJoystickAxisInitialState(joystick: PSDL_Joystick; axis: cint; state: pcint16): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickAxisInitialState' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickAxisInitialState' {$ENDIF};
 
 {*
  * Get the ball axis change since the last poll.
@@ -1214,7 +1214,7 @@ function SDL_GetJoystickAxisInitialState(joystick: PSDL_Joystick; axis: cint; st
  * \sa SDL_GetNumJoystickBalls
   }
 function SDL_GetJoystickBall(joystick: PSDL_Joystick; ball: cint; dx: pcint; dy: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickBall' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickBall' {$ENDIF};
 
 {*
  * Get the current state of a POV hat on a joystick.
@@ -1232,7 +1232,7 @@ function SDL_GetJoystickBall(joystick: PSDL_Joystick; ball: cint; dx: pcint; dy:
  * \sa SDL_GetNumJoystickHats
   }
 function SDL_GetJoystickHat(joystick: PSDL_Joystick; hat: cint): cuint8; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickHat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickHat' {$ENDIF};
 
 const
   SDL_HAT_CENTERED = $00;
@@ -1260,7 +1260,7 @@ const
  * \sa SDL_GetNumJoystickButtons
   }
 function SDL_GetJoystickButton(joystick: PSDL_Joystick; button: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickButton' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickButton' {$ENDIF};
 
 {*
  * Start a rumble effect.
@@ -1284,7 +1284,7 @@ function SDL_GetJoystickButton(joystick: PSDL_Joystick; button: cint): Boolean; 
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_RumbleJoystick(joystick: PSDL_Joystick; low_frequency_rumble: cuint16; high_frequency_rumble: cuint16; duration_ms: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RumbleJoystick' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RumbleJoystick' {$ENDIF};
 
 {*
  * Start a rumble effect in the joystick's triggers.
@@ -1316,7 +1316,7 @@ function SDL_RumbleJoystick(joystick: PSDL_Joystick; low_frequency_rumble: cuint
  * \sa SDL_RumbleJoystick
   }
 function SDL_RumbleJoystickTriggers(joystick: PSDL_Joystick; left_rumble: cuint16; right_rumble: cuint16; duration_ms: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RumbleJoystickTriggers' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RumbleJoystickTriggers' {$ENDIF};
 
 {*
  * Update a joystick's LED color.
@@ -1339,7 +1339,7 @@ function SDL_RumbleJoystickTriggers(joystick: PSDL_Joystick; left_rumble: cuint1
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_SetJoystickLED(joystick: PSDL_Joystick; red: cuint8; green: cuint8; blue: cuint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetJoystickLED' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetJoystickLED' {$ENDIF};
 
 {*
  * Send a joystick specific effect packet.
@@ -1355,7 +1355,7 @@ function SDL_SetJoystickLED(joystick: PSDL_Joystick; red: cuint8; green: cuint8;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_SendJoystickEffect(joystick: PSDL_Joystick; data: Pointer; size: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SendJoystickEffect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SendJoystickEffect' {$ENDIF};
 
 {*
  * Close a joystick previously opened with SDL_OpenJoystick().
@@ -1369,7 +1369,7 @@ function SDL_SendJoystickEffect(joystick: PSDL_Joystick; data: Pointer; size: ci
  * \sa SDL_OpenJoystick
   }
 procedure SDL_CloseJoystick(joystick: PSDL_Joystick); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CloseJoystick' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CloseJoystick' {$ENDIF};
 
 {*
  * Get the connection state of a joystick.
@@ -1384,7 +1384,7 @@ procedure SDL_CloseJoystick(joystick: PSDL_Joystick); cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetJoystickConnectionState(joystick: PSDL_Joystick): TSDL_JoystickConnectionState; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickConnectionState' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickConnectionState' {$ENDIF};
 
 {*
  * Get the battery state of a joystick.
@@ -1408,5 +1408,5 @@ function SDL_GetJoystickConnectionState(joystick: PSDL_Joystick): TSDL_JoystickC
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetJoystickPowerInfo(joystick: PSDL_Joystick; percent: pcint): TSDL_PowerState; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetJoystickPowerInfo' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetJoystickPowerInfo' {$ENDIF};
 

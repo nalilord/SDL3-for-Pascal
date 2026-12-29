@@ -51,7 +51,7 @@ type
  * \sa SDL_Metal_GetLayer
   }
 function SDL_Metal_CreateView(window: PSDL_Window): TSDL_MetalView; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_Metal_CreateView' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_Metal_CreateView' {$ENDIF};
 
 {*
  * Destroy an existing SDL_MetalView object.
@@ -68,7 +68,7 @@ function SDL_Metal_CreateView(window: PSDL_Window): TSDL_MetalView; cdecl;
  * \sa SDL_Metal_CreateView
   }
 procedure SDL_Metal_DestroyView(view: TSDL_MetalView); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_Metal_DestroyView' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_Metal_DestroyView' {$ENDIF};
 
 {*
  * Get a Pointer to the backing CAMetalLayer for the given view.
@@ -81,5 +81,5 @@ procedure SDL_Metal_DestroyView(view: TSDL_MetalView); cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_Metal_GetLayer(view: TSDL_MetalView): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_Metal_GetLayer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_Metal_GetLayer' {$ENDIF};
 

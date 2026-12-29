@@ -101,8 +101,29 @@ the pen record layouts.
 The Linux checks ran on Gentoo under WSL2. The runtime smoke tests passed
 on both Windows targets with SDL 3.4.4 and both Linux compilers with
 SDL 3.4.20. The optional gfx runtime was unavailable. Apple and Android
-targets have no native layout evidence
-here.
+targets have no native layout evidence here.
+
+## Apple and Android binary imports
+
+After the Delphi compile matrix, compare the emitted object references with
+the actual SDL and TTF releases. The check needs Bash, LLVM's `llvm-nm`,
+the two extracted Apple XCFrameworks or the two Android ARM64 shared objects
+from the Android AARs. Set `LLVM_NM` to select the tool and `PROBE_ROOT`
+to inspect a different object tree.
+
+```sh
+bash tests/target-imports.sh apple /sdk/SDL3.xcframework /sdk/SDL3_ttf.xcframework
+bash tests/target-imports.sh android /sdk/arm64-v8a/libSDL3.so /sdk/arm64-v8a/libSDL3_ttf.so
+```
+
+With Delphi 37, [SDL 3.4.4](https://github.com/libsdl-org/SDL/releases/tag/release-3.4.4)
+and [TTF 3.2.2](https://github.com/libsdl-org/SDL_ttf/releases/tag/release-3.2.2),
+1,145 core and 117 TTF imports matched on each of macOS ARM64, macOS x86-64,
+iOS ARM64, iOS Simulator ARM64 and Android ARM64. The Apple check preserves
+the Mach-O leading underscore. Delphi targets that already decorate C imports
+previously emitted two leading underscores. The binding now follows the RTL's
+`UNDERSCOREIMPORTNAME` conditional. Native linking, ABI and startup still need
+their own validation.
 
 ## Export symbols
 

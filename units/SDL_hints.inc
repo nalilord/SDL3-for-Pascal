@@ -4773,7 +4773,7 @@ const
  * \sa SDL_SetHint
   }
 function SDL_SetHintWithPriority(name: PAnsiChar; value: PAnsiChar; priority: TSDL_HintPriority): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetHintWithPriority' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetHintWithPriority' {$ENDIF};
 
 {*
  * Set a hint with normal priority.
@@ -4796,7 +4796,7 @@ function SDL_SetHintWithPriority(name: PAnsiChar; value: PAnsiChar; priority: TS
  * \sa SDL_SetHintWithPriority
   }
 function SDL_SetHint(name: PAnsiChar; value: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetHint' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetHint' {$ENDIF};
 
 {*
  * Reset a hint to the default value.
@@ -4817,7 +4817,7 @@ function SDL_SetHint(name: PAnsiChar; value: PAnsiChar): Boolean; cdecl;
  * \sa SDL_ResetHints
   }
 function SDL_ResetHint(name: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ResetHint' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ResetHint' {$ENDIF};
 
 {*
  * Reset all hints to the default values.
@@ -4833,7 +4833,7 @@ function SDL_ResetHint(name: PAnsiChar): Boolean; cdecl;
  * \sa SDL_ResetHint
   }
 procedure SDL_ResetHints; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ResetHints' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ResetHints' {$ENDIF};
 
 {*
  * Get the value of a hint.
@@ -4849,7 +4849,7 @@ procedure SDL_ResetHints; cdecl;
  * \sa SDL_SetHintWithPriority
   }
 function SDL_GetHint(name: PAnsiChar): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetHint' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetHint' {$ENDIF};
 
 {*
  * Get the boolean value of a hint variable.
@@ -4867,7 +4867,7 @@ function SDL_GetHint(name: PAnsiChar): PAnsiChar; cdecl;
  * \sa SDL_SetHint
   }
 function SDL_GetHintBoolean(name: PAnsiChar; default_value: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetHintBoolean' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetHintBoolean' {$ENDIF};
 
 {*
  * A callback used to send notifications of hint value changes.
@@ -4912,7 +4912,7 @@ type
  * \sa SDL_RemoveHintCallback
   }
 function SDL_AddHintCallback(name: PAnsiChar; callback: TSDL_HintCallback; userdata: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AddHintCallback' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AddHintCallback' {$ENDIF};
 
 {*
  * Remove a function watching a particular hint.
@@ -4929,4 +4929,4 @@ function SDL_AddHintCallback(name: PAnsiChar; callback: TSDL_HintCallback; userd
  * \sa SDL_AddHintCallback
   }
 procedure SDL_RemoveHintCallback(name: PAnsiChar; callback: TSDL_HintCallback; userdata: Pointer); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RemoveHintCallback' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RemoveHintCallback' {$ENDIF};

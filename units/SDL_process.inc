@@ -79,7 +79,7 @@ type
  * \sa SDL_DestroyProcess
   }
 function SDL_CreateProcess(args: PPAnsiChar; pipe_stdio: Boolean): PSDL_Process; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateProcess' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateProcess' {$ENDIF};
 
 {*
  * Description of where standard I/O should be directed when creating a
@@ -203,7 +203,7 @@ const
  * \sa SDL_DestroyProcess
   }
 function SDL_CreateProcessWithProperties(props: TSDL_PropertiesID): PSDL_Process; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateProcessWithProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateProcessWithProperties' {$ENDIF};
 
 const
   SDL_PROP_PROCESS_CREATE_ARGS_POINTER = 'SDL.process.create.args';
@@ -249,7 +249,7 @@ const
  * \sa SDL_CreateProcessWithProperties
   }
 function SDL_GetProcessProperties(process: PSDL_Process): TSDL_PropertiesID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetProcessProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetProcessProperties' {$ENDIF};
 
 const
   SDL_PROP_PROCESS_PID_NUMBER = 'SDL.process.pid';
@@ -288,7 +288,7 @@ const
  * \sa SDL_DestroyProcess
   }
 function SDL_ReadProcess(process: PSDL_Process; datasize: pcsize_t; exitcode: pcint): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadProcess' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadProcess' {$ENDIF};
 
 {*
  * Get the SDL_IOStream associated with process standard input.
@@ -315,7 +315,7 @@ function SDL_ReadProcess(process: PSDL_Process; datasize: pcsize_t; exitcode: pc
  * \sa SDL_GetProcessOutput
   }
 function SDL_GetProcessInput(process: PSDL_Process): PSDL_IOStream; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetProcessInput' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetProcessInput' {$ENDIF};
 
 {*
  * Get the SDL_IOStream associated with process standard output.
@@ -340,7 +340,7 @@ function SDL_GetProcessInput(process: PSDL_Process): PSDL_IOStream; cdecl;
  * \sa SDL_GetProcessInput
   }
 function SDL_GetProcessOutput(process: PSDL_Process): PSDL_IOStream; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetProcessOutput' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetProcessOutput' {$ENDIF};
 
 {*
  * Stop a process.
@@ -364,7 +364,7 @@ function SDL_GetProcessOutput(process: PSDL_Process): PSDL_IOStream; cdecl;
  * \sa SDL_DestroyProcess
   }
 function SDL_KillProcess(process: PSDL_Process; force: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_KillProcess' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_KillProcess' {$ENDIF};
 
 {*
  * Wait for a process to finish.
@@ -398,7 +398,7 @@ function SDL_KillProcess(process: PSDL_Process; force: Boolean): Boolean; cdecl;
  * \sa SDL_DestroyProcess
   }
 function SDL_WaitProcess(process: PSDL_Process; block: Boolean; exitcode: pcint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WaitProcess' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WaitProcess' {$ENDIF};
 
 {*
  * Destroy a previously created process object.
@@ -418,5 +418,5 @@ function SDL_WaitProcess(process: PSDL_Process; block: Boolean; exitcode: pcint)
  * \sa SDL_KillProcess
   }
 procedure SDL_DestroyProcess(process: PSDL_Process); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyProcess' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyProcess' {$ENDIF};
 

@@ -23,6 +23,13 @@
 {$ENDIF}
 
 { SDL3 Compiler defines }
+{ Recent Delphi Apple compilers add the Mach-O underscore automatically.
+  Follow the RTL's UNDERSCOREIMPORTNAME switch for older compilers that
+  still require the leading underscore in external declarations. }
+{$IF DEFINED(DELPHI) AND DEFINED(MACOS) AND DEFINED(UNDERSCOREIMPORTNAME)}
+  {$DEFINE SDL_EXPLICIT_IMPORT_PREFIX}
+{$ENDIF}
+
 {$IFDEF WINDOWS}
   {$DEFINE SDL_PLATFORM_WINDOWS}  // used in SDL_thread.inc
 {$ENDIF}

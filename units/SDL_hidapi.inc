@@ -126,7 +126,7 @@ type
  * \sa SDL_hid_exit
   }
 function SDL_hid_init: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_init' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_init' {$ENDIF};
 
 {*
  * Finalize the HIDAPI library.
@@ -142,7 +142,7 @@ function SDL_hid_init: cint; cdecl;
  * \sa SDL_hid_init
   }
 function SDL_hid_exit: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_exit' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_exit' {$ENDIF};
 
 {*
  * Check to see if devices may have been added or removed.
@@ -164,7 +164,7 @@ function SDL_hid_exit: cint; cdecl;
  * \sa SDL_hid_enumerate
   }
 function SDL_hid_device_change_count: cuint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_device_change_count' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_device_change_count' {$ENDIF};
 
 {*
  * Enumerate the HID Devices.
@@ -193,7 +193,7 @@ function SDL_hid_device_change_count: cuint32; cdecl;
  * \sa SDL_hid_device_change_count
   }
 function SDL_hid_enumerate(vendor_id: cushort; product_id: cushort): PSDL_hid_device_info; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_enumerate' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_enumerate' {$ENDIF};
 
 {*
  * Free an enumeration linked list.
@@ -206,7 +206,7 @@ function SDL_hid_enumerate(vendor_id: cushort; product_id: cushort): PSDL_hid_de
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_hid_free_enumeration(devs: PSDL_hid_device_info); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_free_enumeration' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_free_enumeration' {$ENDIF};
 
 {*
  * Open a HID device using a Vendor ID (VID), Product ID (PID) and optionally
@@ -225,7 +225,7 @@ procedure SDL_hid_free_enumeration(devs: PSDL_hid_device_info); cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_hid_open(vendor_id: cushort; product_id: cushort; serial_number: pcwchar_t): PSDL_hid_device; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_open' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_open' {$ENDIF};
 
 {*
  * Open a HID device by its path name.
@@ -240,7 +240,7 @@ function SDL_hid_open(vendor_id: cushort; product_id: cushort; serial_number: pc
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_hid_open_path(path: PAnsiChar): PSDL_hid_device; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_open_path' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_open_path' {$ENDIF};
 
 {*
  * Get the properties associated with an SDL_hid_device.
@@ -257,7 +257,7 @@ function SDL_hid_open_path(path: PAnsiChar): PSDL_hid_device; cdecl;
  * \since This function is available since SDL 3.4.0.
   }
 function SDL_hid_get_properties(dev: PSDL_hid_device): TSDL_PropertiesID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_get_properties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_get_properties' {$ENDIF};
 
 const
   SDL_PROP_HIDAPI_LIBUSB_DEVICE_HANDLE_POINTER = 'SDL.hidapi.libusb.device.handle';
@@ -288,7 +288,7 @@ const
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_hid_write(dev: PSDL_hid_device; data: pcuchar; length: csize_t): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_write' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_write' {$ENDIF};
 
 {*
  * Read an Input report from a HID device with timeout.
@@ -310,7 +310,7 @@ function SDL_hid_write(dev: PSDL_hid_device; data: pcuchar; length: csize_t): ci
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_hid_read_timeout(dev: PSDL_hid_device; data: pcuchar; length: csize_t; milliseconds: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_read_timeout' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_read_timeout' {$ENDIF};
 
 {*
  * Read an Input report from a HID device.
@@ -332,7 +332,7 @@ function SDL_hid_read_timeout(dev: PSDL_hid_device; data: pcuchar; length: csize
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_hid_read(dev: PSDL_hid_device; data: pcuchar; length: csize_t): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_read' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_read' {$ENDIF};
 
 {*
  * Set the device handle to be non-blocking.
@@ -352,7 +352,7 @@ function SDL_hid_read(dev: PSDL_hid_device; data: pcuchar; length: csize_t): cin
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_hid_set_nonblocking(dev: PSDL_hid_device; nonblock: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_set_nonblocking' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_set_nonblocking' {$ENDIF};
 
 {*
  * Send a Feature report to the device.
@@ -378,7 +378,7 @@ function SDL_hid_set_nonblocking(dev: PSDL_hid_device; nonblock: cint): cint; cd
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_hid_send_feature_report(dev: PSDL_hid_device; data: pcuchar; length: csize_t): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_send_feature_report' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_send_feature_report' {$ENDIF};
 
 {*
  * Get a feature report from a HID device.
@@ -402,7 +402,7 @@ function SDL_hid_send_feature_report(dev: PSDL_hid_device; data: pcuchar; length
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_hid_get_feature_report(dev: PSDL_hid_device; data: pcuchar; length: csize_t): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_get_feature_report' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_get_feature_report' {$ENDIF};
 
 {*
  * Get an input report from a HID device.
@@ -426,7 +426,7 @@ function SDL_hid_get_feature_report(dev: PSDL_hid_device; data: pcuchar; length:
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_hid_get_input_report(dev: PSDL_hid_device; data: pcuchar; length: csize_t): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_get_input_report' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_get_input_report' {$ENDIF};
 
 {*
  * Close a HID device.
@@ -438,7 +438,7 @@ function SDL_hid_get_input_report(dev: PSDL_hid_device; data: pcuchar; length: c
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_hid_close(dev: PSDL_hid_device): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_close' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_close' {$ENDIF};
 
 {*
  * Get The Manufacturer String from a HID device.
@@ -452,7 +452,7 @@ function SDL_hid_close(dev: PSDL_hid_device): cint; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_hid_get_manufacturer_string(dev: PSDL_hid_device; _string: pcwchar_t; maxlen: csize_t): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_get_manufacturer_string' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_get_manufacturer_string' {$ENDIF};
 
 {*
  * Get The Product String from a HID device.
@@ -466,7 +466,7 @@ function SDL_hid_get_manufacturer_string(dev: PSDL_hid_device; _string: pcwchar_
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_hid_get_product_string(dev: PSDL_hid_device; _string: pcwchar_t; maxlen: csize_t): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_get_product_string' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_get_product_string' {$ENDIF};
 
 {*
  * Get The Serial Number String from a HID device.
@@ -480,7 +480,7 @@ function SDL_hid_get_product_string(dev: PSDL_hid_device; _string: pcwchar_t; ma
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_hid_get_serial_number_string(dev: PSDL_hid_device; _string: pcwchar_t; maxlen: csize_t): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_get_serial_number_string' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_get_serial_number_string' {$ENDIF};
 
 {*
  * Get a string from a HID device, based on its string index.
@@ -495,7 +495,7 @@ function SDL_hid_get_serial_number_string(dev: PSDL_hid_device; _string: pcwchar
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_hid_get_indexed_string(dev: PSDL_hid_device; string_index: cint; _string: pcwchar_t; maxlen: csize_t): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_get_indexed_string' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_get_indexed_string' {$ENDIF};
 
 {*
  * Get the device info from a HID device.
@@ -508,7 +508,7 @@ function SDL_hid_get_indexed_string(dev: PSDL_hid_device; string_index: cint; _s
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_hid_get_device_info(dev: PSDL_hid_device): PSDL_hid_device_info; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_get_device_info' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_get_device_info' {$ENDIF};
 
 {*
  * Get a report descriptor from a HID device.
@@ -525,7 +525,7 @@ function SDL_hid_get_device_info(dev: PSDL_hid_device): PSDL_hid_device_info; cd
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_hid_get_report_descriptor(dev: PSDL_hid_device; buf: pcuchar; buf_size: csize_t): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_get_report_descriptor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_get_report_descriptor' {$ENDIF};
 
 {*
  * Start or stop a BLE scan on iOS and tvOS to pair Steam Controllers.
@@ -535,5 +535,5 @@ function SDL_hid_get_report_descriptor(dev: PSDL_hid_device; buf: pcuchar; buf_s
  * \since This function is available since SDL 3.2.0.
   }
 procedure SDL_hid_ble_scan(active: Boolean); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_hid_ble_scan' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_hid_ble_scan' {$ENDIF};
 

@@ -177,5 +177,5 @@ function SDL_ComposeCustomBlendMode(
            srcAlphaFactor: TSDL_BlendFactor;
            dstAlphaFactor: TSDL_BlendFactor;
            alphaOperation: TSDL_BlendOperation): TSDL_BlendMode; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ComposeCustomBlendMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ComposeCustomBlendMode' {$ENDIF};
 

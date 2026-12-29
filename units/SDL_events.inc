@@ -1115,7 +1115,7 @@ type
  * \sa SDL_WaitEvent
   }
 procedure SDL_PumpEvents; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PumpEvents' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PumpEvents' {$ENDIF};
 
 {*
  * The type of action to request from SDL_PeepEvents().
@@ -1174,7 +1174,7 @@ type
  * \sa SDL_PushEvent
   }
 function SDL_PeepEvents(events: PSDL_Event; numevents: cint; action: TSDL_EventAction; minType: cuint32; maxType: cuint32): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PeepEvents' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PeepEvents' {$ENDIF};
 
 {*
  * Check for the existence of a certain event type in the event queue.
@@ -1193,7 +1193,7 @@ function SDL_PeepEvents(events: PSDL_Event; numevents: cint; action: TSDL_EventA
  * \sa SDL_HasEvents
   }
 function SDL_HasEvent(type_: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasEvent' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasEvent' {$ENDIF};
 
 {*
  * Check for the existence of certain event types in the event queue.
@@ -1214,7 +1214,7 @@ function SDL_HasEvent(type_: cuint32): Boolean; cdecl;
  * \sa SDL_HasEvents
   }
 function SDL_HasEvents(minType: cuint32; maxType: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasEvents' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasEvents' {$ENDIF};
 
 {*
  * Clear events of a specific type from the event queue.
@@ -1243,7 +1243,7 @@ function SDL_HasEvents(minType: cuint32; maxType: cuint32): Boolean; cdecl;
  * \sa SDL_FlushEvents
   }
 procedure SDL_FlushEvent(type_: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_FlushEvent' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_FlushEvent' {$ENDIF};
 
 {*
  * Clear events of a range of types from the event queue.
@@ -1271,7 +1271,7 @@ procedure SDL_FlushEvent(type_: cuint32); cdecl;
  * \sa SDL_FlushEvent
   }
 procedure SDL_FlushEvents(minType: cuint32; maxType: cuint32); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_FlushEvents' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_FlushEvents' {$ENDIF};
 
 {*
  * Poll for currently pending events.
@@ -1323,7 +1323,7 @@ procedure SDL_FlushEvents(minType: cuint32; maxType: cuint32); cdecl;
  * \sa SDL_WaitEventTimeout
   }
 function SDL_PollEvent(event: PSDL_Event): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PollEvent' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PollEvent' {$ENDIF};
 
 {*
  * Wait indefinitely for the next available event.
@@ -1348,7 +1348,7 @@ function SDL_PollEvent(event: PSDL_Event): Boolean; cdecl;
  * \sa SDL_WaitEventTimeout
   }
 function SDL_WaitEvent(event: PSDL_Event): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WaitEvent' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WaitEvent' {$ENDIF};
 
 {*
  * Wait until the specified timeout (in milliseconds) for the next available
@@ -1379,7 +1379,7 @@ function SDL_WaitEvent(event: PSDL_Event): Boolean; cdecl;
  * \sa SDL_WaitEvent
   }
 function SDL_WaitEventTimeout(event: PSDL_Event; timeoutMS: cint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WaitEventTimeout' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WaitEventTimeout' {$ENDIF};
 
 {*
  * Add an event to the event queue.
@@ -1414,7 +1414,7 @@ function SDL_WaitEventTimeout(event: PSDL_Event; timeoutMS: cint32): Boolean; cd
  * \sa SDL_RegisterEvents
   }
 function SDL_PushEvent(event: PSDL_Event): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PushEvent' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PushEvent' {$ENDIF};
 
 {*
  * A function Pointer used for callbacks that watch the event queue.
@@ -1482,7 +1482,7 @@ type
  * \sa SDL_PushEvent
   }
 procedure SDL_SetEventFilter(filter: TSDL_EventFilter; userdata: Pointer); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetEventFilter' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetEventFilter' {$ENDIF};
 
 {*
  * Query the current event filter.
@@ -1502,7 +1502,7 @@ procedure SDL_SetEventFilter(filter: TSDL_EventFilter; userdata: Pointer); cdecl
  * \sa SDL_SetEventFilter
   }
 function SDL_GetEventFilter(filter: PSDL_EventFilter; userdata: PPointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetEventFilter' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetEventFilter' {$ENDIF};
 
 {*
  * Add a callback to be triggered when an event is added to the event queue.
@@ -1535,7 +1535,7 @@ function SDL_GetEventFilter(filter: PSDL_EventFilter; userdata: PPointer): Boole
  * \sa SDL_SetEventFilter
   }
 function SDL_AddEventWatch(filter: TSDL_EventFilter; userdata: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AddEventWatch' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AddEventWatch' {$ENDIF};
 
 {*
  * Remove an event watch callback added with SDL_AddEventWatch().
@@ -1553,7 +1553,7 @@ function SDL_AddEventWatch(filter: TSDL_EventFilter; userdata: Pointer): Boolean
  * \sa SDL_AddEventWatch
   }
 procedure SDL_RemoveEventWatch(filter: TSDL_EventFilter; userdata: Pointer); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RemoveEventWatch' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RemoveEventWatch' {$ENDIF};
 
 {*
  * Run a specific filter function on the current event queue, removing any
@@ -1574,7 +1574,7 @@ procedure SDL_RemoveEventWatch(filter: TSDL_EventFilter; userdata: Pointer); cde
  * \sa SDL_SetEventFilter
   }
 procedure SDL_FilterEvents(filter: TSDL_EventFilter; userdata: Pointer); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_FilterEvents' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_FilterEvents' {$ENDIF};
 
 {*
  * Set the state of processing events by type.
@@ -1589,7 +1589,7 @@ procedure SDL_FilterEvents(filter: TSDL_EventFilter; userdata: Pointer); cdecl;
  * \sa SDL_EventEnabled
   }
 procedure SDL_SetEventEnabled(type_: cuint32; enabled: Boolean); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetEventEnabled' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetEventEnabled' {$ENDIF};
 
 {*
  * Query the state of processing events by type.
@@ -1604,7 +1604,7 @@ procedure SDL_SetEventEnabled(type_: cuint32; enabled: Boolean); cdecl;
  * \sa SDL_SetEventEnabled
   }
 function SDL_EventEnabled(type_: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_EventEnabled' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_EventEnabled' {$ENDIF};
 
 {*
  * Allocate a set of user-defined events, and return the beginning event
@@ -1621,7 +1621,7 @@ function SDL_EventEnabled(type_: cuint32): Boolean; cdecl;
  * \sa SDL_PushEvent
   }
 function SDL_RegisterEvents(numevents: cint): cuint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RegisterEvents' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RegisterEvents' {$ENDIF};
 
 {*
  * Get window associated with an event.
@@ -1638,7 +1638,7 @@ function SDL_RegisterEvents(numevents: cint): cuint32; cdecl;
  * \sa SDL_WaitEventTimeout
   }
 function SDL_GetWindowFromEvent(event: PSDL_Event): PSDL_Window; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowFromEvent' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetWindowFromEvent' {$ENDIF};
 
 {*
  * Generate an English description of an event.
@@ -1671,5 +1671,5 @@ function SDL_GetWindowFromEvent(event: PSDL_Event): PSDL_Window; cdecl;
  * \since This function is available since SDL 3.4.0.
   }
 function SDL_GetEventDescription(event: PSDL_Event; buf: PAnsiChar; buflen: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetEventDescription' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetEventDescription' {$ENDIF};
 

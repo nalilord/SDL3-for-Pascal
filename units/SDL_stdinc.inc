@@ -182,7 +182,7 @@ const
  * \sa SDL_aligned_alloc
  *}
 function SDL_malloc(size: csize_t): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_malloc' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_malloc' {$ENDIF};
 
 {*
  * Allocate a zero-initialized array.
@@ -208,7 +208,7 @@ function SDL_malloc(size: csize_t): Pointer; cdecl;
  * \sa SDL_realloc
  *}
 function SDL_calloc(nmemb, size: csize_t): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_calloc' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_calloc' {$ENDIF};
 
 {*
  * Change the size of allocated memory.
@@ -249,7 +249,7 @@ function SDL_calloc(nmemb, size: csize_t): Pointer; cdecl;
  * \sa SDL_calloc
  *}
 function SDL_realloc(mem: Pointer; size: csize_t): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_realloc' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_realloc' {$ENDIF};
 
 {*
  * Free allocated memory.
@@ -270,7 +270,7 @@ function SDL_realloc(mem: Pointer; size: csize_t): Pointer; cdecl;
  * \sa SDL_realloc
  *}
 procedure SDL_free(mem: Pointer); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_free' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_free' {$ENDIF};
 
 type
   PPSDL_malloc_func = ^PSDL_malloc_func;
@@ -383,7 +383,7 @@ procedure SDL_GetOriginalMemoryFunctions(
   realloc_func: PSDL_realloc_func;
   free_func: PSDL_free_func
 ); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetOriginalMemoryFunctions' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetOriginalMemoryFunctions' {$ENDIF};
 
 {*
  * Get the current set of SDL memory functions.
@@ -408,7 +408,7 @@ procedure SDL_GetMemoryFunctions(
   realloc_func: PSDL_realloc_func;
   free_func: PSDL_free_func
 ); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetMemoryFunctions' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetMemoryFunctions' {$ENDIF};
 
 {*
  * Replace SDL's memory allocation functions with a custom set.
@@ -442,7 +442,7 @@ function SDL_SetMemoryFunctions(
   realloc_func: TSDL_realloc_func;
   free_func: TSDL_free_func
 ): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetMemoryFunctions' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetMemoryFunctions' {$ENDIF};
 
 {*
  * Allocate memory aligned to a specific alignment.
@@ -467,7 +467,7 @@ function SDL_SetMemoryFunctions(
  * \sa SDL_aligned_free
  *}
 function SDL_aligned_alloc(alignment, size: csize_t): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_aligned_alloc' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_aligned_alloc' {$ENDIF};
 
 {*
  * Free memory allocated by SDL_aligned_alloc().
@@ -486,7 +486,7 @@ function SDL_aligned_alloc(alignment, size: csize_t): Pointer; cdecl;
  * \sa SDL_aligned_alloc
  *}
 procedure SDL_aligned_free(mem: Pointer); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_aligned_free' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_aligned_free' {$ENDIF};
 
 {*
  * Get the number of outstanding (unfreed) allocations.
@@ -499,7 +499,7 @@ procedure SDL_aligned_free(mem: Pointer); cdecl;
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_GetNumAllocations(): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumAllocations' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetNumAllocations' {$ENDIF};
 
 (* -- Environment variables manipulation functions -- *)
 
@@ -542,7 +542,7 @@ type
  * \sa SDL_UnsetEnvironmentVariable
  *}
 function SDL_GetEnvironment(): PSDL_Environment; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetEnvironment' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetEnvironment' {$ENDIF};
 
 {**
  * Create a set of environment variables
@@ -565,7 +565,7 @@ function SDL_GetEnvironment(): PSDL_Environment; cdecl;
  * \sa SDL_DestroyEnvironment
  *}
 function SDL_CreateEnvironment(populated: Boolean): PSDL_Environment; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateEnvironment' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateEnvironment' {$ENDIF};
 
 {*
  * Get the value of a variable in the environment.
@@ -586,7 +586,7 @@ function SDL_CreateEnvironment(populated: Boolean): PSDL_Environment; cdecl;
  * \sa SDL_UnsetEnvironmentVariable
  *}
 function SDL_GetEnvironmentVariable(env: PSDL_Environment; const name: PAnsiChar): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetEnvironmentVariable' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetEnvironmentVariable' {$ENDIF};
 
 {*
  * Get all variables in the environment.
@@ -608,7 +608,7 @@ function SDL_GetEnvironmentVariable(env: PSDL_Environment; const name: PAnsiChar
  * \sa SDL_UnsetEnvironmentVariable
  *}
 function SDL_GetEnvironmentVariables(env: PSDL_Environment): PPAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetEnvironmentVariables' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetEnvironmentVariables' {$ENDIF};
 
 {**
  * Set the value of a variable in the environment.
@@ -633,7 +633,7 @@ function SDL_GetEnvironmentVariables(env: PSDL_Environment): PPAnsiChar; cdecl;
  * \sa SDL_UnsetEnvironmentVariable
  *}
 function SDL_SetEnvironmentVariable(env: PSDL_Environment; const name, value: PAnsiChar; overwrite: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetEnvironmentVariable' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetEnvironmentVariable' {$ENDIF};
 
 {*
  * Clear a variable from the environment.
@@ -655,7 +655,7 @@ function SDL_SetEnvironmentVariable(env: PSDL_Environment; const name, value: PA
  * \sa SDL_UnsetEnvironmentVariable
  *}
 function SDL_UnsetEnvironmentVariable(env: PSDL_Environment; const name: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UnsetEnvironmentVariable' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UnsetEnvironmentVariable' {$ENDIF};
 
 {*
  * Destroy a set of environment variables.
@@ -670,7 +670,7 @@ function SDL_UnsetEnvironmentVariable(env: PSDL_Environment; const name: PAnsiCh
  * \sa SDL_CreateEnvironment
  *}
 procedure SDL_DestroyEnvironment(env: PSDL_Environment); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyEnvironment' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyEnvironment' {$ENDIF};
 
 {*
  * Get the value of a variable in the environment.
@@ -686,7 +686,7 @@ procedure SDL_DestroyEnvironment(env: PSDL_Environment); cdecl;
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_getenv(const name: PAnsiChar): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_getenv' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_getenv' {$ENDIF};
 
 {*
  * Get the value of a variable in the environment.
@@ -706,7 +706,7 @@ function SDL_getenv(const name: PAnsiChar): PAnsiChar; cdecl;
  * \sa SDL_getenv
  *}
 function SDL_getenv_unsafe(const name: PAnsiChar): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_getenv_unsafe' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_getenv_unsafe' {$ENDIF};
 
 {*
  * Set the value of a variable in the environment.
@@ -725,7 +725,7 @@ function SDL_getenv_unsafe(const name: PAnsiChar): PAnsiChar; cdecl;
  * \sa SDL_SetEnvironmentVariable
  *}
 function SDL_setenv_unsafe(const name, value: PAnsiChar; overwrite: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_setenv_unsafe' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_setenv_unsafe' {$ENDIF};
 
 {*
  * Clear a variable from the environment.
@@ -741,7 +741,7 @@ function SDL_setenv_unsafe(const name, value: PAnsiChar; overwrite: cint): cint;
  * \sa SDL_UnsetEnvironmentVariable
  *}
 function SDL_unsetenv_unsafe(const name: PAnsiChar): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_unsetenv_unsafe' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_unsetenv_unsafe' {$ENDIF};
 
 (* -- Character classification functions -- *)
 
@@ -759,7 +759,7 @@ function SDL_unsetenv_unsafe(const name: PAnsiChar): cint; cdecl;
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_isalpha(x: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_isalpha' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_isalpha' {$ENDIF};
 
 {*
  * Query if a character is alphabetic (a letter) or a number.
@@ -775,7 +775,7 @@ function SDL_isalpha(x: cint): cint; cdecl;
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_isalnum(x: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_isalnum' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_isalnum' {$ENDIF};
 
 {*
  * Report if a character is blank (a space or tab).
@@ -791,7 +791,7 @@ function SDL_isalnum(x: cint): cint; cdecl;
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_isblank(x: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_isblank' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_isblank' {$ENDIF};
 
 {*
  * Report if a character is a control character.
@@ -807,7 +807,7 @@ function SDL_isblank(x: cint): cint; cdecl;
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_iscntrl(x: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_iscntrl' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_iscntrl' {$ENDIF};
 
 {*
  * Report if a character is a numeric digit.
@@ -823,7 +823,7 @@ function SDL_iscntrl(x: cint): cint; cdecl;
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_isdigit(x: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_isdigit' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_isdigit' {$ENDIF};
 
 {*
  * Report if a character is a hexadecimal digit.
@@ -839,7 +839,7 @@ function SDL_isdigit(x: cint): cint; cdecl;
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_isxdigit(x: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_isxdigit' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_isxdigit' {$ENDIF};
 
 {*
  * Report if a character is a punctuation mark.
@@ -858,7 +858,7 @@ function SDL_isxdigit(x: cint): cint; cdecl;
  * \sa SDL_isalnum
  *}
 function SDL_ispunct(x: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ispunct' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ispunct' {$ENDIF};
 
 {*
  * Report if a character is whitespace.
@@ -881,7 +881,7 @@ function SDL_ispunct(x: cint): cint; cdecl;
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_isspace(x: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_isspace' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_isspace' {$ENDIF};
 
 {*
  * Report if a character is upper case.
@@ -897,7 +897,7 @@ function SDL_isspace(x: cint): cint; cdecl;
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_isupper(x: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_isupper' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_isupper' {$ENDIF};
 
 {*
  * Report if a character is lower case.
@@ -913,7 +913,7 @@ function SDL_isupper(x: cint): cint; cdecl;
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_islower(x: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_islower' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_islower' {$ENDIF};
 
 {*
  * Report if a character is "printable".
@@ -933,7 +933,7 @@ function SDL_islower(x: cint): cint; cdecl;
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_isprint(x: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_isprint' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_isprint' {$ENDIF};
 
 {*
  * Report if a character is any "printable" except space.
@@ -955,7 +955,7 @@ function SDL_isprint(x: cint): cint; cdecl;
  * \sa SDL_isprint
  *}
 function SDL_isgraph(x: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_isgraph' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_isgraph' {$ENDIF};
 
 (* -- Character manipulation functions -- *)
 
@@ -976,7 +976,7 @@ function SDL_isgraph(x: cint): cint; cdecl;
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_toupper(x: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_toupper' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_toupper' {$ENDIF};
 
 {*
  * Convert low-ASCII English letters to lowercase.
@@ -995,7 +995,7 @@ function SDL_toupper(x: cint): cint; cdecl;
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_tolower(x: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_tolower' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_tolower' {$ENDIF};
 
 (* -- Hash functions -- *)
 
@@ -1019,7 +1019,7 @@ function SDL_tolower(x: cint): cint; cdecl;
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_crc16(crc: cuint16; const data: Pointer; len: csize_t): cuint16; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_crc16' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_crc16' {$ENDIF};
 
 {*
  * Calculate a CRC-32 value.
@@ -1041,7 +1041,7 @@ function SDL_crc16(crc: cuint16; const data: Pointer; len: csize_t): cuint16; cd
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_crc32(crc: cuint32; const data: Pointer; len: csize_t): cuint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_crc32' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_crc32' {$ENDIF};
 
 {*
  * Calculate a 32-bit MurmurHash3 value for a block of data.
@@ -1068,7 +1068,7 @@ function SDL_crc32(crc: cuint32; const data: Pointer; len: csize_t): cuint32; cd
  * \since This function is available since SDL 3.2.0.
  *}
 function SDL_murmur3_32(const data: Pointer; len: csize_t; seed: cuint32): cuint32;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_murmur3_32' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_murmur3_32' {$ENDIF};
 
 (* -- PRNG functions -- *)
 
@@ -1091,7 +1091,7 @@ function SDL_murmur3_32(const data: Pointer; len: csize_t; seed: cuint32): cuint
  * \sa SDL_randf
  *}
 procedure SDL_srand(seed: cuint64); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_srand' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_srand' {$ENDIF};
 
 {*
  * Generate a pseudo-random number less than n for positive n
@@ -1126,7 +1126,7 @@ procedure SDL_srand(seed: cuint64); cdecl;
  * \sa SDL_randf
  *}
 function SDL_rand(n: cint32): cint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_rand' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_rand' {$ENDIF};
 
 {*
  * Generate a uniform pseudo-random floating point number less than 1.0
@@ -1150,7 +1150,7 @@ function SDL_rand(n: cint32): cint32; cdecl;
  * \sa SDL_rand
  *}
 function SDL_randf(): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_randf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_randf' {$ENDIF};
 
 {*
  * Generate 32 pseudo-random bits.
@@ -1174,7 +1174,7 @@ function SDL_randf(): cfloat; cdecl;
  * \sa SDL_srand
  *}
 function SDL_rand_bits(): cuint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_rand_bits' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_rand_bits' {$ENDIF};
 
 {*
  * Generate a pseudo-random number less than n for positive n
@@ -1210,7 +1210,7 @@ function SDL_rand_bits(): cuint32; cdecl;
  * \sa SDL_randf_r
  *}
 function SDL_rand_r(state: pcuint64; n: cint32): cint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_rand_r' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_rand_r' {$ENDIF};
 
 {*
  * Generate a uniform pseudo-random floating point number less than 1.0
@@ -1238,7 +1238,7 @@ function SDL_rand_r(state: pcuint64; n: cint32): cint32; cdecl;
  * \sa SDL_randf
  *}
 function SDL_randf_r(state: pcuint64): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_randf_r' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_randf_r' {$ENDIF};
 
 {*
  * Generate 32 pseudo-random bits.
@@ -1264,7 +1264,7 @@ function SDL_randf_r(state: pcuint64): cfloat; cdecl;
  * \sa SDL_randf_r
  *}
 function SDL_rand_bits_r(state: pcuint64): cuint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_rand_bits_r' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_rand_bits_r' {$ENDIF};
 
 (* -- Floating-point arithmetic functions -- *)
 
@@ -1316,7 +1316,7 @@ const
  * \sa SDL_cos
  *}
 function SDL_acos(x: cdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_acos' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_acos' {$ENDIF};
 
 {*
  * Compute the arc cosine of `x`.
@@ -1347,7 +1347,7 @@ function SDL_acos(x: cdouble): cdouble; cdecl;
  * \sa SDL_cosf
  *}
 function SDL_acosf(x: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_acosf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_acosf' {$ENDIF};
 
 {*
  * Compute the arc sine of `x`.
@@ -1378,7 +1378,7 @@ function SDL_acosf(x: cfloat): cfloat; cdecl;
  * \sa SDL_sin
  *}
 function SDL_asin(x: cdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_asin' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_asin' {$ENDIF};
 
 {*
  * Compute the arc sine of `x`.
@@ -1409,7 +1409,7 @@ function SDL_asin(x: cdouble): cdouble; cdecl;
  * \sa SDL_sinf
  *}
 function SDL_asinf(x: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_asinf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_asinf' {$ENDIF};
 
 {*
  * Compute the arc tangent of `x`.
@@ -1442,7 +1442,7 @@ function SDL_asinf(x: cfloat): cfloat; cdecl;
  * \sa SDL_tan
  *}
 function SDL_atan(x: cdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_atan' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_atan' {$ENDIF};
 
 {*
  * Compute the arc tangent of `x`.
@@ -1475,7 +1475,7 @@ function SDL_atan(x: cdouble): cdouble; cdecl;
  * \sa SDL_tanf
  *}
 function SDL_atanf(x: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_atanf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_atanf' {$ENDIF};
 
 {*
  * Compute the arc tangent of `y / x`, using the signs of x and y to adjust
@@ -1512,7 +1512,7 @@ function SDL_atanf(x: cfloat): cfloat; cdecl;
  * \sa SDL_tan
  *}
 function SDL_atan2(y, x: cdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_atan2' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_atan2' {$ENDIF};
 
 {*
  * Compute the arc tangent of `y / x`, using the signs of x and y to adjust
@@ -1549,7 +1549,7 @@ function SDL_atan2(y, x: cdouble): cdouble; cdecl;
  * \sa SDL_tan
  *}
 function SDL_atan2f(y, x: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_atan2f' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_atan2f' {$ENDIF};
 
 {*
  * Compute the ceiling of `x`.
@@ -1578,7 +1578,7 @@ function SDL_atan2f(y, x: cfloat): cfloat; cdecl;
  * \sa SDL_lround
  *}
 function SDL_ceil(x: cdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ceil' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ceil' {$ENDIF};
 
 {*
  * Compute the ceiling of `x`.
@@ -1607,7 +1607,7 @@ function SDL_ceil(x: cdouble): cdouble; cdecl;
  * \sa SDL_lroundf
  *}
 function SDL_ceilf(x: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ceilf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ceilf' {$ENDIF};
 
 {*
  * Copy the sign of one floating-point value to another.
@@ -1634,7 +1634,7 @@ function SDL_ceilf(x: cfloat): cfloat; cdecl;
  * \sa SDL_fabs
  *}
 function SDL_copysign(x, y: cdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_copysign' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_copysign' {$ENDIF};
 
 {*
  * Copy the sign of one floating-point value to another.
@@ -1661,7 +1661,7 @@ function SDL_copysign(x, y: cdouble): cdouble; cdecl;
  * \sa SDL_fabsf
  *}
 function SDL_copysignf(x, y: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_copysignf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_copysignf' {$ENDIF};
 
 {*
  * Compute the cosine of `x`.
@@ -1690,7 +1690,7 @@ function SDL_copysignf(x, y: cfloat): cfloat; cdecl;
  * \sa SDL_sin
  *}
 function SDL_cos(x: cdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_cos' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_cos' {$ENDIF};
 
 {*
  * Compute the cosine of `x`.
@@ -1719,7 +1719,7 @@ function SDL_cos(x: cdouble): cdouble; cdecl;
  * \sa SDL_sinf
  *}
 function SDL_cosf(x: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_cosf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_cosf' {$ENDIF};
 
 {*
  * Compute the exponential of `x`.
@@ -1752,7 +1752,7 @@ function SDL_cosf(x: cfloat): cfloat; cdecl;
  * \sa SDL_logn
  *}
 function SDL_exp(x: cdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_exp' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_exp' {$ENDIF};
 
 {*
  * Compute the exponential of `x`.
@@ -1785,7 +1785,7 @@ function SDL_exp(x: cdouble): cdouble; cdecl;
  * \sa SDL_lognf
  *}
 function SDL_expf(x: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_expf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_expf' {$ENDIF};
 
 {*
  * Compute the absolute value of `x`
@@ -1807,7 +1807,7 @@ function SDL_expf(x: cfloat): cfloat; cdecl;
  * \sa SDL_fabsf
   }
 function SDL_fabs(x: cdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_fabs' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_fabs' {$ENDIF};
 
 {*
  * Compute the absolute value of `x`
@@ -1829,7 +1829,7 @@ function SDL_fabs(x: cdouble): cdouble; cdecl;
  * \sa SDL_fabs
   }
 function SDL_fabsf(x: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_fabsf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_fabsf' {$ENDIF};
 
 {*
  * Compute the floor of `x`.
@@ -1858,7 +1858,7 @@ function SDL_fabsf(x: cfloat): cfloat; cdecl;
  * \sa SDL_lround
  *}
 function SDL_floor(x: cdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_floor' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_floor' {$ENDIF};
 
 {*
  * Compute the floor of `x`.
@@ -1887,7 +1887,7 @@ function SDL_floor(x: cdouble): cdouble; cdecl;
  * \sa SDL_lroundf
  *}
 function SDL_floorf(x: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_floorf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_floorf' {$ENDIF};
 
 {*
  * Truncate `x` to an integer.
@@ -1917,7 +1917,7 @@ function SDL_floorf(x: cfloat): cfloat; cdecl;
  * \sa SDL_lround
  *}
 function SDL_trunc(x: cdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_trunc' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_trunc' {$ENDIF};
 
 {*
  * Truncate `x` to an integer.
@@ -1947,7 +1947,7 @@ function SDL_trunc(x: cdouble): cdouble; cdecl;
  * \sa SDL_lroundf
  *}
 function SDL_truncf(x: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_truncf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_truncf' {$ENDIF};
 
 {*
  * Return the floating-point remainder of `x / y`
@@ -1978,7 +1978,7 @@ function SDL_truncf(x: cfloat): cfloat; cdecl;
  * \sa SDL_lround
  *}
 function SDL_fmod(x, y: cdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_fmod' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_fmod' {$ENDIF};
 
 {*
  * Return the floating-point remainder of `x / y`
@@ -2009,7 +2009,7 @@ function SDL_fmod(x, y: cdouble): cdouble; cdecl;
  * \sa SDL_lroundf
  *}
 function SDL_fmodf(x, y: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_fmodf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_fmodf' {$ENDIF};
 
 {*
  * Return whether the value is infinity.
@@ -2024,7 +2024,7 @@ function SDL_fmodf(x, y: cfloat): cfloat; cdecl;
  * \sa SDL_isinff
  *}
 function SDL_isinf(x: cdouble): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_isinf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_isinf' {$ENDIF};
 
 {*
  * Return whether the value is infinity.
@@ -2039,7 +2039,7 @@ function SDL_isinf(x: cdouble): cint; cdecl;
  * \sa SDL_isinf
  *}
 function SDL_isinff(x: cfloat): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_isinff' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_isinff' {$ENDIF};
 
 {*
  * Return whether the value is NaN.
@@ -2054,7 +2054,7 @@ function SDL_isinff(x: cfloat): cint; cdecl;
  * \sa SDL_isnanf
  *}
 function SDL_isnan(x: cdouble): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_isnan' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_isnan' {$ENDIF};
 
 {*
  * Return whether the value is NaN.
@@ -2069,7 +2069,7 @@ function SDL_isnan(x: cdouble): cint; cdecl;
  * \sa SDL_isnan
  *}
 function SDL_isnanf(x: cfloat): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_isnanf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_isnanf' {$ENDIF};
 
 {*
  * Compute the natural logarithm of `x`.
@@ -2106,7 +2106,7 @@ function SDL_isnanf(x: cfloat): cint; cdecl;
  *}
 function SDL_logn(x: cdouble): cdouble; cdecl;
   external SDL_LibName
-  name {$IF DEFINED(DELPHI) AND DEFINED(MACOS)} '_SDL_log' {$ELSE} 'SDL_log' {$ENDIF};
+  name {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} '_SDL_log' {$ELSE} 'SDL_log' {$ENDIF};
 
 {*
  * Compute the natural logarithm of `x`.
@@ -2140,7 +2140,7 @@ function SDL_logn(x: cdouble): cdouble; cdecl;
  *}
 function SDL_lognf(x: cfloat): cfloat; cdecl;
   external SDL_LibName
-  name {$IF DEFINED(DELPHI) AND DEFINED(MACOS)} '_SDL_logf' {$ELSE} 'SDL_logf' {$ENDIF};
+  name {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} '_SDL_logf' {$ELSE} 'SDL_logf' {$ENDIF};
 
 {*
  * Compute the base-10 logarithm of `x`.
@@ -2171,7 +2171,7 @@ function SDL_lognf(x: cfloat): cfloat; cdecl;
  * \sa SDL_pow
  *}
 function SDL_log10(x: cdouble): cdouble;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_log10' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_log10' {$ENDIF};
 
 {*
  * Compute the base-10 logarithm of `x`.
@@ -2202,7 +2202,7 @@ function SDL_log10(x: cdouble): cdouble;
  * \sa SDL_powf
  *}
 function SDL_log10f(x: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_log10f' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_log10f' {$ENDIF};
 
 {*
  * Split `x` into integer and fractional parts
@@ -2223,7 +2223,7 @@ function SDL_log10f(x: cfloat): cfloat; cdecl;
  * \sa SDL_fmod
  *}
 function SDL_modf(x: cdouble; y: pcdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_modf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_modf' {$ENDIF};
 
 {*
  * Split `x` into integer and fractional parts
@@ -2244,7 +2244,7 @@ function SDL_modf(x: cdouble; y: pcdouble): cdouble; cdecl;
  * \sa SDL_fmodf
  *}
 function SDL_modff(x: cfloat; y: pcfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_modff' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_modff' {$ENDIF};
 
 {*
  * Raise `x` to the power `y`
@@ -2277,7 +2277,7 @@ function SDL_modff(x: cfloat; y: pcfloat): cfloat; cdecl;
  * \sa SDL_logn
  *}
 function SDL_pow(x, y: cdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_pow' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_pow' {$ENDIF};
 
 {*
  * Raise `x` to the power `y`
@@ -2310,7 +2310,7 @@ function SDL_pow(x, y: cdouble): cdouble; cdecl;
  * \sa SDL_lognf
  *}
 function SDL_powf(x, y: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_powf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_powf' {$ENDIF};
 
 {*
  * Round `x` to the nearest integer.
@@ -2340,7 +2340,7 @@ function SDL_powf(x, y: cfloat): cfloat; cdecl;
  * \sa SDL_trunc
  *}
 function SDL_round(x: cdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_round' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_round' {$ENDIF};
 
 {*
  * Round `x` to the nearest integer.
@@ -2370,7 +2370,7 @@ function SDL_round(x: cdouble): cdouble; cdecl;
  * \sa SDL_truncf
  *}
 function SDL_roundf(x: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_roundf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_roundf' {$ENDIF};
 
 {*
  * Round `x` to the nearest integer representable as a long
@@ -2400,7 +2400,7 @@ function SDL_roundf(x: cfloat): cfloat; cdecl;
  * \sa SDL_trunc
  *}
 function SDL_lround(x: cdouble): clong; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_lround' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_lround' {$ENDIF};
 
 {*
  * Round `x` to the nearest integer representable as a long
@@ -2430,7 +2430,7 @@ function SDL_lround(x: cdouble): clong; cdecl;
  * \sa SDL_truncf
  *}
 function SDL_lroundf(x: cfloat): clong; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_lroundf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_lroundf' {$ENDIF};
 
 {*
  * Scale `x` by an integer power of two.
@@ -2456,7 +2456,7 @@ function SDL_lroundf(x: cfloat): clong; cdecl;
  * \sa SDL_pow
  *}
 function SDL_scalbn(x: cdouble; n: cint): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_scalbn' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_scalbn' {$ENDIF};
 
 {*
  * Scale `x` by an integer power of two.
@@ -2482,7 +2482,7 @@ function SDL_scalbn(x: cdouble; n: cint): cdouble; cdecl;
  * \sa SDL_powf
  *}
 function SDL_scalbnf(x: cfloat; n: cint): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_scalbnf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_scalbnf' {$ENDIF};
 
 {*
  * Compute the sine of `x`.
@@ -2511,7 +2511,7 @@ function SDL_scalbnf(x: cfloat; n: cint): cfloat; cdecl;
  * \sa SDL_cos
  *}
 function SDL_sin(x: cdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_sin' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_sin' {$ENDIF};
 
 {*
  * Compute the sine of `x`.
@@ -2540,7 +2540,7 @@ function SDL_sin(x: cdouble): cdouble; cdecl;
  * \sa SDL_cosf
  *}
 function SDL_sinf(x: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_sinf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_sinf' {$ENDIF};
 
 {*
  * Compute the square root of `x`.
@@ -2567,7 +2567,7 @@ function SDL_sinf(x: cfloat): cfloat; cdecl;
  * \sa SDL_sqrtf
  *}
 function SDL_sqrt(x: cdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_sqrt' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_sqrt' {$ENDIF};
 
 {*
  * Compute the square root of `x`.
@@ -2594,7 +2594,7 @@ function SDL_sqrt(x: cdouble): cdouble; cdecl;
  * \sa SDL_sqrt
  *}
 function SDL_sqrtf(x: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_sqrtf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_sqrtf' {$ENDIF};
 
 {*
  * Compute the tangent of `x`.
@@ -2625,7 +2625,7 @@ function SDL_sqrtf(x: cfloat): cfloat; cdecl;
  * \sa SDL_atan2
  *}
 function SDL_tan(x: cdouble): cdouble; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_tan' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_tan' {$ENDIF};
 
 {*
  * Compute the tangent of `x`.
@@ -2656,7 +2656,7 @@ function SDL_tan(x: cdouble): cdouble; cdecl;
  * \sa SDL_atan2f
  *}
 function SDL_tanf(x: cfloat): cfloat; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_tanf' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_tanf' {$ENDIF};
 
 {*
  * A generic function pointer.

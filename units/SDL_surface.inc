@@ -144,7 +144,7 @@ function SDL_MUSTLOCK(Const S: PSDL_Surface): Boolean;
  * \sa SDL_DestroySurface
   }
 function SDL_CreateSurface(width: cint; height: cint; format: TSDL_PixelFormat): PSDL_Surface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateSurface' {$ENDIF};
 
 {*
  * Allocate a new surface with a specific pixel format and existing pixel
@@ -175,7 +175,7 @@ function SDL_CreateSurface(width: cint; height: cint; format: TSDL_PixelFormat):
  * \sa SDL_DestroySurface
   }
 function SDL_CreateSurfaceFrom(width: cint; height: cint; format: TSDL_PixelFormat; pixels: Pointer; pitch: cint): PSDL_Surface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateSurfaceFrom' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateSurfaceFrom' {$ENDIF};
 
 {*
  * Free a surface.
@@ -192,7 +192,7 @@ function SDL_CreateSurfaceFrom(width: cint; height: cint; format: TSDL_PixelForm
  * \sa SDL_CreateSurfaceFrom
   }
 procedure SDL_DestroySurface(surface: PSDL_Surface); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroySurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroySurface' {$ENDIF};
 
 {*
  * Get the properties associated with a surface.
@@ -231,7 +231,7 @@ procedure SDL_DestroySurface(surface: PSDL_Surface); cdecl;
  * \since This function is available since SDL 3.1.3.
   }
 function SDL_GetSurfaceProperties(surface: PSDL_Surface): TSDL_PropertiesID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetSurfaceProperties' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetSurfaceProperties' {$ENDIF};
 
 const
   SDL_PROP_SURFACE_SDR_WHITE_POINT_FLOAT = 'SDL.surface.SDR_white_point';
@@ -262,7 +262,7 @@ const
   }
 
 function SDL_SetSurfaceColorspace(surface: PSDL_Surface; colorspace: TSDL_Colorspace): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetSurfaceColorspace' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetSurfaceColorspace' {$ENDIF};
 
 {*
  * Get the colorspace used by a surface.
@@ -283,7 +283,7 @@ function SDL_SetSurfaceColorspace(surface: PSDL_Surface; colorspace: TSDL_Colors
  * \sa SDL_SetSurfaceColorspace
   }
 function SDL_GetSurfaceColorspace(surface: PSDL_Surface): TSDL_Colorspace; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetSurfaceColorspace' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetSurfaceColorspace' {$ENDIF};
 
 {*
  * Create a palette and associate it with a surface.
@@ -315,7 +315,7 @@ function SDL_GetSurfaceColorspace(surface: PSDL_Surface): TSDL_Colorspace; cdecl
  * \sa SDL_SetPaletteColors
   }
 function SDL_CreateSurfacePalette(surface: PSDL_Surface): PSDL_Palette; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateSurfacePalette' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateSurfacePalette' {$ENDIF};
 
 {*
  * Set the palette used by a surface.
@@ -339,7 +339,7 @@ function SDL_CreateSurfacePalette(surface: PSDL_Surface): PSDL_Palette; cdecl;
  * \sa SDL_GetSurfacePalette
   }
 function SDL_SetSurfacePalette(surface: PSDL_Surface; palette: PSDL_Palette): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetSurfacePalette' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetSurfacePalette' {$ENDIF};
 
 {*
  * Get the palette used by a surface.
@@ -355,7 +355,7 @@ function SDL_SetSurfacePalette(surface: PSDL_Surface; palette: PSDL_Palette): Bo
  * \sa SDL_SetSurfacePalette
   }
 function SDL_GetSurfacePalette(surface: PSDL_Surface): PSDL_Palette; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetSurfacePalette' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetSurfacePalette' {$ENDIF};
 
 {*
  * Add an alternate version of a surface.
@@ -384,7 +384,7 @@ function SDL_GetSurfacePalette(surface: PSDL_Surface): PSDL_Palette; cdecl;
  * \sa SDL_SurfaceHasAlternateImages
   }
 function SDL_AddSurfaceAlternateImage(surface: PSDL_Surface; image: PSDL_Surface): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AddSurfaceAlternateImage' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AddSurfaceAlternateImage' {$ENDIF};
 
 {*
  * Return whether a surface has alternate versions available.
@@ -401,7 +401,7 @@ function SDL_AddSurfaceAlternateImage(surface: PSDL_Surface; image: PSDL_Surface
  * \sa SDL_GetSurfaceImages
   }
 function SDL_SurfaceHasAlternateImages(surface: PSDL_Surface): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SurfaceHasAlternateImages' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SurfaceHasAlternateImages' {$ENDIF};
 
 {*
  * Get an array including all versions of a surface.
@@ -430,7 +430,7 @@ function SDL_SurfaceHasAlternateImages(surface: PSDL_Surface): Boolean; cdecl;
  * \sa SDL_SurfaceHasAlternateImages
   }
 function SDL_GetSurfaceImages(surface: PSDL_Surface; count: pcint): PPSDL_Surface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetSurfaceImages' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetSurfaceImages' {$ENDIF};
 
 {*
  * Remove all alternate versions of a surface.
@@ -450,7 +450,7 @@ function SDL_GetSurfaceImages(surface: PSDL_Surface; count: pcint): PPSDL_Surfac
  * \sa SDL_SurfaceHasAlternateImages
   }
 procedure SDL_RemoveSurfaceAlternateImages(surface: PSDL_Surface); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RemoveSurfaceAlternateImages' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RemoveSurfaceAlternateImages' {$ENDIF};
 
 {*
  * Set up a surface for directly accessing the pixels.
@@ -479,7 +479,7 @@ procedure SDL_RemoveSurfaceAlternateImages(surface: PSDL_Surface); cdecl;
  * \sa SDL_UnlockSurface
   }
 function SDL_LockSurface(surface: PSDL_Surface): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LockSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LockSurface' {$ENDIF};
 
 {*
  * Release a surface after directly accessing the pixels.
@@ -495,7 +495,7 @@ function SDL_LockSurface(surface: PSDL_Surface): Boolean; cdecl;
  * \sa SDL_LockSurface
   }
 procedure SDL_UnlockSurface(surface: PSDL_Surface); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UnlockSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UnlockSurface' {$ENDIF};
 
 {*
  * Load a BMP or PNG image from a seekable SDL data stream.
@@ -517,7 +517,7 @@ procedure SDL_UnlockSurface(surface: PSDL_Surface); cdecl;
  * \sa SDL_LoadSurface
   }
 function SDL_LoadSurface_IO(src: PSDL_IOStream; closeio: Boolean): PSDL_Surface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LoadSurface_IO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LoadSurface_IO' {$ENDIF};
 
 {*
  * Load a BMP or PNG image from a file.
@@ -537,7 +537,7 @@ function SDL_LoadSurface_IO(src: PSDL_IOStream; closeio: Boolean): PSDL_Surface;
  * \sa SDL_LoadSurface_IO
   }
 function SDL_LoadSurface(file_: PAnsiChar): PSDL_Surface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LoadSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LoadSurface' {$ENDIF};
 
 {*
  * Load a BMP image from a seekable SDL data stream.
@@ -560,7 +560,7 @@ function SDL_LoadSurface(file_: PAnsiChar): PSDL_Surface; cdecl;
  * \sa SDL_SaveBMP_IO
   }
 function SDL_LoadBMP_IO(src: PSDL_IOStream; closeio: Boolean): PSDL_Surface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LoadBMP_IO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LoadBMP_IO' {$ENDIF};
 
 {*
  * Load a BMP image from a file.
@@ -582,7 +582,7 @@ function SDL_LoadBMP_IO(src: PSDL_IOStream; closeio: Boolean): PSDL_Surface; cde
   }
 
 function SDL_LoadBMP(file_: PAnsiChar): PSDL_Surface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LoadBMP' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LoadBMP' {$ENDIF};
 
 {*
  * Save a surface to a seekable SDL data stream in BMP format.
@@ -609,7 +609,7 @@ function SDL_LoadBMP(file_: PAnsiChar): PSDL_Surface; cdecl;
  * \sa SDL_SaveBMP
   }
 function SDL_SaveBMP_IO(surface: PSDL_Surface; dst: PSDL_IOStream; closeio: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SaveBMP_IO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SaveBMP_IO' {$ENDIF};
 
 {*
  * Save a surface to a file in BMP format.
@@ -634,7 +634,7 @@ function SDL_SaveBMP_IO(surface: PSDL_Surface; dst: PSDL_IOStream; closeio: Bool
  * \sa SDL_SaveBMP_IO
   }
 function SDL_SaveBMP(surface: PSDL_Surface; file_: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SaveBMP' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SaveBMP' {$ENDIF};
 
 {*
  * Load a PNG image from a seekable SDL data stream.
@@ -661,7 +661,7 @@ function SDL_SaveBMP(surface: PSDL_Surface; file_: PAnsiChar): Boolean; cdecl;
  * \sa SDL_SavePNG_IO
   }
 function SDL_LoadPNG_IO(src: PSDL_IOStream; closeio: Boolean): PSDL_Surface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LoadPNG_IO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LoadPNG_IO' {$ENDIF};
 
 {*
  * Load a PNG image from a file.
@@ -686,7 +686,7 @@ function SDL_LoadPNG_IO(src: PSDL_IOStream; closeio: Boolean): PSDL_Surface; cde
  * \sa SDL_SavePNG
   }
 function SDL_LoadPNG(file_: PAnsiChar): PSDL_Surface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LoadPNG' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LoadPNG' {$ENDIF};
 
 {*
  * Save a surface to a seekable SDL data stream in PNG format.
@@ -707,7 +707,7 @@ function SDL_LoadPNG(file_: PAnsiChar): PSDL_Surface; cdecl;
  * \sa SDL_SavePNG
   }
 function SDL_SavePNG_IO(surface: PSDL_Surface; dst: PSDL_IOStream; closeio: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SavePNG_IO' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SavePNG_IO' {$ENDIF};
 
 {*
  * Save a surface to a file in PNG format.
@@ -727,7 +727,7 @@ function SDL_SavePNG_IO(surface: PSDL_Surface; dst: PSDL_IOStream; closeio: Bool
   }
 
 function SDL_SavePNG(surface: PSDL_Surface; file_: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SavePNG' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SavePNG' {$ENDIF};
 
 {*
  * Set the RLE acceleration hint for a surface.
@@ -750,7 +750,7 @@ function SDL_SavePNG(surface: PSDL_Surface; file_: PAnsiChar): Boolean; cdecl;
  * \sa SDL_UnlockSurface
   }
 function SDL_SetSurfaceRLE(surface: PSDL_Surface; enabled: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetSurfaceRLE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetSurfaceRLE' {$ENDIF};
 
 {*
  * Returns whether the surface is RLE enabled.
@@ -767,7 +767,7 @@ function SDL_SetSurfaceRLE(surface: PSDL_Surface; enabled: Boolean): Boolean; cd
  * \sa SDL_SetSurfaceRLE
   }
 function SDL_SurfaceHasRLE(surface: PSDL_Surface): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SurfaceHasRLE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SurfaceHasRLE' {$ENDIF};
 
 {*
  * Set the color key (transparent pixel) in a surface.
@@ -795,7 +795,7 @@ function SDL_SurfaceHasRLE(surface: PSDL_Surface): Boolean; cdecl;
  * \sa SDL_SurfaceHasColorKey
   }
 function SDL_SetSurfaceColorKey(surface: PSDL_Surface; enabled: Boolean; key: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetSurfaceColorKey' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetSurfaceColorKey' {$ENDIF};
 
 {*
  * Returns whether the surface has a color key.
@@ -813,7 +813,7 @@ function SDL_SetSurfaceColorKey(surface: PSDL_Surface; enabled: Boolean; key: cu
  * \sa SDL_GetSurfaceColorKey
   }
 function SDL_SurfaceHasColorKey(surface: PSDL_Surface): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SurfaceHasColorKey' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SurfaceHasColorKey' {$ENDIF};
 
 {*
  * Get the color key (transparent pixel) for a surface.
@@ -836,7 +836,7 @@ function SDL_SurfaceHasColorKey(surface: PSDL_Surface): Boolean; cdecl;
  * \sa SDL_SurfaceHasColorKey
   }
 function SDL_GetSurfaceColorKey(surface: PSDL_Surface; key: pcuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetSurfaceColorKey' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetSurfaceColorKey' {$ENDIF};
 
 {*
  * Set an additional color value multiplied into blit operations.
@@ -863,7 +863,7 @@ function SDL_GetSurfaceColorKey(surface: PSDL_Surface; key: pcuint32): Boolean; 
  * \sa SDL_SetSurfaceAlphaMod
   }
 function SDL_SetSurfaceColorMod(surface: PSDL_Surface; r: cuint8; g: cuint8; b: cuint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetSurfaceColorMod' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetSurfaceColorMod' {$ENDIF};
 
 {*
  * Get the additional color value multiplied into blit operations.
@@ -884,7 +884,7 @@ function SDL_SetSurfaceColorMod(surface: PSDL_Surface; r: cuint8; g: cuint8; b: 
  * \sa SDL_SetSurfaceColorMod
   }
 function SDL_GetSurfaceColorMod(surface: PSDL_Surface; r: pcuint8; g: pcuint8; b: pcuint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetSurfaceColorMod' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetSurfaceColorMod' {$ENDIF};
 
 {*
  * Set an additional alpha value used in blit operations.
@@ -908,7 +908,7 @@ function SDL_GetSurfaceColorMod(surface: PSDL_Surface; r: pcuint8; g: pcuint8; b
  * \sa SDL_SetSurfaceColorMod
   }
 function SDL_SetSurfaceAlphaMod(surface: PSDL_Surface; alpha: cuint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetSurfaceAlphaMod' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetSurfaceAlphaMod' {$ENDIF};
 
 {*
  * Get the additional alpha value used in blit operations.
@@ -926,7 +926,7 @@ function SDL_SetSurfaceAlphaMod(surface: PSDL_Surface; alpha: cuint8): Boolean; 
  * \sa SDL_SetSurfaceAlphaMod
   }
 function SDL_GetSurfaceAlphaMod(surface: PSDL_Surface; alpha: pcuint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetSurfaceAlphaMod' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetSurfaceAlphaMod' {$ENDIF};
 
 {*
  * Set the blend mode used for blit operations.
@@ -948,7 +948,7 @@ function SDL_GetSurfaceAlphaMod(surface: PSDL_Surface; alpha: pcuint8): Boolean;
  * \sa SDL_GetSurfaceBlendMode
   }
 function SDL_SetSurfaceBlendMode(surface: PSDL_Surface; blendMode: TSDL_BlendMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetSurfaceBlendMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetSurfaceBlendMode' {$ENDIF};
 
 {*
  * Get the blend mode used for blit operations.
@@ -965,7 +965,7 @@ function SDL_SetSurfaceBlendMode(surface: PSDL_Surface; blendMode: TSDL_BlendMod
  * \sa SDL_SetSurfaceBlendMode
   }
 function SDL_GetSurfaceBlendMode(surface: PSDL_Surface; blendMode: PSDL_BlendMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetSurfaceBlendMode' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetSurfaceBlendMode' {$ENDIF};
 
 {*
  * Set the clipping rectangle for a surface.
@@ -990,7 +990,7 @@ function SDL_GetSurfaceBlendMode(surface: PSDL_Surface; blendMode: PSDL_BlendMod
  * \sa SDL_GetSurfaceClipRect
   }
 function SDL_SetSurfaceClipRect(surface: PSDL_Surface; rect: PSDL_Rect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetSurfaceClipRect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetSurfaceClipRect' {$ENDIF};
 
 {*
  * Get the clipping rectangle for a surface.
@@ -1013,7 +1013,7 @@ function SDL_SetSurfaceClipRect(surface: PSDL_Surface; rect: PSDL_Rect): Boolean
  * \sa SDL_SetSurfaceClipRect
   }
 function SDL_GetSurfaceClipRect(surface: PSDL_Surface; rect: PSDL_Rect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetSurfaceClipRect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetSurfaceClipRect' {$ENDIF};
 
 {*
  * Flip a surface vertically or horizontally.
@@ -1029,7 +1029,7 @@ function SDL_GetSurfaceClipRect(surface: PSDL_Surface; rect: PSDL_Rect): Boolean
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_FlipSurface(surface: PSDL_Surface; flip: TSDL_FlipMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_FlipSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_FlipSurface' {$ENDIF};
 
 {*
  * Return a copy of a surface rotated clockwise a number of degrees.
@@ -1059,7 +1059,7 @@ function SDL_FlipSurface(surface: PSDL_Surface; flip: TSDL_FlipMode): Boolean; c
  * \since This function is available since SDL 3.4.0.
   }
 function SDL_RotateSurface(surface: PSDL_Surface; angle: cfloat): PSDL_Surface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RotateSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RotateSurface' {$ENDIF};
 
 {*
  * Creates a new surface identical to the existing surface.
@@ -1081,7 +1081,7 @@ function SDL_RotateSurface(surface: PSDL_Surface; angle: cfloat): PSDL_Surface; 
  * \sa SDL_DestroySurface
   }
 function SDL_DuplicateSurface(surface: PSDL_Surface): PSDL_Surface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DuplicateSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DuplicateSurface' {$ENDIF};
 
 {*
  * Creates a new surface identical to the existing surface, scaled to the
@@ -1104,7 +1104,7 @@ function SDL_DuplicateSurface(surface: PSDL_Surface): PSDL_Surface; cdecl;
  * \sa SDL_DestroySurface
   }
 function SDL_ScaleSurface(surface: PSDL_Surface; width: cint; height: cint; scaleMode: TSDL_ScaleMode): PSDL_Surface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ScaleSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ScaleSurface' {$ENDIF};
 
 {*
  * Copy an existing surface to a new surface of the specified format.
@@ -1134,7 +1134,7 @@ function SDL_ScaleSurface(surface: PSDL_Surface; width: cint; height: cint; scal
  * \sa SDL_DestroySurface
   }
 function SDL_ConvertSurface(surface: PSDL_Surface; format: TSDL_PixelFormat): PSDL_Surface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ConvertSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ConvertSurface' {$ENDIF};
 
 {*
  * Copy an existing surface to a new surface of the specified format and
@@ -1164,7 +1164,7 @@ function SDL_ConvertSurface(surface: PSDL_Surface; format: TSDL_PixelFormat): PS
  * \sa SDL_DestroySurface
   }
 function SDL_ConvertSurfaceAndColorspace(surface: PSDL_Surface; format: TSDL_PixelFormat; palette: PSDL_Palette; colorspace: TSDL_Colorspace; props: TSDL_PropertiesID): PSDL_Surface; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ConvertSurfaceAndColorspace' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ConvertSurfaceAndColorspace' {$ENDIF};
 
 {*
  * Copy a block of pixels of one format to another format.
@@ -1189,7 +1189,7 @@ function SDL_ConvertSurfaceAndColorspace(surface: PSDL_Surface; format: TSDL_Pix
  * \sa SDL_ConvertPixelsAndColorspace
   }
 function SDL_ConvertPixels(width: cint; height: cint; src_format: TSDL_PixelFormat; src: Pointer; src_pitch: cint; dst_format: TSDL_PixelFormat; dst: Pointer; dst_pitch: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ConvertPixels' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ConvertPixels' {$ENDIF};
 
 {*
  * Copy a block of pixels of one format and colorspace to another format and
@@ -1223,7 +1223,7 @@ function SDL_ConvertPixels(width: cint; height: cint; src_format: TSDL_PixelForm
  * \sa SDL_ConvertPixels
   }
 function SDL_ConvertPixelsAndColorspace(width: cint; height: cint; src_format: TSDL_PixelFormat; src_colorspace: TSDL_Colorspace; src_properties: TSDL_PropertiesID; src: Pointer; src_pitch: cint; dst_format: TSDL_PixelFormat; dst_colorspace: TSDL_Colorspace; dst_properties: TSDL_PropertiesID; dst: Pointer; dst_pitch: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ConvertPixelsAndColorspace' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ConvertPixelsAndColorspace' {$ENDIF};
 
 {*
  * Premultiply the alpha on a block of pixels.
@@ -1250,7 +1250,7 @@ function SDL_ConvertPixelsAndColorspace(width: cint; height: cint; src_format: T
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_PremultiplyAlpha(width: cint; height: cint; src_format: TSDL_PixelFormat; src: Pointer; src_pitch: cint; dst_format: TSDL_PixelFormat; dst: Pointer; dst_pitch: cint; linear: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PremultiplyAlpha' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PremultiplyAlpha' {$ENDIF};
 
 {*
  * Premultiply the alpha in a surface.
@@ -1269,7 +1269,7 @@ function SDL_PremultiplyAlpha(width: cint; height: cint; src_format: TSDL_PixelF
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_PremultiplySurfaceAlpha(surface: PSDL_Surface; linear: Boolean): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PremultiplySurfaceAlpha' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PremultiplySurfaceAlpha' {$ENDIF};
 
 {*
  * Clear a surface with a specific color, with floating point precision.
@@ -1293,7 +1293,7 @@ function SDL_PremultiplySurfaceAlpha(surface: PSDL_Surface; linear: Boolean): Bo
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ClearSurface(surface: PSDL_Surface; r: cfloat; g: cfloat; b: cfloat; a: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ClearSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ClearSurface' {$ENDIF};
 
 {*
  * Perform a fast fill of a rectangle with a specific color.
@@ -1322,7 +1322,7 @@ function SDL_ClearSurface(surface: PSDL_Surface; r: cfloat; g: cfloat; b: cfloat
  * \sa SDL_FillSurfaceRects
   }
 function SDL_FillSurfaceRect(dst: PSDL_Surface; rect: PSDL_Rect; color: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_FillSurfaceRect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_FillSurfaceRect' {$ENDIF};
 
 {*
  * Perform a fast fill of a set of rectangles with a specific color.
@@ -1351,7 +1351,7 @@ function SDL_FillSurfaceRect(dst: PSDL_Surface; rect: PSDL_Rect; color: cuint32)
  * \sa SDL_FillSurfaceRect
   }
 function SDL_FillSurfaceRects(dst: PSDL_Surface; rects: PSDL_Rect; count: cint; color: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_FillSurfaceRects' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_FillSurfaceRects' {$ENDIF};
 
 {*
  * Performs a fast blit from the source surface to the destination surface
@@ -1425,7 +1425,7 @@ function SDL_FillSurfaceRects(dst: PSDL_Surface; rects: PSDL_Rect; count: cint; 
  * \sa SDL_BlitSurfaceScaled
   }
 function SDL_BlitSurface(src: PSDL_Surface; srcrect: PSDL_Rect; dst: PSDL_Surface; dstrect: PSDL_Rect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BlitSurface' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BlitSurface' {$ENDIF};
 
 {*
  * Perform low-level surface blitting only.
@@ -1450,7 +1450,7 @@ function SDL_BlitSurface(src: PSDL_Surface; srcrect: PSDL_Rect; dst: PSDL_Surfac
  * \sa SDL_BlitSurface
   }
 function SDL_BlitSurfaceUnchecked(src: PSDL_Surface; srcrect: PSDL_Rect; dst: PSDL_Surface; dstrect: PSDL_Rect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BlitSurfaceUnchecked' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BlitSurfaceUnchecked' {$ENDIF};
 
 {*
  * Perform a scaled blit to a destination surface, which may be of a different
@@ -1475,7 +1475,7 @@ function SDL_BlitSurfaceUnchecked(src: PSDL_Surface; srcrect: PSDL_Rect; dst: PS
  * \sa SDL_BlitSurface
   }
 function SDL_BlitSurfaceScaled(src: PSDL_Surface; srcrect: PSDL_Rect; dst: PSDL_Surface; dstrect: PSDL_Rect; scaleMode: TSDL_ScaleMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BlitSurfaceScaled' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BlitSurfaceScaled' {$ENDIF};
 
 {*
  * Perform low-level surface scaled blitting only.
@@ -1501,7 +1501,7 @@ function SDL_BlitSurfaceScaled(src: PSDL_Surface; srcrect: PSDL_Rect; dst: PSDL_
  * \sa SDL_BlitSurfaceScaled
   }
 function SDL_BlitSurfaceUncheckedScaled(src: PSDL_Surface; srcrect: PSDL_Rect; dst: PSDL_Surface; dstrect: PSDL_Rect; scaleMode: TSDL_ScaleMode): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BlitSurfaceUncheckedScaled' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BlitSurfaceUncheckedScaled' {$ENDIF};
 
 {*
  * Perform a tiled blit to a destination surface, which may be of a different
@@ -1527,7 +1527,7 @@ function SDL_BlitSurfaceUncheckedScaled(src: PSDL_Surface; srcrect: PSDL_Rect; d
  * \sa SDL_BlitSurface
   }
 function SDL_BlitSurfaceTiled(src: PSDL_Surface; srcrect: PSDL_Rect; dst: PSDL_Surface; dstrect: PSDL_Rect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BlitSurfaceTiled' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BlitSurfaceTiled' {$ENDIF};
 
 {*
  * Perform a scaled and tiled blit to a destination surface, which may be of a
@@ -1557,7 +1557,7 @@ function SDL_BlitSurfaceTiled(src: PSDL_Surface; srcrect: PSDL_Rect; dst: PSDL_S
  * \sa SDL_BlitSurface
   }
 function SDL_BlitSurfaceTiledWithScale(src: PSDL_Surface; srcrect: PSDL_Rect; scale: cfloat; scaleMode: TSDL_ScaleMode; dst: PSDL_Surface; dstrect: PSDL_Rect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BlitSurfaceTiledWithScale' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BlitSurfaceTiledWithScale' {$ENDIF};
 
 {*
  * Perform a scaled blit using the 9-grid algorithm to a destination surface,
@@ -1594,7 +1594,7 @@ function SDL_BlitSurfaceTiledWithScale(src: PSDL_Surface; srcrect: PSDL_Rect; sc
  * \sa SDL_BlitSurface
   }
 function SDL_BlitSurface9Grid(src: PSDL_Surface; srcrect: PSDL_Rect; left_width: cint; right_width: cint; top_height: cint; bottom_height: cint; scale: cfloat; scaleMode: TSDL_ScaleMode; dst: PSDL_Surface; dstrect: PSDL_Rect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_BlitSurface9Grid' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_BlitSurface9Grid' {$ENDIF};
 
 {*
  * Map an RGB triple to an opaque pixel value for a surface.
@@ -1628,7 +1628,7 @@ function SDL_BlitSurface9Grid(src: PSDL_Surface; srcrect: PSDL_Rect; left_width:
  * \sa SDL_MapSurfaceRGBA
   }
 function SDL_MapSurfaceRGB(surface: PSDL_Surface; r: cuint8; g: cuint8; b: cuint8): cuint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_MapSurfaceRGB' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_MapSurfaceRGB' {$ENDIF};
 
 {*
  * Map an RGBA quadruple to a pixel value for a surface.
@@ -1663,7 +1663,7 @@ function SDL_MapSurfaceRGB(surface: PSDL_Surface; r: cuint8; g: cuint8; b: cuint
  * \sa SDL_MapSurfaceRGB
   }
 function SDL_MapSurfaceRGBA(surface: PSDL_Surface; r: cuint8; g: cuint8; b: cuint8; a: cuint8): cuint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_MapSurfaceRGBA' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_MapSurfaceRGBA' {$ENDIF};
 
 {*
  * Retrieves a single pixel from a surface.
@@ -1694,7 +1694,7 @@ function SDL_MapSurfaceRGBA(surface: PSDL_Surface; r: cuint8; g: cuint8; b: cuin
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ReadSurfacePixel(surface: PSDL_Surface; x: cint; y: cint; r: pcuint8; g: pcuint8; b: pcuint8; a: pcuint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadSurfacePixel' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadSurfacePixel' {$ENDIF};
 
 {*
  * Retrieves a single pixel from a surface.
@@ -1722,7 +1722,7 @@ function SDL_ReadSurfacePixel(surface: PSDL_Surface; x: cint; y: cint; r: pcuint
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_ReadSurfacePixelFloat(surface: PSDL_Surface; x: cint; y: cint; r: pcfloat; g: pcfloat; b: pcfloat; a: pcfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ReadSurfacePixelFloat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ReadSurfacePixelFloat' {$ENDIF};
 
 {*
  * Writes a single pixel to a surface.
@@ -1749,7 +1749,7 @@ function SDL_ReadSurfacePixelFloat(surface: PSDL_Surface; x: cint; y: cint; r: p
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_WriteSurfacePixel(surface: PSDL_Surface; x: cint; y: cint; r: cuint8; g: cuint8; b: cuint8; a: cuint8): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteSurfacePixel' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteSurfacePixel' {$ENDIF};
 
 {*
  * Writes a single pixel to a surface.
@@ -1773,5 +1773,5 @@ function SDL_WriteSurfacePixel(surface: PSDL_Surface; x: cint; y: cint; r: cuint
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_WriteSurfacePixelFloat(surface: PSDL_Surface; x: cint; y: cint; r: cfloat; g: cfloat; b: cfloat; a: cfloat): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WriteSurfacePixelFloat' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_WriteSurfacePixelFloat' {$ENDIF};
 

@@ -46,7 +46,7 @@ const
  * \since This function is available since SDL 3.1.3.
   }
 function SDL_GetNumLogicalCPUCores: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumLogicalCPUCores' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetNumLogicalCPUCores' {$ENDIF};
 
 {*
  * Determine the L1 cache line size of the CPU.
@@ -61,7 +61,7 @@ function SDL_GetNumLogicalCPUCores: cint; cdecl;
  * \since This function is available since SDL 3.1.3.
   }
 function SDL_GetCPUCacheLineSize: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCPUCacheLineSize' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCPUCacheLineSize' {$ENDIF};
 
 {*
  * Determine whether the CPU has AltiVec features.
@@ -76,7 +76,7 @@ function SDL_GetCPUCacheLineSize: cint; cdecl;
  * \since This function is available since SDL 3.1.3.
   }
 function SDL_HasAltiVec: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasAltiVec' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasAltiVec' {$ENDIF};
 
 {*
  * Determine whether the CPU has MMX features.
@@ -90,7 +90,7 @@ function SDL_HasAltiVec: Boolean; cdecl;
  * \since This function is available since SDL 3.1.3.
   }
 function SDL_HasMMX: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasMMX' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasMMX' {$ENDIF};
 
 {*
  * Determine whether the CPU has SSE features.
@@ -109,7 +109,7 @@ function SDL_HasMMX: Boolean; cdecl;
  * \sa SDL_HasSSE42
   }
 function SDL_HasSSE: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasSSE' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasSSE' {$ENDIF};
 
 {*
  * Determine whether the CPU has SSE2 features.
@@ -128,7 +128,7 @@ function SDL_HasSSE: Boolean; cdecl;
  * \sa SDL_HasSSE42
   }
 function SDL_HasSSE2: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasSSE2' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasSSE2' {$ENDIF};
 
 {*
  * Determine whether the CPU has SSE3 features.
@@ -147,7 +147,7 @@ function SDL_HasSSE2: Boolean; cdecl;
  * \sa SDL_HasSSE42
   }
 function SDL_HasSSE3: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasSSE3' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasSSE3' {$ENDIF};
 
 {*
  * Determine whether the CPU has SSE4.1 features.
@@ -166,7 +166,7 @@ function SDL_HasSSE3: Boolean; cdecl;
  * \sa SDL_HasSSE42
   }
 function SDL_HasSSE41: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasSSE41' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasSSE41' {$ENDIF};
 
 {*
  * Determine whether the CPU has SSE4.2 features.
@@ -185,7 +185,7 @@ function SDL_HasSSE41: Boolean; cdecl;
  * \sa SDL_HasSSE41
   }
 function SDL_HasSSE42: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasSSE42' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasSSE42' {$ENDIF};
 
 {*
  * Determine whether the CPU has AVX features.
@@ -202,7 +202,7 @@ function SDL_HasSSE42: Boolean; cdecl;
  * \sa SDL_HasAVX512F
   }
 function SDL_HasAVX: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasAVX' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasAVX' {$ENDIF};
 
 {*
  * Determine whether the CPU has AVX2 features.
@@ -219,7 +219,7 @@ function SDL_HasAVX: Boolean; cdecl;
  * \sa SDL_HasAVX512F
   }
 function SDL_HasAVX2: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasAVX2' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasAVX2' {$ENDIF};
 
 {*
  * Determine whether the CPU has AVX-512F (foundation) features.
@@ -236,7 +236,7 @@ function SDL_HasAVX2: Boolean; cdecl;
  * \sa SDL_HasAVX2
   }
 function SDL_HasAVX512F: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasAVX512F' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasAVX512F' {$ENDIF};
 
 {*
  * Determine whether the CPU has ARM SIMD (ARMv6) features.
@@ -254,7 +254,7 @@ function SDL_HasAVX512F: Boolean; cdecl;
  * \sa SDL_HasNEON
   }
 function SDL_HasARMSIMD: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasARMSIMD' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasARMSIMD' {$ENDIF};
 
 {*
  * Determine whether the CPU has NEON (ARM SIMD) features.
@@ -268,7 +268,7 @@ function SDL_HasARMSIMD: Boolean; cdecl;
  * \since This function is available since SDL 3.1.3.
   }
 function SDL_HasNEON: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasNEON' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasNEON' {$ENDIF};
 
 {*
  * Determine whether the CPU has LSX (LOONGARCH SIMD) features.
@@ -283,7 +283,7 @@ function SDL_HasNEON: Boolean; cdecl;
  * \since This function is available since SDL 3.1.3.
   }
 function SDL_HasLSX: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasLSX' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasLSX' {$ENDIF};
 
 {*
  * Determine whether the CPU has LASX (LOONGARCH SIMD) features.
@@ -298,7 +298,7 @@ function SDL_HasLSX: Boolean; cdecl;
  * \since This function is available since SDL 3.1.3.
   }
 function SDL_HasLASX: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasLASX' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HasLASX' {$ENDIF};
 
 {*
  * Get the amount of RAM configured in the system.
@@ -310,7 +310,7 @@ function SDL_HasLASX: Boolean; cdecl;
  * \since This function is available since SDL 3.1.3.
   }
 function SDL_GetSystemRAM: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetSystemRAM' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetSystemRAM' {$ENDIF};
 
 {*
  * Report the alignment this system needs for SIMD allocations.
@@ -335,7 +335,7 @@ function SDL_GetSystemRAM: cint; cdecl;
  * \sa SDL_aligned_free
   }
 function SDL_GetSIMDAlignment: csize_t; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetSIMDAlignment' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetSIMDAlignment' {$ENDIF};
 
 {*
  * Report the size of a page of memory.
@@ -357,5 +357,5 @@ function SDL_GetSIMDAlignment: csize_t; cdecl;
  * \since This function is available since SDL 3.4.0.
   }
 function SDL_GetSystemPageSize: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetSystemPageSize' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetSystemPageSize' {$ENDIF};
 

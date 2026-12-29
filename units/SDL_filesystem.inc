@@ -73,7 +73,7 @@
  * \sa SDL_GetPrefPath
   }
 function SDL_GetBasePath: PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetBasePath' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetBasePath' {$ENDIF};
 
 {*
  * Get the user-and-app-specific path where files can be written.
@@ -137,7 +137,7 @@ function SDL_GetBasePath: PAnsiChar; cdecl;
  * \sa SDL_GetBasePath
   }
 function SDL_GetPrefPath(org: PAnsiChar; app: PAnsiChar): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPrefPath' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetPrefPath' {$ENDIF};
 
 {*
  * The type of the OS-provided default folder for a specific purpose.
@@ -212,7 +212,7 @@ const
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetUserFolder(folder: TSDL_Folder): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetUserFolder' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetUserFolder' {$ENDIF};
 
 { Abstract filesystem interface  }
 
@@ -288,7 +288,7 @@ const
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_CreateDirectory(path: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateDirectory' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateDirectory' {$ENDIF};
 
 {*
  * Possible results from an enumeration callback.
@@ -357,7 +357,7 @@ type
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_EnumerateDirectory(path: PAnsiChar; callback: TSDL_EnumerateDirectoryCallback; userdata: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_EnumerateDirectory' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_EnumerateDirectory' {$ENDIF};
 
 {*
  * Remove a file or an empty directory.
@@ -374,7 +374,7 @@ function SDL_EnumerateDirectory(path: PAnsiChar; callback: TSDL_EnumerateDirecto
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_RemovePath(path: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RemovePath' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RemovePath' {$ENDIF};
 
 {*
  * Rename a file or directory.
@@ -400,7 +400,7 @@ function SDL_RemovePath(path: PAnsiChar): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_RenamePath(oldpath: PAnsiChar; newpath: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenamePath' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RenamePath' {$ENDIF};
 
 {*
  * Copy a file.
@@ -445,7 +445,7 @@ function SDL_RenamePath(oldpath: PAnsiChar; newpath: PAnsiChar): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_CopyFile(oldpath: PAnsiChar; newpath: PAnsiChar): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CopyFile' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CopyFile' {$ENDIF};
 
 {*
  * Get information about a filesystem path.
@@ -465,7 +465,7 @@ function SDL_CopyFile(oldpath: PAnsiChar; newpath: PAnsiChar): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetPathInfo(path: PAnsiChar; info: PSDL_PathInfo): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPathInfo' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetPathInfo' {$ENDIF};
 
 {*
  * Enumerate a directory tree, filtered by pattern, and return a list.
@@ -499,7 +499,7 @@ function SDL_GetPathInfo(path: PAnsiChar; info: PSDL_PathInfo): Boolean; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GlobDirectory(path: PAnsiChar; pattern: PAnsiChar; flags: TSDL_GlobFlags; count: pcint):PPAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GlobDirectory' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GlobDirectory' {$ENDIF};
 
 {*
  * Get what the system believes is the "current working directory."
@@ -523,5 +523,5 @@ function SDL_GlobDirectory(path: PAnsiChar; pattern: PAnsiChar; flags: TSDL_Glob
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetCurrentDirectory: PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCurrentDirectory' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetCurrentDirectory' {$ENDIF};
 

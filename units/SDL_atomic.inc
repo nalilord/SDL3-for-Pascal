@@ -75,7 +75,7 @@ type
  * \sa SDL_UnlockSpinlock
   }
 function SDL_TryLockSpinlock(lock: PSDL_SpinLock): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_TryLockSpinlock' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_TryLockSpinlock' {$ENDIF};
 
 {*
  * Lock a spin lock by setting it to a non-zero value.
@@ -93,7 +93,7 @@ function SDL_TryLockSpinlock(lock: PSDL_SpinLock): Boolean; cdecl;
  * \sa SDL_UnlockSpinlock
   }
 procedure SDL_LockSpinlock(lock: PSDL_SpinLock); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LockSpinlock' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_LockSpinlock' {$ENDIF};
 
 {*
  * Unlock a spin lock by setting it to 0.
@@ -113,7 +113,7 @@ procedure SDL_LockSpinlock(lock: PSDL_SpinLock); cdecl;
  * \sa SDL_TryLockSpinlock
   }
 procedure SDL_UnlockSpinlock(lock: PSDL_SpinLock); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UnlockSpinlock' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UnlockSpinlock' {$ENDIF};
 
 {*
  * Mark a compiler barrier.
@@ -154,7 +154,7 @@ procedure SDL_UnlockSpinlock(lock: PSDL_SpinLock); cdecl;
  * \sa SDL_MemoryBarrierRelease
   }
 procedure SDL_MemoryBarrierReleaseFunction; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_MemoryBarrierReleaseFunction' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_MemoryBarrierReleaseFunction' {$ENDIF};
 
 {*
  * Insert a memory acquire barrier (function version).
@@ -175,7 +175,7 @@ procedure SDL_MemoryBarrierReleaseFunction; cdecl;
  * \sa SDL_MemoryBarrierAcquire
   }
 procedure SDL_MemoryBarrierAcquireFunction; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_MemoryBarrierAcquireFunction' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_MemoryBarrierAcquireFunction' {$ENDIF};
 
 {*
  * Insert a memory release barrier (macro version).
@@ -315,7 +315,7 @@ type
  * \sa SDL_SetAtomicInt
   }
 function SDL_CompareAndSwapAtomicInt(a: PSDL_AtomicInt; oldval: cint; newval: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CompareAndSwapAtomicInt' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CompareAndSwapAtomicInt' {$ENDIF};
 
 {*
  * Set an atomic variable to a value.
@@ -336,7 +336,7 @@ function SDL_CompareAndSwapAtomicInt(a: PSDL_AtomicInt; oldval: cint; newval: ci
  * \sa SDL_GetAtomicInt
   }
 function SDL_SetAtomicInt(a: PSDL_AtomicInt; v: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetAtomicInt' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetAtomicInt' {$ENDIF};
 
 {*
  * Get the value of an atomic variable.
@@ -354,7 +354,7 @@ function SDL_SetAtomicInt(a: PSDL_AtomicInt; v: cint): cint; cdecl;
  * \sa SDL_SetAtomicInt
   }
 function SDL_GetAtomicInt(a: PSDL_AtomicInt): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAtomicInt' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAtomicInt' {$ENDIF};
 
 {*
  * Add to an atomic variable.
@@ -376,7 +376,7 @@ function SDL_GetAtomicInt(a: PSDL_AtomicInt): cint; cdecl;
  * \sa SDL_AtomicIncRef
   }
 function SDL_AddAtomicInt(a: PSDL_AtomicInt; v: cint): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AddAtomicInt' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AddAtomicInt' {$ENDIF};
 
 {*
  * Increment an atomic variable used as a reference count.
@@ -463,7 +463,7 @@ type
  * \sa SDL_SetAtomicU32
   }
 function SDL_CompareAndSwapAtomicU32(a: PSDL_AtomicU32; oldval: cuint32; newval: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CompareAndSwapAtomicU32' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CompareAndSwapAtomicU32' {$ENDIF};
 
 {*
  * Set an atomic variable to a value.
@@ -484,7 +484,7 @@ function SDL_CompareAndSwapAtomicU32(a: PSDL_AtomicU32; oldval: cuint32; newval:
  * \sa SDL_GetAtomicU32
   }
 function SDL_SetAtomicU32(a: PSDL_AtomicU32; v: cuint32): cuint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetAtomicU32' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetAtomicU32' {$ENDIF};
 
 {*
  * Get the value of an atomic variable.
@@ -502,7 +502,7 @@ function SDL_SetAtomicU32(a: PSDL_AtomicU32; v: cuint32): cuint32; cdecl;
  * \sa SDL_SetAtomicU32
   }
 function SDL_GetAtomicU32(a: PSDL_AtomicU32): cuint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAtomicU32' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAtomicU32' {$ENDIF};
 
 {*
  * Add to an atomic variable.
@@ -521,7 +521,7 @@ function SDL_GetAtomicU32(a: PSDL_AtomicU32): cuint32; cdecl;
  * \since This function is available since SDL 3.4.0.
   }
 function SDL_AddAtomicU32(a: PSDL_AtomicU32; v: cint): cuint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AddAtomicU32' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_AddAtomicU32' {$ENDIF};
 
 {*
  * Set a Pointer to a new value if it is currently an old value.
@@ -543,7 +543,7 @@ function SDL_AddAtomicU32(a: PSDL_AtomicU32; v: cint): cuint32; cdecl;
  * \sa SDL_SetAtomicPointer
   }
 function SDL_CompareAndSwapAtomicPointer(a: PPointer; oldval: Pointer; newval: Pointer): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CompareAndSwapAtomicPointer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CompareAndSwapAtomicPointer' {$ENDIF};
 
 {*
  * Set a Pointer to a value atomically.
@@ -563,7 +563,7 @@ function SDL_CompareAndSwapAtomicPointer(a: PPointer; oldval: Pointer; newval: P
  * \sa SDL_GetAtomicPointer
   }
 function SDL_SetAtomicPointer(a: PPointer; v: Pointer): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetAtomicPointer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetAtomicPointer' {$ENDIF};
 
 {*
  * Get the value of a Pointer atomically.
@@ -582,5 +582,5 @@ function SDL_SetAtomicPointer(a: PPointer; v: Pointer): Pointer; cdecl;
  * \sa SDL_SetAtomicPointer
   }
 function SDL_GetAtomicPointer(a: PPointer): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAtomicPointer' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetAtomicPointer' {$ENDIF};
 

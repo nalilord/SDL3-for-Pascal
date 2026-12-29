@@ -966,7 +966,7 @@ type
  * \sa SDL_OpenHaptic
   }
 function SDL_GetHaptics(count: pcint): PSDL_HapticID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetHaptics' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetHaptics' {$ENDIF};
 
 {*
  * Get the implementation dependent name of a haptic device.
@@ -984,7 +984,7 @@ function SDL_GetHaptics(count: pcint): PSDL_HapticID; cdecl;
  * \sa SDL_OpenHaptic
   }
 function SDL_GetHapticNameForID(instance_id: TSDL_HapticID): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetHapticNameForID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetHapticNameForID' {$ENDIF};
 
 {*
  * Open a haptic device for use.
@@ -1010,7 +1010,7 @@ function SDL_GetHapticNameForID(instance_id: TSDL_HapticID): PAnsiChar; cdecl;
  * \sa SDL_SetHapticGain
   }
 function SDL_OpenHaptic(instance_id: TSDL_HapticID): PSDL_Haptic; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_OpenHaptic' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_OpenHaptic' {$ENDIF};
 
 {*
  * Get the SDL_Haptic associated with an instance ID, if it has been opened.
@@ -1022,7 +1022,7 @@ function SDL_OpenHaptic(instance_id: TSDL_HapticID): PSDL_Haptic; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetHapticFromID(instance_id: TSDL_HapticID): PSDL_Haptic; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetHapticFromID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetHapticFromID' {$ENDIF};
 
 {*
  * Get the instance ID of an opened haptic device.
@@ -1034,7 +1034,7 @@ function SDL_GetHapticFromID(instance_id: TSDL_HapticID): PSDL_Haptic; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetHapticID(haptic: PSDL_Haptic): TSDL_HapticID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetHapticID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetHapticID' {$ENDIF};
 
 {*
  * Get the implementation dependent name of a haptic device.
@@ -1049,7 +1049,7 @@ function SDL_GetHapticID(haptic: PSDL_Haptic): TSDL_HapticID; cdecl;
  * \sa SDL_GetHapticNameForID
   }
 function SDL_GetHapticName(haptic: PSDL_Haptic): PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetHapticName' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetHapticName' {$ENDIF};
 
 {*
  * Query whether or not the current mouse has haptic capabilities.
@@ -1061,7 +1061,7 @@ function SDL_GetHapticName(haptic: PSDL_Haptic): PAnsiChar; cdecl;
  * \sa SDL_OpenHapticFromMouse
   }
 function SDL_IsMouseHaptic: Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_IsMouseHaptic' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_IsMouseHaptic' {$ENDIF};
 
 {*
  * Try to open a haptic device from the current mouse.
@@ -1075,7 +1075,7 @@ function SDL_IsMouseHaptic: Boolean; cdecl;
  * \sa SDL_IsMouseHaptic
   }
 function SDL_OpenHapticFromMouse: PSDL_Haptic; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_OpenHapticFromMouse' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_OpenHapticFromMouse' {$ENDIF};
 
 {*
  * Query if a joystick has haptic features.
@@ -1088,7 +1088,7 @@ function SDL_OpenHapticFromMouse: PSDL_Haptic; cdecl;
  * \sa SDL_OpenHapticFromJoystick
   }
 function SDL_IsJoystickHaptic(joystick: PSDL_Joystick): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_IsJoystickHaptic' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_IsJoystickHaptic' {$ENDIF};
 
 {*
  * Open a haptic device for use from a joystick device.
@@ -1111,7 +1111,7 @@ function SDL_IsJoystickHaptic(joystick: PSDL_Joystick): Boolean; cdecl;
  * \sa SDL_IsJoystickHaptic
   }
 function SDL_OpenHapticFromJoystick(joystick: PSDL_Joystick): PSDL_Haptic; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_OpenHapticFromJoystick' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_OpenHapticFromJoystick' {$ENDIF};
 
 {*
  * Close a haptic device previously opened with SDL_OpenHaptic().
@@ -1123,7 +1123,7 @@ function SDL_OpenHapticFromJoystick(joystick: PSDL_Joystick): PSDL_Haptic; cdecl
  * \sa SDL_OpenHaptic
   }
 procedure SDL_CloseHaptic(haptic: PSDL_Haptic); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CloseHaptic' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CloseHaptic' {$ENDIF};
 
 {*
  * Get the number of effects a haptic device can store.
@@ -1142,7 +1142,7 @@ procedure SDL_CloseHaptic(haptic: PSDL_Haptic); cdecl;
  * \sa SDL_GetHapticFeatures
   }
 function SDL_GetMaxHapticEffects(haptic: PSDL_Haptic): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetMaxHapticEffects' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetMaxHapticEffects' {$ENDIF};
 
 {*
  * Get the number of effects a haptic device can play at the same time.
@@ -1159,7 +1159,7 @@ function SDL_GetMaxHapticEffects(haptic: PSDL_Haptic): cint; cdecl;
  * \sa SDL_GetHapticFeatures
   }
 function SDL_GetMaxHapticEffectsPlaying(haptic: PSDL_Haptic): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetMaxHapticEffectsPlaying' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetMaxHapticEffectsPlaying' {$ENDIF};
 
 {*
  * Get the haptic device's supported features in bitwise manner.
@@ -1174,7 +1174,7 @@ function SDL_GetMaxHapticEffectsPlaying(haptic: PSDL_Haptic): cint; cdecl;
  * \sa SDL_GetMaxHapticEffects
   }
 function SDL_GetHapticFeatures(haptic: PSDL_Haptic): cuint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetHapticFeatures' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetHapticFeatures' {$ENDIF};
 
 {*
  * Get the number of haptic axes the device has.
@@ -1189,7 +1189,7 @@ function SDL_GetHapticFeatures(haptic: PSDL_Haptic): cuint32; cdecl;
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetNumHapticAxes(haptic: PSDL_Haptic): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumHapticAxes' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetNumHapticAxes' {$ENDIF};
 
 {*
  * Check to see if an effect is supported by a haptic device.
@@ -1204,7 +1204,7 @@ function SDL_GetNumHapticAxes(haptic: PSDL_Haptic): cint; cdecl;
  * \sa SDL_GetHapticFeatures
   }
 function SDL_HapticEffectSupported(haptic: PSDL_Haptic; effect: PSDL_HapticEffect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HapticEffectSupported' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HapticEffectSupported' {$ENDIF};
 
 {*
  * Create a new haptic effect on a specified device.
@@ -1222,7 +1222,7 @@ function SDL_HapticEffectSupported(haptic: PSDL_Haptic; effect: PSDL_HapticEffec
  * \sa SDL_UpdateHapticEffect
   }
 function SDL_CreateHapticEffect(haptic: PSDL_Haptic; effect: PSDL_HapticEffect): TSDL_HapticEffectID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateHapticEffect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_CreateHapticEffect' {$ENDIF};
 
 {*
  * Update the properties of an effect.
@@ -1245,7 +1245,7 @@ function SDL_CreateHapticEffect(haptic: PSDL_Haptic; effect: PSDL_HapticEffect):
  * \sa SDL_RunHapticEffect
   }
 function SDL_UpdateHapticEffect(haptic: PSDL_Haptic; effect: TSDL_HapticEffectID; data: PSDL_HapticEffect): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UpdateHapticEffect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_UpdateHapticEffect' {$ENDIF};
 
 {*
  * Run the haptic effect on its associated haptic device.
@@ -1270,7 +1270,7 @@ function SDL_UpdateHapticEffect(haptic: PSDL_Haptic; effect: TSDL_HapticEffectID
  * \sa SDL_StopHapticEffects
   }
 function SDL_RunHapticEffect(haptic: PSDL_Haptic; effect: TSDL_HapticEffectID; iterations: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RunHapticEffect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_RunHapticEffect' {$ENDIF};
 
 {*
  * Stop the haptic effect on its associated haptic device.
@@ -1286,7 +1286,7 @@ function SDL_RunHapticEffect(haptic: PSDL_Haptic; effect: TSDL_HapticEffectID; i
  * \sa SDL_StopHapticEffects
   }
 function SDL_StopHapticEffect(haptic: PSDL_Haptic; effect: TSDL_HapticEffectID): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_StopHapticEffect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_StopHapticEffect' {$ENDIF};
 
 {*
  * Destroy a haptic effect on the device.
@@ -1302,7 +1302,7 @@ function SDL_StopHapticEffect(haptic: PSDL_Haptic; effect: TSDL_HapticEffectID):
  * \sa SDL_CreateHapticEffect
   }
 procedure SDL_DestroyHapticEffect(haptic: PSDL_Haptic; effect: TSDL_HapticEffectID); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyHapticEffect' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_DestroyHapticEffect' {$ENDIF};
 
 {*
  * Get the status of the current effect on the specified haptic device.
@@ -1319,7 +1319,7 @@ procedure SDL_DestroyHapticEffect(haptic: PSDL_Haptic; effect: TSDL_HapticEffect
  * \sa SDL_GetHapticFeatures
   }
 function SDL_GetHapticEffectStatus(haptic: PSDL_Haptic; effect: TSDL_HapticEffectID): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetHapticEffectStatus' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetHapticEffectStatus' {$ENDIF};
 
 {*
  * Set the global gain of the specified haptic device.
@@ -1342,7 +1342,7 @@ function SDL_GetHapticEffectStatus(haptic: PSDL_Haptic; effect: TSDL_HapticEffec
  * \sa SDL_GetHapticFeatures
   }
 function SDL_SetHapticGain(haptic: PSDL_Haptic; gain: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetHapticGain' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetHapticGain' {$ENDIF};
 
 {*
  * Set the global autocenter of the device.
@@ -1362,7 +1362,7 @@ function SDL_SetHapticGain(haptic: PSDL_Haptic; gain: cint): Boolean; cdecl;
  * \sa SDL_GetHapticFeatures
   }
 function SDL_SetHapticAutocenter(haptic: PSDL_Haptic; autocenter: cint): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetHapticAutocenter' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_SetHapticAutocenter' {$ENDIF};
 
 {*
  * Pause a haptic device.
@@ -1382,7 +1382,7 @@ function SDL_SetHapticAutocenter(haptic: PSDL_Haptic; autocenter: cint): Boolean
  * \sa SDL_ResumeHaptic
   }
 function SDL_PauseHaptic(haptic: PSDL_Haptic): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PauseHaptic' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PauseHaptic' {$ENDIF};
 
 {*
  * Resume a haptic device.
@@ -1398,7 +1398,7 @@ function SDL_PauseHaptic(haptic: PSDL_Haptic): Boolean; cdecl;
  * \sa SDL_PauseHaptic
   }
 function SDL_ResumeHaptic(haptic: PSDL_Haptic): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ResumeHaptic' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_ResumeHaptic' {$ENDIF};
 
 {*
  * Stop all the currently playing effects on a haptic device.
@@ -1413,7 +1413,7 @@ function SDL_ResumeHaptic(haptic: PSDL_Haptic): Boolean; cdecl;
  * \sa SDL_StopHapticEffects
   }
 function SDL_StopHapticEffects(haptic: PSDL_Haptic): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_StopHapticEffects' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_StopHapticEffects' {$ENDIF};
 
 {*
  * Check whether rumble is supported on a haptic device.
@@ -1426,7 +1426,7 @@ function SDL_StopHapticEffects(haptic: PSDL_Haptic): Boolean; cdecl;
  * \sa SDL_InitHapticRumble
   }
 function SDL_HapticRumbleSupported(haptic: PSDL_Haptic): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HapticRumbleSupported' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_HapticRumbleSupported' {$ENDIF};
 
 {*
  * Initialize a haptic device for simple rumble playback.
@@ -1442,7 +1442,7 @@ function SDL_HapticRumbleSupported(haptic: PSDL_Haptic): Boolean; cdecl;
  * \sa SDL_HapticRumbleSupported
   }
 function SDL_InitHapticRumble(haptic: PSDL_Haptic): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_InitHapticRumble' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_InitHapticRumble' {$ENDIF};
 
 {*
  * Run a simple rumble effect on a haptic device.
@@ -1459,7 +1459,7 @@ function SDL_InitHapticRumble(haptic: PSDL_Haptic): Boolean; cdecl;
  * \sa SDL_StopHapticRumble
   }
 function SDL_PlayHapticRumble(haptic: PSDL_Haptic; strength: cfloat; length: cuint32): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PlayHapticRumble' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_PlayHapticRumble' {$ENDIF};
 
 {*
  * Stop the simple rumble on a haptic device.
@@ -1473,5 +1473,5 @@ function SDL_PlayHapticRumble(haptic: PSDL_Haptic; strength: cfloat; length: cui
  * \sa SDL_PlayHapticRumble
   }
 function SDL_StopHapticRumble(haptic: PSDL_Haptic): Boolean; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_StopHapticRumble' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_StopHapticRumble' {$ENDIF};
 

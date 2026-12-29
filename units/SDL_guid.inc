@@ -55,7 +55,7 @@ type
  * \sa SDL_StringToGUID
   }
 procedure SDL_GUIDToString(guid: TSDL_GUID; pszGUID: PAnsiChar; cbGUID: cint); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GUIDToString' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GUIDToString' {$ENDIF};
 
 {*
  * Convert a GUID string into a SDL_GUID structure.
@@ -74,5 +74,5 @@ procedure SDL_GUIDToString(guid: TSDL_GUID; pszGUID: PAnsiChar; cbGUID: cint); c
  * \sa SDL_GUIDToString
   }
 function SDL_StringToGUID(pchGUID: PAnsiChar): TSDL_GUID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_StringToGUID' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_StringToGUID' {$ENDIF};
 

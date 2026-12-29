@@ -82,5 +82,5 @@ type
  * \since This function is available since SDL 3.2.0.
   }
 function SDL_GetPreferredLocales(count: pcint):PPSDL_Locale; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPreferredLocales' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF SDL_EXPLICIT_IMPORT_PREFIX} name '_SDL_GetPreferredLocales' {$ENDIF};
 
