@@ -818,6 +818,12 @@ type
       timestamp: cuint64;       {*< In nanoseconds, populated using SDL_GetTicksNS()  }
       windowID: TSDL_WindowID;  {*< The window with pen focus, if any  }
       which: TSDL_PenID;        {*< The pen instance id  }
+      {$IF DEFINED(SDL3_PEN_3_4_16) OR DEFINED(SDL3_PEN_3_4_18)}
+      pen_state: TSDL_PenInputFlags;
+      {$ENDIF}
+      {$IFDEF SDL3_PEN_3_4_18}
+      device_type: TSDL_PenDeviceType;
+      {$ENDIF}
     end;
 
 {*
@@ -842,6 +848,9 @@ type
       pen_state: TSDL_PenInputFlags;   {*< Complete pen input state at time of event  }
       x: cfloat;                       {*< X coordinate, relative to window  }
       y: cfloat;                       {*< Y coordinate, relative to window  }
+      {$IFDEF SDL3_PEN_3_4_18}
+      device_type: TSDL_PenDeviceType;
+      {$ENDIF}
     end;
 
 {*
@@ -865,6 +874,9 @@ type
       y: cfloat;                      {*< Y coordinate, relative to window  }
       eraser: Boolean;                {*< true if eraser end is used (not all pens support this).  }
       down: Boolean;                  {*< true if the pen is touching or false if the pen is lifted off  }
+      {$IFDEF SDL3_PEN_3_4_18}
+      device_type: TSDL_PenDeviceType;
+      {$ENDIF}
     end;
 
 {*
@@ -888,6 +900,9 @@ type
       y: cfloat;                      {*< Y coordinate, relative to window  }
       button: cuint8;                 {*< The pen button index (first button is 1).  }
       down: Boolean;                  {*< true if the button is pressed  }
+      {$IFDEF SDL3_PEN_3_4_18}
+      device_type: TSDL_PenDeviceType;
+      {$ENDIF}
     end;
 
 {*
@@ -911,6 +926,9 @@ type
       y: cfloat;                       {*< Y coordinate, relative to window  }
       axis: TSDL_PenAxis;              {*< Axis that has changed  }
       value: cfloat;                   {*< New value of axis  }
+      {$IFDEF SDL3_PEN_3_4_18}
+      device_type: TSDL_PenDeviceType;
+      {$ENDIF}
     end;
 
 {*

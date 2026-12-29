@@ -121,7 +121,9 @@ const
   MIX_LibName = 'SDL3_mixer.dll';
 {$ENDIF}
 
-{$IFDEF UNIX}
+{$IF DEFINED(ANDROID)}
+  MIX_LibName = 'libSDL3_mixer.so';
+{$ELSEIF DEFINED(UNIX)}
   {$IFDEF DARWIN}
     MIX_LibName = 'libSDL3_mixer.dylib';
     {$IFDEF FPC}

@@ -22,7 +22,8 @@
 
 {$IFNDEF FPC}
 type
-  DWord = LongWord;
+  // Delphi LongInt and LongWord follow the platform C long on LP64.
+  DWord = UInt32;
 
   ppcchar = ^pcchar;
   pcchar = ^cchar;
@@ -61,12 +62,12 @@ type
 
   ppcint32 = ^pcint32;
   pcint32 = ^cint32;
-  cint32 = LongInt;
+  cint32 = Int32;
   {$EXTERNALSYM cint32}
 
   ppcuint32 = ^pcuint32;
   pcuint32 = ^cuint32;
-  cuint32 = LongWord;
+  cuint32 = UInt32;
   {$EXTERNALSYM cuint32}
 
   ppcint64 = ^pcint64;
@@ -81,11 +82,7 @@ type
 
   ppcsize_t = ^pcsize_t;
   pcsize_t = ^csize_t;
-  {$IFNDEF WIN64}
-    csize_t = cuint32;
-  {$ELSE}
-    csize_t = cuint64;
-  {$ENDIF}
+  csize_t = NativeUInt;
   {$EXTERNALSYM csize_t}
 
   ppcfloat = ^pcfloat;
@@ -96,7 +93,7 @@ type
   ppcdouble = ^pcdouble;
   pcdouble = ^cdouble;
   cdouble = Double;
-  {$EXTERNALSYM cfloat}
+  {$EXTERNALSYM cdouble}
 
   ppcint = ^pcint;
   pcint = ^cint;

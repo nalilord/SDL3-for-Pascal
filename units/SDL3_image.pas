@@ -22,36 +22,24 @@ unit SDL3_image;
 
 interface
 
-  {$IFDEF WINDOWS}
-    uses
-      SDL3,
-      {$IFDEF FPC}
-      ctypes,
-      {$ENDIF}
-      Windows;
-  {$ENDIF}
-
-  {$IF DEFINED(UNIX) AND NOT DEFINED(ANDROID)}
-    uses
-      SDL3,
-      {$IFDEF FPC}
-      ctypes,
+uses
+  {$IFDEF FPC}
+    ctypes,
+    {$IFDEF UNIX}
       UnixType,
+      {$IFNDEF ANDROID}
+        {$IFDEF DARWIN}
+          CocoaAll,
+        {$ELSE}
+          X, XLib,
+        {$ENDIF}
       {$ENDIF}
-      {$IFDEF DARWIN}
-      CocoaAll;
-      {$ELSE}
-      X,
-      XLib;
-      {$ENDIF}
+    {$ENDIF}
   {$ENDIF}
-
-  {$IF DEFINED(UNIX) AND DEFINED(ANDROID) AND DEFINED(FPC)}
-    uses
-      SDL3,
-      ctypes,
-      UnixType;
+  {$IFDEF WINDOWS}
+    Windows,
   {$ENDIF}
+  SDL3;
 
 const
 
@@ -59,7 +47,9 @@ const
     IMG_LibName = 'SDL3_image.dll';
   {$ENDIF}
 
-  {$IFDEF UNIX}
+  {$IF DEFINED(ANDROID)}
+    IMG_LibName = 'libSDL3_image.so';
+  {$ELSEIF DEFINED(UNIX)}
     {$IFDEF DARWIN}
       IMG_LibName = 'libSDL3_image.dylib';
       {$IFDEF FPC}

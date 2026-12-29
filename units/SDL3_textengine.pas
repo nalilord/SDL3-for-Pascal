@@ -14,39 +14,24 @@ unit SDL3_textengine;
 
 interface
 
-{$IFDEF WINDOWS}
-  uses
-    SDL3,
-    SDL3_ttf,
-    {$IFDEF FPC}
+uses
+  {$IFDEF FPC}
     ctypes,
+    {$IFDEF UNIX}
+      UnixType,
+      {$IFNDEF ANDROID}
+        {$IFDEF DARWIN}
+          CocoaAll,
+        {$ELSE}
+          X, XLib,
+        {$ENDIF}
+      {$ENDIF}
     {$ENDIF}
-    Windows;
-{$ENDIF}
-
-{$IF DEFINED(UNIX) AND NOT DEFINED(ANDROID)}
-  uses
-    SDL3,
-    SDL3_ttf,
-    {$IFDEF FPC}
-    ctypes,
-    UnixType,
-    {$ENDIF}
-    {$IFDEF DARWIN}
-    CocoaAll;
-    {$ELSE}
-    X,
-    XLib;
-    {$ENDIF}
-{$ENDIF}
-
-{$IF DEFINED(UNIX) AND DEFINED(ANDROID) AND DEFINED(FPC)}
-  uses
-    SDL3,
-    SDL3_ttf,
-    ctypes,
-    UnixType;
-{$ENDIF}
+  {$ENDIF}
+  {$IFDEF WINDOWS}
+    Windows,
+  {$ENDIF}
+  SDL3, SDL3_ttf;
 
 {*
  *  \file SDL_textengine.h

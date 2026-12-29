@@ -198,7 +198,7 @@ const
   }
 type
   PSDL_GamepadAxis = ^TSDL_GamepadAxis;
-  TSDL_GamepadAxis =  Longint;
+  TSDL_GamepadAxis = cint32;
 Const
   SDL_GAMEPAD_AXIS_INVALID = TSDL_GamepadAxis(-1);
   SDL_GAMEPAD_AXIS_LEFTX  = TSDL_GamepadAxis(0);
@@ -221,7 +221,7 @@ Const
   }
 type
   PSDL_GamepadBindingType = ^TSDL_GamepadBindingType;
-  TSDL_GamepadBindingType =  Longint;
+  TSDL_GamepadBindingType = cint32;
 Const
   SDL_GAMEPAD_BINDTYPE_NONE  = TSDL_GamepadBindingType(0);
   SDL_GAMEPAD_BINDTYPE_BUTTON  = TSDL_GamepadBindingType(1);
@@ -249,7 +249,7 @@ type
   TSDL_GamepadBinding = record
     input_type : TSDL_GamepadBindingType;
     input : record
-        case longint of
+        case cint32 of
           0 : ( button : cint );
           1 : ( axis : record
               axis : cint;
@@ -263,7 +263,7 @@ type
         end;
     output_type : TSDL_GamepadBindingType;
     output : record
-        case longint of
+        case cint32 of
           0 : ( button : TSDL_GamepadButton );
           1 : ( axis : record
               axis : TSDL_GamepadAxis;

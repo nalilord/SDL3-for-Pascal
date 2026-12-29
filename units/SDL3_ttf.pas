@@ -23,36 +23,24 @@ unit SDL3_ttf;
 
 interface
 
-{$IFDEF WINDOWS}
-  uses
-    SDL3,
-    {$IFDEF FPC}
+uses
+  {$IFDEF FPC}
     ctypes,
+    {$IFDEF UNIX}
+      UnixType,
+      {$IFNDEF ANDROID}
+        {$IFDEF DARWIN}
+          CocoaAll,
+        {$ELSE}
+          X, XLib,
+        {$ENDIF}
+      {$ENDIF}
     {$ENDIF}
-    Windows;
-{$ENDIF}
-
-{$IF DEFINED(UNIX) AND NOT DEFINED(ANDROID)}
-  uses
-    SDL3,
-    {$IFDEF FPC}
-    ctypes,
-    UnixType,
-    {$ENDIF}
-    {$IFDEF DARWIN}
-    CocoaAll;
-    {$ELSE}
-    X,
-    XLib;
-    {$ENDIF}
-{$ENDIF}
-
-{$IF DEFINED(UNIX) AND DEFINED(ANDROID) AND DEFINED(FPC)}
-  uses
-    SDL3,
-    ctypes,
-    UnixType;
-{$ENDIF}
+  {$ENDIF}
+  {$IFDEF WINDOWS}
+    Windows,
+  {$ENDIF}
+  SDL3;
 
 const
 
@@ -60,7 +48,9 @@ const
   TTF_LibName = 'SDL3_ttf.dll';
 {$ENDIF}
 
-{$IFDEF UNIX}
+{$IF DEFINED(ANDROID)}
+  TTF_LibName = 'libSDL3_ttf.so';
+{$ELSEIF DEFINED(UNIX)}
   {$IFDEF DARWIN}
     TTF_LibName = 'libSDL3_ttf.dylib';
     {$IFDEF FPC}

@@ -22,7 +22,9 @@ const
     GFX_LibName = 'SDL3_gfx.dll';
   {$ENDIF}
 
-  {$IFDEF UNIX}
+  {$IF DEFINED(ANDROID)}
+    GFX_LibName = 'libSDL3_gfx.so';
+  {$ELSEIF DEFINED(UNIX)}
     {$IFDEF DARWIN}
       GFX_LibName = 'libSDL3_gfx.dylib';
       {$IFDEF FPC}

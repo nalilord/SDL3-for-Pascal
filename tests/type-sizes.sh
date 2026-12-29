@@ -18,8 +18,12 @@ fi
 
 cd "$(dirname "${0}")"
 SDL_UNITS_PATH="$(pwd)/../units/"
+source ./header-settings.sh
+PASCAL_FLAGS=()
+if [[ -n "$pen_define" ]]; then PASCAL_FLAGS+=("-d$pen_define"); fi
 
 TEMP_DIR="$(mktemp --directory)"
+trap 'rm -r -- "$TEMP_DIR"' EXIT
 PASCAL_SOURCE="${TEMP_DIR}/test.pas"
 C_SOURCE="${TEMP_DIR}/test.c"
 
@@ -208,8 +212,8 @@ echo $'\t'"return 0;"$'\n'"}" >> "${C_SOURCE}"
 PASCAL_BINARY="${TEMP_DIR}/pascal"
 C_BINARY="${TEMP_DIR}/c"
 
-fpc -v0e "-Fu${SDL_UNITS_PATH}" "-o${PASCAL_BINARY}" "${PASCAL_SOURCE}"
-gcc -std=c23 -Wall -Wpedantic -Werror -o "${C_BINARY}" "${C_SOURCE}"
+fpc -B -v0e "${PASCAL_FLAGS[@]}" "-FU$TEMP_DIR" "-Fu${SDL_UNITS_PATH}" "-o${PASCAL_BINARY}" "${PASCAL_SOURCE}"
+gcc -I"$include_root" -std=c23 -Wall -Wpedantic -Werror -o "${C_BINARY}" "${C_SOURCE}"
 
 # -- programs compiled
 
@@ -232,5 +236,4 @@ else
 	echo "${DIFF}"
 fi
 
-rm -rf "${TEMP_DIR}"
 exit "${EXIT_CODE}"

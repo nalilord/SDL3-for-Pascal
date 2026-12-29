@@ -21,12 +21,10 @@ interface
       Windows;
   {$ENDIF}
 
-  {$IF DEFINED(UNIX) AND NOT DEFINED(ANDROID)}
+  {$IF DEFINED(FPC) AND DEFINED(UNIX) AND NOT DEFINED(ANDROID)}
     uses
-      {$IFDEF FPC}
       ctypes,
       UnixType,
-      {$ENDIF}
       {$IFDEF DARWIN}
       CocoaAll;
       {$ELSE}
@@ -47,7 +45,9 @@ const
     SDL_LibName = 'SDL3.dll';
   {$ENDIF}
 
-  {$IFDEF UNIX}
+  {$IF DEFINED(ANDROID)}
+    SDL_LibName = 'libSDL3.so';
+  {$ELSEIF DEFINED(UNIX)}
     {$IFDEF DARWIN}
       SDL_LibName = 'libSDL3.dylib';
       {$IFDEF FPC}

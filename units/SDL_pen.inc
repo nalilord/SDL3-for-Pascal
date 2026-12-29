@@ -159,3 +159,6 @@ const
   SDL_PEN_DEVICE_TYPE_DIRECT = TSDL_PenDeviceType(1);   {*< Pen touches display.  }
   SDL_PEN_DEVICE_TYPE_INDIRECT = TSDL_PenDeviceType(2); {*< Pen touches something that isn't the display.  }
 
+{ Returns the device type if known. Available since SDL 3.4.0. }
+function SDL_GetPenDeviceType(instance_id: TSDL_PenID): TSDL_PenDeviceType; cdecl;
+  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPenDeviceType' {$ENDIF} {$ENDIF};
